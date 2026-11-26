@@ -80,7 +80,9 @@ Commit the file and the rebuilt pages together, through a pull request. The file
 
 ## Ready for production when
 
-- [ ] Google has approved BASH's Cloud project for the Business Profile APIs. Until then every call has a quota of zero; Google's access request is BASH's to file.
+- [ ] Google has approved BASH's Cloud project for the Business Profile APIs. Until then every call has a quota of zero. Google's access request is BASH's to file, and Google asks that the applicant manage a profile verified and active for 60 days or more, with a website listed on it ([prerequisites](https://developers.google.com/my-business/content/prereqs)).
+- [ ] zer0-CMS answers Google's [API policy](https://developers.google.com/my-business/content/policies) on stored content: review content kept no more than 30 calendar days and not aggregated. As built, the platform keeps synced reviews and computes insights, and `content/reviews.json` commits review text to this repository. zer0-CMS ADR 0014 records the open decision; this band may need to refresh within the window instead of being committed.
+- [ ] The owner's written authorization for BASH to reply on the restaurant's behalf is on file. Google's API policy requires it, on top of the approval of each reply.
 - [ ] The platform runs where it can post: a public address with its own redirect URI on BASH's OAuth client, and posting switched on (`ZER0_GBP_PUBLISH=1`) on that platform only.
 - [ ] The owner has added BASH as a manager, and BASH has connected the location.
 - [ ] The owner has confirmed the reply guidance above, including the sign-off and the halal line.
@@ -91,7 +93,9 @@ Commit the file and the rebuilt pages together, through a pull request. The file
 
 ## What it costs to run
 
-Google charges nothing for the Business Profile APIs. A model reading or drafting for one review cost about $0.007 in the recorded restaurant demonstration (twelve runs, $0.087 in total), so a restaurant that gets 50 reviews a month spends well under a dollar a month on drafting. Hosting the platform and BASH's time are the engagement's terms, not this page's.
+Google's Business Profile APIs need no billing account: BASH's Cloud project runs them with none linked. A model reading or drafting for one review cost about $0.007 in the recorded restaurant demonstration (twelve runs, $0.087 in total), so a restaurant that gets 50 reviews a month spends well under a dollar a month on drafting. Hosting the platform and BASH's time are the engagement's terms, not this page's.
+
+A free alternative exists and the owner should hear about it: since June 2026 Google's [Gemini web app](https://support.google.com/business/answer/17142585?hl=en) drafts review replies for someone who manages a single verified profile from a personal Google account. It documents no approval step, no second approver and no record. If the owner answers every review personally, Gemini with the guidance above may be enough; this workflow earns its place when a manager drafts or approves, when the guidance must hold on every reply, or when the restaurant wants the reviews on its site and the monthly numbers.
 
 ## Shown before connecting
 
