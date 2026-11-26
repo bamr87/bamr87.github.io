@@ -34,5 +34,5 @@
 - **Higher-resolution photos.** The current photos are remove.bg free previews, 250–580 px wide, so they look soft when shown large. File names such as `BeitShawarma_BabaGhanoush_2880x2304` suggest originals exist. Run them through `tools/optimize_images.py --max 1200` to replace the ones in `static/img/menu/`.
 - **Online ordering.** If you're on DoorDash, Uber Eats, Grubhub or Toast, the "Call to order" buttons can link there as well.
 - **Hosting and domain access.** Who controls the DNS for beitshawarma.com, so the domain can point at the new host?
-- **Google Business Profile.** Its hours, phone and website should match `site.json`. Google already shows 5.0 stars from 262 reviews, so linking "Read our reviews" to the listing is an easy addition.
+- **Google Business Profile.** Its hours, phone and website should match `site.json`. Google shows 5.0 stars from 262 reviews (still so on 2026-11-26), and the rebuild links "Read our reviews" to the listing. To answer reviews through zer0-CMS and show chosen ones on the site, add BASH as a manager of the profile and confirm the reply guidance: [REPUTATION.md](REPUTATION.md).
 - **Photo rights.** Confirm the restaurant owns the food photos and logo carried over from the old site.
