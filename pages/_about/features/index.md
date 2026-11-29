@@ -6,7 +6,7 @@ permalink: /about/features/
 sidebar:
   nav: about
 date: 2024-12-08T14:08:06-07:00
-lastmod: 2026-11-28T02:11:40Z
+lastmod: 2026-11-29T02:12:48Z
 ---
 
 
@@ -143,6 +143,7 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 | Focus: the checks a change owes, in one pass | bamr87 | gate, developer-experience | /bamr87/tools/focus.py |
 | The branch model, declared once, and one ruleset per repo that allows only merge commits | bamr87 | branches, protection, governance, standards | /bamr87/tools/branch_policy.py |
 | Stargazer: the open-source radar (stars, trending, like the fleet) | bamr87 | stars, discovery, console, loop, sessions | /bamr87/tools/console/web/src/pages/Stars.tsx |
+| Where every repo deploys, by provider, read from the repos | bamr87 | clouds, deployments, azure, aws, gcp, oidc, iac, platform, portability | /bamr87/tools/fleetcore/clouds.py |
 | Profile & résumé page | bamr87.github.io |  | /bamr87.github.io/README.md |
 | Featured projects table and portfolio pages under pages/ | bamr87.github.io |  | /bamr87.github.io/pages |
 | Dockerfile for local preview | bamr87.github.io |  | /bamr87.github.io/Dockerfile |
@@ -181,47 +182,6 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 | Home page with a sandbox terminal | bashcrawl |  | /bashcrawl/web/src/screens/LandingScreen.tsx |
 | Usage analytics behind explicit consent | bashcrawl |  | /bashcrawl/web/src/analytics |
 | Production hosting on Azure Static Web Apps | bashcrawl |  | /bashcrawl/.github/workflows/azure-swa.yml |
-| /sh command | bashos |  | /bashos/.claude/commands/sh.md |
-| /explain command | bashos |  | /bashos/.claude/commands/explain.md |
-| /script command | bashos |  | /bashos/.claude/commands/script.md |
-| /debug command | bashos |  | /bashos/.claude/commands/debug.md |
-| /sys command | bashos |  | /bashos/.claude/commands/sys.md |
-| /health command | bashos |  | /bashos/.claude/commands/health.md |
-| /dash command | bashos |  | /bashos/.claude/commands/dash.md |
-| /pipe command | bashos |  | /bashos/.claude/commands/pipe.md |
-| /regex command | bashos |  | /bashos/.claude/commands/regex.md |
-| /cron command | bashos |  | /bashos/.claude/commands/cron.md |
-| /port command | bashos |  | /bashos/.claude/commands/port.md |
-| /audit command | bashos |  | /bashos/.claude/commands/audit.md |
-| Desktop scene: Overview | bashos |  | /bashos/src/bashos/gui |
-| Desktop scene: Console | bashos |  | /bashos/src/bashos/gui |
-| Desktop scene: Commands | bashos |  | /bashos/src/bashos/gui |
-| Desktop scene: Runs | bashos |  | /bashos/src/bashos/gui |
-| Desktop scene: Health | bashos |  | /bashos/src/bashos/gui |
-| Desktop scene: Engine | bashos |  | /bashos/src/bashos/gui |
-| Desktop scene: Side by side | bashos |  | /bashos/src/bashos/gui |
-| Desktop scene: Desktop | bashos |  | /bashos/src/bashos/gui |
-| One-shot CLI and terminal desktop | bashos |  | /bashos/src/bashos |
-| Claude Code OAuth wiring | bashos |  | /bashos/src/bashos |
-| Safety model | bashos |  | /bashos/src/bashos |
-| Optional Docker services | bashos |  | /bashos/docker-compose.yml |
-| chui terminal environment (macOS) | bashos |  | /bashos/chui |
-| Window list and layout serialization | bashos |  | /bashos/src/bashos/gui |
-| OS layer: bashos os install / update / uninstall | bashos |  | /bashos/os/install.sh |
-| Bootable bashOS image (mkosi) | bashos |  | /bashos/os/image/build.sh |
-| Console on the physical monitor | bashos |  | /bashos/os/bin/bashos-console |
-| Harness Console service | bashos |  | /bashos/os/bin/bashos-harness |
-| Managed OpenCode engine, always latest and verified | bashos |  | /bashos/os/install/engine.sh |
-| one-os: a multiboot stick built from a manifest | bashos |  | /bashos/one-os/manifest.yaml |
-| one-os: install an OS onto another drive | bashos |  | /bashos/one-os/lightos/config/includes.chroot/usr/local/bin/oneos-install |
-| one-os: network boot server | bashos |  | /bashos/one-os/netboot/server.py |
-| one-os: deploy SteamOS onto a desktop | bashos |  | /bashos/one-os/lightos/config/includes.chroot/usr/local/bin/oneos-steamos |
-| one-os: VMs you can drive (oneos-vm) | bashos |  | /bashos/one-os/scripts/oneos-vm |
-| one-os: remote sessions (oneos-remote) | bashos |  | /bashos/one-os/scripts/oneos-remote |
-| amrchy: the framework under bashOS | bashos |  | /bashos/os/amrchy/sync.sh |
-| bashOS on Amrchy: the OS layer on Arch | bashos |  | /bashos/os/install/console.sh |
-| The bashOS ISO, its unattended seed and first boot | bashos |  | /bashos/os/iso/build.sh |
-| one-os: machine profiles | bashos |  | /bashos/one-os/scripts/oneos-machine |
 | CV data management | cv-pro |  | /cv-pro/app/src/components/cv |
 | LaTeX template system | cv-pro |  | /cv-pro/app/src/lib/latex-templates.ts |
 | AI CV parser | cv-pro |  | /cv-pro/app/src/components/cv/AIParser.tsx |
@@ -403,6 +363,9 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 | Minimal app binds to 127.0.0.1 only and serves a health route, with te | sec-lab | phase-1 | /sec-lab/pyproject.toml |
 | Standard CI gate | sec-lab | ci | /sec-lab/.github/workflows/ci.yml |
 | Constitution missions | sec-lab |  | /sec-lab/docs/constitution.md |
+| Portable C payload encoder producing JSON readings, with a host test | sensor-mesh | phase-1 | /sensor-mesh/platformio.ini |
+| Standard CI gate | sensor-mesh | ci | /sensor-mesh/.github/workflows/ci.yml |
+| Constitution missions | sensor-mesh |  | /sensor-mesh/docs/constitution.md |
 
 
 ## Requested / Backlog Features
@@ -462,8 +425,6 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 | Fleet-wide mission statements: one direction and three missions in constitution § 1 | bamr87 | governance, mission, constitution, standards | /bamr87/docs/constitution.md |
 | Missions in constitution §1 | bamr87.github.io |  |  |
 | Missions in constitution §1 | bashcrawl |  |  |
-| one-os: bashOS and Amrchy as bootable systems | bashos |  | /bashos/one-os/docs/epics/0001-bashos-and-amrchy.md |
-| Missions in constitution §1 | bashos |  |  |
 | Template gallery | cv-pro |  | /cv-pro/app/src/lib/latex-templates.ts |
 | JSON Resume interchange | cv-pro |  | /cv-pro/app/src/lib/cv-json.ts |
 | Builder typographic preview | cv-pro |  | /cv-pro/cv/builder/html.ts |
@@ -573,6 +534,11 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 | SAST workflow (Semgrep + Bandit) publishing SARIF | sec-lab | phase-2 |  |
 | DAST baseline scan with OWASP ZAP in CI against a container | sec-lab | phase-3 |  |
 | Fix write-ups linked per challenge | sec-lab | phase-3 |  |
+| PlatformIO project for esp32dev that builds | sensor-mesh | phase-1 |  |
+| Wi-Fi + MQTT publish loop with reconnect | sensor-mesh | phase-2 |  |
+| BME280 temperature/humidity driver | sensor-mesh | phase-2 |  |
+| OTA firmware updates | sensor-mesh | phase-3 |  |
+| MQTT → OTLP bridge into fleet-observe | sensor-mesh | phase-3 |  |
 
 
 ---
@@ -580,4 +546,4 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 *This index is generated automatically by `/scripts/generate_features_index.py`.
 
 
-Last updated: 2026-11-28T02:11:40Z
+Last updated: 2026-11-29T02:12:48Z
