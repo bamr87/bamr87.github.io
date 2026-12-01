@@ -6,7 +6,7 @@ permalink: /about/features/
 sidebar:
   nav: about
 date: 2024-12-08T14:08:06-07:00
-lastmod: 2026-11-30T02:13:40Z
+lastmod: 2026-12-01T02:15:58Z
 ---
 
 
@@ -100,7 +100,7 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 | Fleet PR review workflow with one sticky summary | bamr87 | ci, governance, review | /bamr87/.github/workflows/pr-review.yml |
 | Quest Log showcase: every deep-dived repo gets an article, two LinkedIn drafts and a better first screen | bamr87 | deep-dive, showcase, linkedin, content, routine | /bamr87/.claude/skills/deep-dive-showcase/SKILL.md |
 | The editor is a front door: every harness surface from VS Code through tools/dash | bamr87 | vscode, editor, dash, debug, developer-experience | /bamr87/.vscode/launch.json |
-| Workloads placed across fleet nodes, with OpenTofu for node infrastructure | bamr87 | platform, nodes, forge, opentofu, iac, docker, placement, offload, console, mcp, tui | /bamr87/tools/fleetcore/nodes.py |
+| Workloads placed across fleet nodes, with OpenTofu for node infrastructure | bamr87 | platform, nodes, x870e, opentofu, iac, docker, placement, offload, console, mcp, tui | /bamr87/tools/fleetcore/nodes.py |
 | Run a loop's agent step locally from the console, the TUI and the MCP (loop-run) | bamr87 | console, tui, mcp, jev, loops, local | /loops/repo_scout |
 | JEV: the fleet doctor's step spec and local dry run (P3, step 1) | bamr87 | jev, ai, loops, local, fleet-pulse | /bamr87/tools/jev/steps/fleet-pulse/doctor.yml |
 | JEV: the evolution agent's step spec and local dry run (P3, step 2) | bamr87 | jev, ai, loops, local, repo-evolution | /bamr87/tools/jev/steps/repo-evolution/evolve.yml |
@@ -146,6 +146,9 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 | Where every repo deploys, by provider, read from the repos | bamr87 | clouds, deployments, azure, aws, gcp, oidc, iac, platform, portability | /bamr87/tools/fleetcore/clouds.py |
 | Another owner's console: the Harness Console shows the instance FLEET_HOME names | bamr87 | console, instance, adr-0011, bash-365, tenancy, identity | /bamr87/tools/fleetcore/instance.py |
 | Fleet instances created from the framework and kept aligned with it | bamr87 | instance, adr-0011, kit, drift, upgrade, alignment, tenancy | /bamr87/tools/instance_kit.py |
+| Local model tier: Kilo Code routes work to the node's pinned model under an Opus orchestrator, and JEV shadows tier 1 on it | bamr87 | local-llm, kilo-code, jev, evals, on-premise | /bamr87/kilo.jsonc |
+| PR queue as decisions: groups, one pull request in full, questions answered in the console, and the same tools for agents | bamr87 | console, pull-requests, decisions, mcp, fleetcore, governance | /bamr87/tools/console/web/src/pages/PrQueue.tsx |
+| Evaluators in Phoenix: span, session and JEV-outcome annotations, eval runs as experiments, and a local-model merge-intent judge | bamr87 | observability, phoenix, evals, jev, local-llm | /bamr87/.github/scripts/dash-gen/phoenix_evals.py |
 | Profile & résumé page | bamr87.github.io |  | /bamr87.github.io/README.md |
 | Featured projects table and portfolio pages under pages/ | bamr87.github.io |  | /bamr87.github.io/pages |
 | Dockerfile for local preview | bamr87.github.io |  | /bamr87.github.io/Dockerfile |
@@ -343,82 +346,6 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 | Client-side verification site | rsa-challenge |  | /rsa-challenge/site/index.html |
 | Seeded challenge ladder | rsa-challenge |  | /rsa-challenge/challenges/challenges.json |
 | Constitution missions | rsa-challenge |  | /rsa-challenge/docs/constitution.md |
-| tools/schema_lint.py | SCHEMA |  | /SCHEMA/tools/schema_lint.py |
-| Federation checks across submodule seams | SCHEMA |  | /SCHEMA/tools/schema_lint.py |
-| DISTRIBUTION.yml + tools/schema_dist.py | SCHEMA |  | /SCHEMA/DISTRIBUTION.yml |
-| CLAUDE.md protocol snippet | SCHEMA |  | /SCHEMA/protocol |
-| Seed templates and lint-green example fixture repos | SCHEMA |  | /SCHEMA/templates/SCHEMA.template.md |
-| Scenario test suite | SCHEMA |  | /SCHEMA/tests/test_schema_lint.py |
-| Lexer tokenizing identifiers, strings and punctuation, with spans and errors | schema-lang | phase-1 | /schema-lang/Cargo.toml |
-| CLI that reads a .schema file and prints tokens | schema-lang | phase-1 | /schema-lang/src/main.rs |
-| Standard CI gate | schema-lang | ci | /schema-lang/.github/workflows/ci.yml |
-| Constitution missions | schema-lang |  | /schema-lang/docs/constitution.md |
-| Project initialization wizard | scripts | scaffolding | /scripts/project-init.sh |
-| ForkMe repository forking/cloning | scripts | github | /scripts/FORKME/forkme.sh |
-| StashMe multi-repo cloud stash | scripts | multi-repo, backup | /scripts/STASHME/stashme.sh |
-| Git + GitHub repository creator | scripts | github, scaffolding | /scripts/git_init.sh |
-| Safe directory rename | scripts | filesystem | /scripts/rename-directory.sh |
-| Python package bootstrap | scripts | scaffolding, python | /scripts/create_package.sh |
-| Markdown prose unwrapper | scripts | docs, lint | /scripts/tools/unwrap-prose.py |
-| install.sh standalone installer | scripts |  | /scripts/install.sh |
-| install.sh --uninstall | scripts | install | /scripts/install.sh |
-| Shell completions for the toolbelt | scripts | dx, completions | /scripts/completions/ |
-| Minimal app binds to 127.0.0.1 only and serves a health route, with te | sec-lab | phase-1 | /sec-lab/pyproject.toml |
-| Standard CI gate | sec-lab | ci | /sec-lab/.github/workflows/ci.yml |
-| Constitution missions | sec-lab |  | /sec-lab/docs/constitution.md |
-| Portable C payload encoder producing JSON readings, with a host test | sensor-mesh | phase-1 | /sensor-mesh/platformio.ini |
-| Standard CI gate | sensor-mesh | ci | /sensor-mesh/.github/workflows/ci.yml |
-| Constitution missions | sensor-mesh |  | /sensor-mesh/docs/constitution.md |
-| Run code | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Stop all | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Log / output panel | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Syntax highlighting | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Server detection | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Keep-alive heartbeat | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Configuration | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Run / Stop commands | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Examples | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Run selection | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Recording | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Beautify / Align | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Tutorial webview | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Constitution missions | vs-sonic-pi |  | /vs-sonic-pi/docs/constitution.md |
-| Wagtail admin: pages, revisions, media, workflows | zer0-CMS | platform, admin, wagtail | /admin/ |
-| Agent suggestions, reviewed in the editor | zer0-CMS | platform, agents, governance | /admin/suggestions/page/ |
-| Agent review as a moderation task | zer0-CMS | platform, agents, workflow | /admin/workflows/ |
-| Agent runs report | zer0-CMS | platform, agents, reports | /admin/reports/agent-runs/ |
-| GraphQL API | zer0-CMS | platform, api, graphql | /graphql/ |
-| REST API: agent runs, graph, suggestions, tools | zer0-CMS | platform, api, rest, openapi | /api/v2/docs/ |
-| MCP server over the one tool registry | zer0-CMS | platform, api, mcp, agents | /mcp/ |
-| Jekyll sites imported and exported byte for byte | zer0-CMS | platform, jekyll, import, export | /zer0-CMS/content/importers/jekyll.py |
-| Health, readiness and version probes | zer0-CMS | platform, ops, probes | /readyz |
-| Request ids, the error envelope and structured logs | zer0-CMS | platform, ops, logging, errors | /api/v2/docs/ |
-| The studio: write, create and publish | zer0-CMS | studio, web, editor, publishing | /studio/write |
-| The studio's review inbox and revisions | zer0-CMS | studio, web, review, agents, governance | /studio/review |
-| Agent runs with a live step timeline | zer0-CMS | studio, web, agents | /studio/ai |
-| The studio's AI area: assistants, pipelines, output schemas, providers and models | zer0-CMS | studio, web, ai, assistants, pipelines, providers | /studio/ai |
-| Briefs, conversations and the editor's AI panel | zer0-CMS | studio, web, ai, briefs, conversations, editor | /studio/create/briefs |
-| The studio's Outbox desk: the belt, arena trials and the claim desk | zer0-CMS | studio, web, outbox, belt, claim-desk, pipelines | /studio/outbox |
-| A site's Voice tab: every layer of its voice, who reads it, and the guard on a text | zer0-CMS | studio, web, sites, voice, brand | /studio/sites |
-| Editorial directives become briefs, and the page that answers one closes it | zer0-CMS | studio, web, sites, briefs, automations, distribution, editorial | /studio/sites |
-| Content switches: the outlets' GitHub Actions loops, read against the hub's map and flipped with a reason | zer0-CMS | studio, web, sites, fleet, switches, github | /studio/sites/switches |
-| Metadata panel: front matter as typed controls | zer0-CMS | extension, editor | /zer0-CMS/src/panel/panelProvider.ts |
-| Dashboard: every site's content in one place | zer0-CMS | extension, dashboard | /zer0-CMS/src/dashboard/dashboardPanel.ts |
-| Governed publishing: draft → guard → approve → publish → ledger | zer0-CMS | extension, governance | /zer0-CMS/src/core/governance/ |
-| Bundled MCP server for the editor's agents | zer0-CMS | extension, mcp | /zer0-CMS/src/mcp/server.ts |
-| HTTP service exposing /healthz and /.well-known/openid-configuration | zer0-id | phase-1 | /zer0-id/go.mod |
-| Standard CI gate | zer0-id | ci | /zer0-id/.github/workflows/ci.yml |
-| Constitution missions | zer0-id |  | /zer0-id/docs/constitution.md |
-| Freestanding kernel object and Multiboot2 header build with host gcc/l | zer0-kernel | phase-1 | /zer0-kernel/Makefile |
-| Standard CI gate | zer0-kernel | ci | /zer0-kernel/.github/workflows/ci.yml |
-| Constitution missions | zer0-kernel |  | /zer0-kernel/docs/constitution.md |
-| Syntax highlighting | zpl-viewer |  | /zpl-viewer/src/providers |
-| Live canvas preview with zoom and paging | zpl-viewer |  | /zpl-viewer/src/previewPanel.ts |
-| Templates, snippets and Barcode Studio | zpl-viewer |  | /zpl-viewer/src/barcode |
-| Formatters, image import, format conversion | zpl-viewer |  | /zpl-viewer/src/formatting.ts |
-| Analysis: metrics, ink coverage, lint rules | zpl-viewer |  | /zpl-viewer/src/analysis |
-| Data merge of {{placeholder}} templates from CSV/TSV/JSON/JSONL | zpl-viewer |  | /zpl-viewer/src/data |
-| Deploy via raw TCP 9100 | zpl-viewer |  | /zpl-viewer/src/deploy |
 
 
 ## Requested / Backlog Features
@@ -476,6 +403,8 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 | On-premise compute node: local LLMs and Claude Code sessions on Amr's own machine (planned) | bamr87 | platform, nodes, local-llm, claude-code, weekly, housekeeping, cost | /bamr87/docs/ONPREM-COMPUTE.md |
 | Repository about section: a consistent public site map in every repo | bamr87 | governance, docs, readme, portfolio, standards | /bamr87/docs/ABOUT-SECTION.md |
 | Fleet-wide mission statements: one direction and three missions in constitution § 1 | bamr87 | governance, mission, constitution, standards | /bamr87/docs/constitution.md |
+| Every fleet repo ships VS Code tooling and aligned Claude Code slash commands that cross-reference | bamr87 | governance, vscode, editor, claude, slash-commands, developer-experience, standards | /bamr87/docs/constitution.md |
+| The fleet's standard UI/UX toolkit for new and reworked React/web surfaces | bamr87 | governance, frontend, ui, ux, design-system, accessibility, react, tailwind, shadcn, playwright, standards | /bamr87/docs/constitution.md |
 | Missions in constitution §1 | bamr87.github.io |  |  |
 | Missions in constitution §1 | bashcrawl |  |  |
 | Template gallery | cv-pro |  | /cv-pro/app/src/lib/latex-templates.ts |
@@ -575,50 +504,6 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 | File and API adapters for standalone use | recon-engine | build-step-6, adapter |  |
 | Missions in constitution §1 | recon-engine |  |  |
 | Missions in constitution §1 | rewind-arcade |  |  |
-| Missions in constitution §1 | SCHEMA |  |  |
-| schema_lint check --json | SCHEMA |  | /SCHEMA/tools/schema_lint.py |
-| AGENTS.md protocol snippet | SCHEMA |  | /SCHEMA/protocol |
-| Recursive-descent parser producing an AST | schema-lang | phase-2 |  |
-| Semantic checks with span-based diagnostics | schema-lang | phase-2 |  |
-| Emit SCHEMA.md contracts and gitorio blueprints | schema-lang | phase-3 |  |
-| Language server (LSP) for editors | schema-lang | phase-3 |  |
-| Missions in constitution §1 | scripts |  |  |
-| Safety guard: refuses to start on a non-loopback bind without an expli | sec-lab | phase-1 |  |
-| First challenge set: SQL injection and XSS with flags | sec-lab | phase-2 |  |
-| SAST workflow (Semgrep + Bandit) publishing SARIF | sec-lab | phase-2 |  |
-| DAST baseline scan with OWASP ZAP in CI against a container | sec-lab | phase-3 |  |
-| Fix write-ups linked per challenge | sec-lab | phase-3 |  |
-| PlatformIO project for esp32dev that builds | sensor-mesh | phase-1 |  |
-| Wi-Fi + MQTT publish loop with reconnect | sensor-mesh | phase-2 |  |
-| BME280 temperature/humidity driver | sensor-mesh | phase-2 |  |
-| OTA firmware updates | sensor-mesh | phase-3 |  |
-| MQTT → OTLP bridge into fleet-observe | sensor-mesh | phase-3 |  |
-| Autocomplete | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Hover documentation | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Error reporting | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Status bar | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Daemon auto-start | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Cue log | vs-sonic-pi |  | /vs-sonic-pi/src |
-| MIDI monitor | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Audio scope | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Multi-buffer workspaces | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Missions in constitution §1 | zer0-CMS |  |  |
-| JWKS endpoint with a generated signing key | zer0-id | phase-1 |  |
-| Authorization code + PKCE flow with a client registry | zer0-id | phase-2 |  |
-| ID token and access token issuance (RS256/EdDSA) | zer0-id | phase-2 |  |
-| WebAuthn passkey registration and login | zer0-id | phase-3 |  |
-| Conformance test run against the OpenID suite | zer0-id | phase-3 |  |
-| Kernel ELF links with a linker script and boots in QEMU (grub-mkrescue | zer0-kernel | phase-1 |  |
-| Serial and VGA text output drivers | zer0-kernel | phase-2 |  |
-| IDT, exceptions and timer interrupts | zer0-kernel | phase-2 |  |
-| Paging and physical frame allocator | zer0-kernel | phase-3 |  |
-| Round-robin scheduler and a minimal shell | zer0-kernel | phase-3 |  |
-| Preview ↔ source navigation | zpl-viewer |  | /zpl-viewer/src/previewPanel.ts |
-| Restricted Mode support | zpl-viewer |  | /zpl-viewer/package.json |
-| Density and orientation transforms | zpl-viewer |  | /zpl-viewer/src/core/pipeline.ts |
-| Diagnostic quick fixes and rule explanations | zpl-viewer |  | /zpl-viewer/src/diagnostics.ts |
-| PDF sheet layout | zpl-viewer |  | /zpl-viewer/src/webview/main.ts |
-| Missions in constitution §1 | zpl-viewer |  |  |
 
 
 ---
@@ -626,4 +511,4 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 *This index is generated automatically by `/scripts/generate_features_index.py`.
 
 
-Last updated: 2026-11-30T02:13:40Z
+Last updated: 2026-12-01T02:15:58Z
