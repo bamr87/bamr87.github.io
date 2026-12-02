@@ -6,7 +6,7 @@ permalink: /about/features/
 sidebar:
   nav: about
 date: 2024-12-08T14:08:06-07:00
-lastmod: 2026-12-01T02:15:58Z
+lastmod: 2026-12-02T02:16:22Z
 ---
 
 
@@ -485,6 +485,9 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 | Bubble Tea TUI dashboard combining probes | netprobe | phase-3 |  |
 | JSON output for scripting | netprobe | phase-3 |  |
 | Missions in constitution §1 | netprobe |  |  |
+| HTTP probe | netprobe | phase-3 |  |
+| Ping (TCP-connect, ICMP where permitted) | netprobe | phase-2 |  |
+| Configurable probe timeout | netprobe | phase-1 |  |
 | On-machine vision pass (local VLM cross-check) | ocrmd |  | /ocrmd/ocrmd/llm.py |
 | Structure-aware digital-PDF path | ocrmd |  | /ocrmd/ocrmd/pdfsrc.py |
 | Table-structure reconstruction for camera scans | ocrmd |  | /ocrmd/ocrmd/ocr.py |
@@ -511,4 +514,4 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 *This index is generated automatically by `/scripts/generate_features_index.py`.
 
 
-Last updated: 2026-12-01T02:15:58Z
+Last updated: 2026-12-02T02:16:22Z
