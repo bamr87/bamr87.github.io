@@ -2,13 +2,13 @@
 # Enriched project data + totals the homepage dashboard reads via site.data.portfolio.
 # Curate projects in _data/projects.yml and rerun the generator.
 owner: bamr87
-generated_at: '2026-12-02T02:16:27Z'
+generated_at: '2026-12-03T02:17:43Z'
 totals:
   public_repos: 43
   followers: 20
   shown: 12
   featured: 3
-  stars: 67
+  stars: 68
   languages:
     Python: 7
     JavaScript: 2
@@ -29,7 +29,7 @@ projects:
   - jekyll
   - learning-path
   - zer0-mistakes
-  pushed_at: '2026-12-01T22:26:56Z'
+  pushed_at: '2026-12-02T22:27:59Z'
   license: MIT
   repo_url: https://github.com/bamr87/it-journey
   site_url: https://it-journey.dev/
@@ -48,7 +48,7 @@ projects:
   - jekyll
   - jekyll-theme
   - ruby
-  pushed_at: '2026-12-01T15:33:04Z'
+  pushed_at: '2026-12-02T08:24:30Z'
   license: MIT
   repo_url: https://github.com/bamr87/zer0-mistakes
   site_url: https://zer0-mistakes.com/
@@ -67,7 +67,7 @@ projects:
   - github-pages
   - jekyll
   - monorepo
-  pushed_at: '2026-12-01T23:35:13Z'
+  pushed_at: '2026-12-02T17:27:47Z'
   license: MIT
   repo_url: https://github.com/bamr87/bamr87
   site_url: https://bamr87.github.io/bamr87/
@@ -75,7 +75,7 @@ projects:
   featured: false
   category: Learning & Docs
   description: A terminal game for learning the Linux command line by exploring a dungeon, one `cd` at a time.
-  stars: 51
+  stars: 52
   language: JavaScript
   topics:
   - bash
@@ -103,7 +103,7 @@ projects:
   - github-actions
   - github-app
   - python
-  pushed_at: '2026-12-01T15:58:05Z'
+  pushed_at: '2026-12-03T01:02:33Z'
   license: MIT
   repo_url: https://github.com/bamr87/githubai
   site_url: null
