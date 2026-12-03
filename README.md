@@ -1,6 +1,7 @@
 ---
 title: Profile & Résumé
-author: Amr
+description: "Amr Abdel-Motaleb's profile and résumé: financial and ERP systems, AI agents and automation, and the open-source projects behind them"
+author: bamr87
 class: Wizard
 layout: default
 permalink: /profile/

@@ -1,12 +1,12 @@
 ---
-title: search
+title: Search
 author: bamr87
-description: Search index for the site
+description: "Search every page, post, doc and note on the site by title, description, category or tag, with the full site index"
 categories:
   - search
 slug: search
 layout: index
-lastmod: 2023-03-11T01:12:55.441Z
+lastmod: 2026-12-03T00:00:00.000Z
 draft: draft
 permalink: /search/
 ---
