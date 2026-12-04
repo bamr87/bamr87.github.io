@@ -6,7 +6,7 @@ permalink: /about/features/
 sidebar:
   nav: about
 date: 2024-12-08T14:08:06-07:00
-lastmod: 2026-12-03T02:17:38Z
+lastmod: 2026-12-04T02:14:10Z
 ---
 
 
@@ -61,4 +61,4 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 *This index is generated automatically by `/scripts/generate_features_index.py`.
 
 
-Last updated: 2026-12-03T02:17:38Z
+Last updated: 2026-12-04T02:14:10Z

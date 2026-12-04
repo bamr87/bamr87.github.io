@@ -2,10 +2,10 @@
 # Enriched project data + totals the homepage dashboard reads via site.data.portfolio.
 # Curate projects in _data/projects.yml and rerun the generator.
 owner: bamr87
-generated_at: '2026-12-03T02:17:43Z'
+generated_at: '2026-12-04T02:14:14Z'
 totals:
-  public_repos: 43
-  followers: 20
+  public_repos: 42
+  followers: 19
   shown: 12
   featured: 3
   stars: 68
@@ -29,7 +29,7 @@ projects:
   - jekyll
   - learning-path
   - zer0-mistakes
-  pushed_at: '2026-12-02T22:27:59Z'
+  pushed_at: '2026-12-03T22:25:14Z'
   license: MIT
   repo_url: https://github.com/bamr87/it-journey
   site_url: https://it-journey.dev/
@@ -48,7 +48,7 @@ projects:
   - jekyll
   - jekyll-theme
   - ruby
-  pushed_at: '2026-12-02T08:24:30Z'
+  pushed_at: '2026-12-03T05:09:54Z'
   license: MIT
   repo_url: https://github.com/bamr87/zer0-mistakes
   site_url: https://zer0-mistakes.com/
@@ -67,7 +67,7 @@ projects:
   - github-pages
   - jekyll
   - monorepo
-  pushed_at: '2026-12-02T17:27:47Z'
+  pushed_at: '2026-12-03T21:57:36Z'
   license: MIT
   repo_url: https://github.com/bamr87/bamr87
   site_url: https://bamr87.github.io/bamr87/
@@ -187,7 +187,7 @@ projects:
   - react
   - sec-edgar
   - typescript
-  pushed_at: '2026-12-01T15:32:21Z'
+  pushed_at: '2026-12-03T21:56:00Z'
   license: MIT
   repo_url: https://github.com/bamr87/fredgar-ai
   site_url: https://bamr87.github.io/fredgar-ai/
