@@ -1,0 +1,12 @@
+{
+  "_generated": "Empty until Beit Shawarma's Google Business Profile is connected to zer0-CMS and a person chooses reviews to show (REPUTATION.md). Do not edit by hand: export it from zer0-CMS with `manage.py reputation export --profile <id> --out content/reviews.json`.",
+  "source": "Google",
+  "attribution": "Reviews from Google",
+  "title": "Beit Shawarma",
+  "maps_uri": "",
+  "review_uri": "",
+  "average": null,
+  "total": 0,
+  "synced_at": null,
+  "reviews": []
+}
