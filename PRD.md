@@ -58,6 +58,9 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | [PROFILE-008](features/features.yml) | Missions in constitution §1 | planned | [`docs/constitution.md`](docs/constitution.md) | §1.1 |
 | [PROFILE-009](features/features.yml) | Posts timeline and views | shipped | [`pages/_posts/2000-01-01-index.md`](pages/_posts/2000-01-01-index.md) · [`_includes/posts-timeline.html`](_includes/posts-timeline.html) | TBD |
 | [PROFILE-010](features/features.yml) | Beit Shawarma site preview | partial | [`beit-shawarma/index.html`](beit-shawarma/index.html) · [`src/beit-shawarma/README.md`](src/beit-shawarma/README.md) | TBD |
+| [PROFILE-011](features/features.yml) | Custom 404 page | planned | [docs](https://github.com/bamr87/bamr87.github.io/issues/87) | FR3 |
+| [PROFILE-012](features/features.yml) | Machine-readable résumé (JSON Resume) | planned | [docs](https://github.com/bamr87/bamr87.github.io/issues/88) | FR4 |
+| [PROFILE-013](features/features.yml) | Quest Log feed and series navigation | planned | [docs](https://github.com/bamr87/bamr87.github.io/issues/89) | FR5 |
 
 **Requirement → feature trace**
 
@@ -66,6 +69,9 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | TBD | PROFILE-001, PROFILE-003, PROFILE-004, PROFILE-005, PROFILE-006, PROFILE-007, PROFILE-009, PROFILE-010 |
 | FR2 | PROFILE-002 |
 | §1.1 | PROFILE-008 |
+| FR3 | PROFILE-011 |
+| FR4 | PROFILE-012 |
+| FR5 | PROFILE-013 |
 <!-- features:end -->
 
 ## 5. Requirements
@@ -74,6 +80,9 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 
 - FR1: Site builds with Jekyll on GitHub Pages
 - FR2: Portfolio data in `_data/projects.yml`
+- FR3: A missing URL returns a site-styled 404 page with navigation, search and links back to the homepage, posts, Quest Log and portfolio; it is never indexed (planned, PROFILE-011, [#87](https://github.com/bamr87/bamr87.github.io/issues/87))
+- FR4: The résumé is published as machine-readable data in the JSON Resume format at `/resume.json`, validated against that schema, with a printable version (planned, PROFILE-012, [#88](https://github.com/bamr87/bamr87.github.io/issues/88))
+- FR5: The Quest Log has its own Atom feed, and each entry links to the previous and next entry in the series (planned, PROFILE-013, [#89](https://github.com/bamr87/bamr87.github.io/issues/89))
 
 **Non-functional**
 
@@ -90,3 +99,4 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 ## 8. Links
 
 - [README.md](README.md) · [AGENTS.md](AGENTS.md) · [CHANGELOG.md](CHANGELOG.md)
+- Backlog of record: [GitHub Issues](https://github.com/bamr87/bamr87.github.io/issues) (`.github/sdlc.yml` `backlog.mode: issues`)

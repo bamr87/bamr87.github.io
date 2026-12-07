@@ -131,3 +131,27 @@ features:
     verified:
       date: 2026-11-24
       by: agent
+  - id: PROFILE-011
+    title: "Custom 404 page"
+    description: "A missing URL returns the site's own 404 page (theme navigation, search, links to the homepage, posts, Quest Log and portfolio) instead of GitHub's generic one; noindex and left out of the sitemap"
+    implemented: false
+    status: planned
+    prd: [FR3]
+    surface: ui
+    docs: "https://github.com/bamr87/bamr87.github.io/issues/87"
+  - id: PROFILE-012
+    title: "Machine-readable résumé (JSON Resume)"
+    description: "The résumé as data in the JSON Resume format at `/resume.json`, generated from one source in `_data/`, validated against the JSON Resume schema in tests, with a printable version linked from the profile"
+    implemented: false
+    status: planned
+    prd: [FR4]
+    surface: ui
+    docs: "https://github.com/bamr87/bamr87.github.io/issues/88"
+  - id: PROFILE-013
+    title: "Quest Log feed and series navigation"
+    description: "A Quest Log-only Atom feed (`/feed/quest-log.xml`, jekyll-feed categories) linked from `/quest-log/`, and previous/next links between entries in the series"
+    implemented: false
+    status: planned
+    prd: [FR5]
+    surface: ui
+    docs: "https://github.com/bamr87/bamr87.github.io/issues/89"
