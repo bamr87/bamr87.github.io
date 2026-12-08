@@ -6,7 +6,7 @@ permalink: /about/features/
 sidebar:
   nav: about
 date: 2024-12-08T14:08:06-07:00
-lastmod: 2026-12-07T02:13:19Z
+lastmod: 2026-12-08T02:14:59Z
 ---
 
 
@@ -220,9 +220,11 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 | A base Helm chart lints cleanly and renders a namespace + deployment | fleet-infra | phase-1 | /fleet-infra/charts/fleet-base |
 | Standard CI gate | fleet-infra | ci | /fleet-infra/.github/workflows/ci.yml |
 | Missions in constitution §1 | fleet-infra |  |  |
+| Ephemeral k3d smoke install of every chart in CI | fleet-infra | phase-2, deep-dive | /fleet-infra/.github/workflows/smoke.yml |
 | Shared Kotlin module with a fleet status model and JVM unit tests | fleet-mobile | phase-1 | /fleet-mobile/settings.gradle.kts |
 | Gradle build of the shared module in CI | fleet-mobile | phase-1 | /fleet-mobile/.github/workflows/ci.yml |
 | Standard CI gate | fleet-mobile | ci | /fleet-mobile/.github/workflows/ci.yml |
+| Missions in constitution §1 | fleet-mobile | governance | /fleet-mobile/docs/constitution.md |
 | docker compose stack (otel-collector, prometheus, grafana) | fleet-observe | phase-1 | /fleet-observe/compose.yml |
 | Standard CI gate | fleet-observe | ci | /fleet-observe/.github/workflows/ci.yml |
 | SEC EDGAR sync and ingest | fredgar-ai |  | /fredgar-ai/src/sec_edgar |
@@ -277,150 +279,6 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 | LSAT Learning Lab | law-ai |  | /law-ai/backend/law_ai/lsat |
 | Provenance and audit log | law-ai |  | /law-ai/backend/law_ai/audit |
 | LegalBench evaluation harness | law-ai |  | /law-ai/backend/law_ai/eval |
-| News sections Hacks / Tools / Field notes / Wire under pages/_posts/ | lifehacker.dev |  | /lifehacker.dev/pages/_posts |
-| Machine-readable brand in _data/brand/ | lifehacker.dev |  | /lifehacker.dev/_data/brand |
-| Content backlog _data/backlog.yml with a custom merge driver | lifehacker.dev |  | /lifehacker.dev/_data/backlog.yml |
-| Wire assignment editor _data/wire/sources.yml | lifehacker.dev |  | /lifehacker.dev/_data/wire/sources.yml |
-| Offline-generated cover art | lifehacker.dev |  | /lifehacker.dev/scripts/preview |
-| CI harness: Pages safe-mode build plus front-matter,… | lifehacker.dev |  | /lifehacker.dev/.github/workflows/ci.yml |
-| Author personas in _data/authors.yml | lifehacker.dev |  | /lifehacker.dev/_data/authors.yml |
-| Page feedback: Improve this page | lifehacker.dev |  | /lifehacker.dev/_config.yml |
-| Constitution missions | lifehacker.dev |  | /lifehacker.dev/docs/constitution.md |
-| Sub-agencies: self-contained site trees under agencies/ | lifehacker.dev |  | /lifehacker.dev/agencies |
-| Wargames agency at /wargames/ | lifehacker.dev |  | /lifehacker.dev/pages/_wargames |
-| TCP connect probe for host:port with timeout, exposed as a CLI subcommand | netprobe | phase-1 | /netprobe/main.go |
-| Standard CI gate | netprobe | ci | /netprobe/.github/workflows/ci.yml |
-| CLI: scan, ingest | ocrmd |  | /ocrmd/ocrmd/cli.py |
-| Local OCR: Apple Vision + RapidOCR voting (Tesseract… | ocrmd |  | /ocrmd/ocrmd/ocr.py |
-| Vision-model providers: Anthropic (default) and xAI | ocrmd |  | /ocrmd/ocrmd/llm.py |
-| Corpus per document | ocrmd |  | /ocrmd/ocrmd/store.py |
-| Exports: md, txt, json, jsonl | ocrmd |  | /ocrmd/ocrmd/export |
-| Structured-data ETL pipelines and destinations | ocrmd |  | /ocrmd/ocrmd/etl.py |
-| Component identification in figures | ocrmd |  | /ocrmd/ocrmd/pipelines/components.yaml |
-| Constitution missions | ocrmd |  | /ocrmd/docs/constitution.md |
-| Phone app for iOS and Android | ocrmd |  | /ocrmd/mobile/ |
-| Paired-device access and the /api/v1 contract | ocrmd |  | /ocrmd/ocrmd/web/v1.py |
-| Agents: scout (env/clock), claimant-a (fast), claimant-b… | outbox |  | /outbox/agents |
-| CLI: init, run, watch, score, suite, relay | outbox |  | /outbox/src/outbox/cli.py |
-| Task families: stale_fact, ambiguous, deadline | outbox |  | /outbox/tasks |
-| Relay to inboxes + ledger.jsonl | outbox |  | /outbox/src/outbox/mailbox.py |
-| Scoring: winner, correctness, confidence inversion, retracts | outbox |  | /outbox/src/outbox/score.py |
-| Belt profile: handoff messages through one gapless, crash-repairable relay | outbox |  | /outbox/src/outbox/belt.py |
-| Claim desk: race a draft's claims, resolve later, calibrate | outbox |  | /outbox/src/outbox/claimdesk.py |
-| Local end-to-end proof of the platform plan across the sibling repos | outbox |  | /outbox/e2e/run.py |
-| Constitution missions | outbox |  | /outbox/docs/constitution.md |
-| Episode catalog | ragio-ai | pipeline | /ragio-ai/ragio/catalog.py |
-| Local Whisper transcription | ragio-ai | pipeline, whisper | /ragio-ai/ragio/transcribe.py |
-| Segment chunking | ragio-ai | pipeline | /ragio-ai/ragio/chunk.py |
-| Vector index and episode summaries | ragio-ai | pipeline, qdrant, llamaindex | /ragio-ai/ragio/index.py |
-| Hybrid RAG with citations | ragio-ai | rag, ollama | /ragio-ai/ragio/rag.py |
-| Audio clips | ragio-ai | audio | /ragio-ai/ragio/clips.py |
-| Deep listen | ragio-ai | audio, optional | /ragio-ai/ragio/clips.py |
-| Retrieval evaluation | ragio-ai | eval | /ragio-ai/ragio/evaluate.py |
-| Web app | ragio-ai | fastapi, ui | /ragio-ai/app.py |
-| Health, readiness and version probes | ragio-ai | fastapi, ops | /ragio-ai/app.py |
-| Crawl | README |  | /README/scripts |
-| Extract | README |  | /README/context |
-| Navigate | README |  | /README/context |
-| Synthesize | README |  | /README/context |
-| Assemble | README |  | /README/context |
-| Index | README |  | /README/context |
-| Serve | README |  | /README/mcp |
-| Evolve | README |  | /README/hooks.d |
-| Published fleet documentation site | README | site, mkdocs, navigation | / |
-| MCP get_doc tool | README | mcp, retrieval | /README/mcp/server.py |
-| MCP provenance and trust markers | README | mcp, security, provenance | /README/mcp/server.py |
-| Fleet survey and docs review | README | survey, docs-review | /README/scripts/context_engine/survey.py |
-| Collect | README |  | /README/scripts/context_engine/collect.py |
-| Obsidian vault | README |  | /README/scripts/context_engine/vault.py |
-| Second brain notes | README |  | /README/scripts/context_engine/brain.py |
-| Obsidian views on the site | README | site, mkdocs, obsidian, graph | /brain/ |
-| Vault reads for agents | README |  | /README/mcp/server.py |
-| Vault workspace | README | site, mkdocs, obsidian, workspace | /brain/workspace/ |
-| Atlas and project emblems | README | site, mkdocs, navigation, illustration | /brain/atlas/ |
-| arcade/: React + canvas + Web Audio games | rewind-arcade |  | /rewind-arcade/arcade |
-| emulate/ / retro-pi/ | rewind-arcade |  | /rewind-arcade/emulate |
-| catalog/: cartridge-index (stdlib Python): dumps,… | rewind-arcade |  | /rewind-arcade/catalog |
-| systems/registry.yaml + docs encyclopedia | rewind-arcade |  | /rewind-arcade/systems/registry.yaml |
-| Tests that enforce the system-id map across pillars | rewind-arcade |  | /rewind-arcade/catalog/tests |
-| Arcade front-end baseline: skip link, not-found pages, meta, tokens, feedback | rewind-arcade |  | /rewind-arcade/arcade/src/App.tsx |
-| Generate challenges by bits or digits | rsa-challenge |  | /rsa-challenge/rsa_challenge/cli.py |
-| Public challenge file with commitments | rsa-challenge |  | /rsa-challenge/challenges/challenges.json |
-| Secrets kept out of git | rsa-challenge |  | /rsa-challenge/scripts/check_no_secrets.py |
-| Verify submissions from the CLI | rsa-challenge |  | /rsa-challenge/rsa_challenge/challenge.py |
-| Client-side verification site | rsa-challenge |  | /rsa-challenge/site/index.html |
-| Seeded challenge ladder | rsa-challenge |  | /rsa-challenge/challenges/challenges.json |
-| Constitution missions | rsa-challenge |  | /rsa-challenge/docs/constitution.md |
-| tools/schema_lint.py | SCHEMA |  | /SCHEMA/tools/schema_lint.py |
-| Federation checks across submodule seams | SCHEMA |  | /SCHEMA/tools/schema_lint.py |
-| DISTRIBUTION.yml + tools/schema_dist.py | SCHEMA |  | /SCHEMA/DISTRIBUTION.yml |
-| CLAUDE.md protocol snippet | SCHEMA |  | /SCHEMA/protocol |
-| Seed templates and lint-green example fixture repos | SCHEMA |  | /SCHEMA/templates/SCHEMA.template.md |
-| Scenario test suite | SCHEMA |  | /SCHEMA/tests/test_schema_lint.py |
-| Lexer tokenizing identifiers, strings and punctuation, with spans and errors | schema-lang | phase-1 | /schema-lang/Cargo.toml |
-| CLI that reads a .schema file and prints tokens | schema-lang | phase-1 | /schema-lang/src/main.rs |
-| Standard CI gate | schema-lang | ci | /schema-lang/.github/workflows/ci.yml |
-| Constitution missions | schema-lang |  | /schema-lang/docs/constitution.md |
-| Project initialization wizard | scripts | scaffolding | /scripts/project-init.sh |
-| ForkMe repository forking/cloning | scripts | github | /scripts/FORKME/forkme.sh |
-| StashMe multi-repo cloud stash | scripts | multi-repo, backup | /scripts/STASHME/stashme.sh |
-| Git + GitHub repository creator | scripts | github, scaffolding | /scripts/git_init.sh |
-| Safe directory rename | scripts | filesystem | /scripts/rename-directory.sh |
-| Python package bootstrap | scripts | scaffolding, python | /scripts/create_package.sh |
-| Markdown prose unwrapper | scripts | docs, lint | /scripts/tools/unwrap-prose.py |
-| install.sh standalone installer | scripts |  | /scripts/install.sh |
-| install.sh --uninstall | scripts | install | /scripts/install.sh |
-| Shell completions for the toolbelt | scripts | dx, completions | /scripts/completions/ |
-| Minimal app binds to 127.0.0.1 only and serves a health route, with te | sec-lab | phase-1 | /sec-lab/pyproject.toml |
-| Standard CI gate | sec-lab | ci | /sec-lab/.github/workflows/ci.yml |
-| Constitution missions | sec-lab |  | /sec-lab/docs/constitution.md |
-| Portable C payload encoder producing JSON readings, with a host test | sensor-mesh | phase-1 | /sensor-mesh/platformio.ini |
-| Standard CI gate | sensor-mesh | ci | /sensor-mesh/.github/workflows/ci.yml |
-| Constitution missions | sensor-mesh |  | /sensor-mesh/docs/constitution.md |
-| Run code | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Stop all | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Log / output panel | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Syntax highlighting | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Server detection | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Keep-alive heartbeat | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Configuration | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Run / Stop commands | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Examples | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Run selection | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Recording | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Beautify / Align | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Tutorial webview | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Constitution missions | vs-sonic-pi |  | /vs-sonic-pi/docs/constitution.md |
-| Wagtail admin: pages, revisions, media, workflows | zer0-CMS | platform, admin, wagtail | /admin/ |
-| Agent suggestions, reviewed in the editor | zer0-CMS | platform, agents, governance | /admin/suggestions/page/ |
-| Agent review as a moderation task | zer0-CMS | platform, agents, workflow | /admin/workflows/ |
-| Agent runs report | zer0-CMS | platform, agents, reports | /admin/reports/agent-runs/ |
-| GraphQL API | zer0-CMS | platform, api, graphql | /graphql/ |
-| REST API: agent runs, graph, suggestions, tools | zer0-CMS | platform, api, rest, openapi | /api/v2/docs/ |
-| MCP server over the one tool registry | zer0-CMS | platform, api, mcp, agents | /mcp/ |
-| Jekyll sites imported and exported byte for byte | zer0-CMS | platform, jekyll, import, export | /zer0-CMS/content/importers/jekyll.py |
-| Health, readiness and version probes | zer0-CMS | platform, ops, probes | /readyz |
-| Request ids, the error envelope and structured logs | zer0-CMS | platform, ops, logging, errors | /api/v2/docs/ |
-| The studio: write, create and publish | zer0-CMS | studio, web, editor, publishing | /studio/write |
-| The studio's review inbox and revisions | zer0-CMS | studio, web, review, agents, governance | /studio/review |
-| Agent runs with a live step timeline | zer0-CMS | studio, web, agents | /studio/ai |
-| The studio's AI area: assistants, pipelines, output schemas, providers and models | zer0-CMS | studio, web, ai, assistants, pipelines, providers | /studio/ai |
-| Briefs, conversations and the editor's AI panel | zer0-CMS | studio, web, ai, briefs, conversations, editor | /studio/create/briefs |
-| The studio's Outbox desk: the belt, arena trials and the claim desk | zer0-CMS | studio, web, outbox, belt, claim-desk, pipelines | /studio/outbox |
-| A site's Voice tab: every layer of its voice, who reads it, and the guard on a text | zer0-CMS | studio, web, sites, voice, brand | /studio/sites |
-| Editorial directives become briefs, and the page that answers one closes it | zer0-CMS | studio, web, sites, briefs, automations, distribution, editorial | /studio/sites |
-| Content switches: the outlets' GitHub Actions loops, read against the hub's map and flipped with a reason | zer0-CMS | studio, web, sites, fleet, switches, github | /studio/sites/switches |
-| Reputation: a site's Google Business Profile, its reviews, and AI-drafted replies a person approves | zer0-CMS | studio, web, reputation, google, reviews, agents, mcp | /studio/reputation |
-| Metadata panel: front matter as typed controls | zer0-CMS | extension, editor | /zer0-CMS/src/panel/panelProvider.ts |
-| Dashboard: every site's content in one place | zer0-CMS | extension, dashboard | /zer0-CMS/src/dashboard/dashboardPanel.ts |
-| Governed publishing: draft → guard → approve → publish → ledger | zer0-CMS | extension, governance | /zer0-CMS/src/core/governance/ |
-| Bundled MCP server for the editor's agents | zer0-CMS | extension, mcp | /zer0-CMS/src/mcp/server.ts |
-| HTTP service exposing /healthz and /.well-known/openid-configuration | zer0-id | phase-1 | /zer0-id/go.mod |
-| Standard CI gate | zer0-id | ci | /zer0-id/.github/workflows/ci.yml |
-| Constitution missions | zer0-id |  | /zer0-id/docs/constitution.md |
-| Freestanding kernel object and Multiboot2 header build with host gcc/l | zer0-kernel | phase-1 | /zer0-kernel/Makefile |
-| Standard CI gate | zer0-kernel | ci | /zer0-kernel/.github/workflows/ci.yml |
-| Constitution missions | zer0-kernel |  | /zer0-kernel/docs/constitution.md |
 
 
 ## Requested / Backlog Features
@@ -481,6 +339,9 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 | Every fleet repo ships VS Code tooling and aligned Claude Code slash commands that cross-reference | bamr87 | governance, vscode, editor, claude, slash-commands, developer-experience, standards | /bamr87/docs/constitution.md |
 | The fleet's standard UI/UX toolkit for new and reworked React/web surfaces | bamr87 | governance, frontend, ui, ux, design-system, accessibility, react, tailwind, shadcn, playwright, standards | /bamr87/docs/constitution.md |
 | Missions in constitution §1 | bamr87.github.io |  |  |
+| Custom 404 page | bamr87.github.io |  |  |
+| Machine-readable résumé (JSON Resume) | bamr87.github.io |  |  |
+| Quest Log feed and series navigation | bamr87.github.io |  |  |
 | Missions in constitution §1 | bashcrawl |  |  |
 | Bashcrawl as the source of the 3D dungeon crawl | bashcrawl |  | /bashcrawl/scripts |
 | Template gallery | cv-pro |  | /cv-pro/app/src/lib/latex-templates.ts |
@@ -497,19 +358,24 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 | Per-service Helm charts for fleet apps (ragio-ai, fredgar-ai) | fleet-infra | phase-3 |  |
 | Secrets management via SOPS/age, never plaintext in git | fleet-infra | phase-3 |  |
 | Rendered-manifest and IaC policy gate in CI | fleet-infra | phase-2, deep-dive |  |
-| Ephemeral k3d smoke install of every chart in CI | fleet-infra | phase-2, deep-dive |  |
 | Namespace security baseline: restricted Pod Security labels and default-deny NetworkPolicy | fleet-infra | phase-3, deep-dive |  |
 | Ktor client fetching hub fleet data | fleet-mobile | phase-2 |  |
 | Android app shell with a repo status list | fleet-mobile | phase-2 |  |
 | iOS target and Compose Multiplatform UI | fleet-mobile | phase-3 |  |
 | Notifications for failing CI and review requests | fleet-mobile | phase-3 |  |
-| Missions in constitution §1 | fleet-mobile |  |  |
+| Bot-run (AI lane) status view | fleet-mobile | phase-3, deep-dive |  |
+| Sign-in through zer0-id (OIDC) | fleet-mobile | phase-3, deep-dive |  |
+| Offline snapshot and freshness stamp | fleet-mobile | phase-2, deep-dive |  |
+| Deep links to the PR or failing run on GitHub | fleet-mobile | phase-2, deep-dive |  |
 | Prometheus scrapes the collector's own metrics | fleet-observe | phase-1 |  |
 | Grafana datasource and a fleet overview dashboard provisioned from fil | fleet-observe | phase-2 |  |
 | OTLP instrumentation guide and example for a fleet service | fleet-observe | phase-2 |  |
 | Alerting rules for service availability | fleet-observe | phase-3 |  |
 | Helm deployment onto fleet-infra | fleet-observe | phase-3 |  |
 | Missions in constitution §1 | fleet-observe |  |  |
+| Trace backend (Grafana Tempo) | fleet-observe | phase-4 |  |
+| Logs pipeline over OTLP | fleet-observe | phase-4 |  |
+| Fleet activity log ingest and dashboard | fleet-observe | phase-4 |  |
 | Core product roadmap | fredgar-ai |  |  |
 | Advanced / growth features | fredgar-ai |  |  |
 | Institutional holdings (13F) | fredgar-ai |  |  |
@@ -560,77 +426,6 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 | External citation verification | law-ai |  |  |
 | GraphRAG retrieval benchmark | law-ai |  |  |
 | lawmode legal-risk review for code (folded in) | law-ai |  | /law-ai/backend/law_ai/lawmode |
-| Hub-originated publishing in character voice | lifehacker.dev |  | /lifehacker.dev/_data/hub_intake.yml |
-| Concurrent port range scan with rate limiting | netprobe | phase-1 |  |
-| DNS lookup subcommand (A/AAAA/MX/TXT) | netprobe | phase-2 |  |
-| Traceroute view | netprobe | phase-2 |  |
-| Bubble Tea TUI dashboard combining probes | netprobe | phase-3 |  |
-| JSON output for scripting | netprobe | phase-3 |  |
-| Missions in constitution §1 | netprobe |  |  |
-| HTTP probe | netprobe | phase-3 |  |
-| Ping (TCP-connect, ICMP where permitted) | netprobe | phase-2 |  |
-| Configurable probe timeout | netprobe | phase-1 |  |
-| On-machine vision pass (local VLM cross-check) | ocrmd |  | /ocrmd/ocrmd/llm.py |
-| Structure-aware digital-PDF path | ocrmd |  | /ocrmd/ocrmd/pdfsrc.py |
-| Table-structure reconstruction for camera scans | ocrmd |  | /ocrmd/ocrmd/ocr.py |
-| index the full archive and reach eval hit@5 ≥ 0.85 on eval/questions.j | ragio-ai | roadmap, phase-1 |  |
-| route questions to candidate episodes via the summary collection befor | ragio-ai | roadmap, phase-2 |  |
-| GPU deep-listen mode re-transcribing cited ranges with a larger Whispe | ragio-ai | roadmap, phase-3 |  |
-| creative modes and an episode/people/themes knowledge graph | ragio-ai | roadmap, phase-4 |  |
-| speaker diarization attached to transcript segments | ragio-ai | roadmap, phase-5 |  |
-| Export pipeline metrics and traces over OTLP to bamr87/fleet-observe | ragio-ai | roadmap, phase-5 |  |
-| Missions in constitution §1 | ragio-ai |  |  |
-| Missions in constitution §1 | README |  |  |
-| Neutral schemas and the single monthly number | recon-engine | build-step-1, core |  |
-| Six-bucket decomposition, gross not net, with transfer logging | recon-engine | build-step-2, core |  |
-| Django ERP adapter and a minimal period view | recon-engine | build-step-3, adapter |  |
-| Learned expectation: one regression per GL account | recon-engine | build-step-4, statistical-layer |  |
-| Anomaly detection on standardized residuals | recon-engine | build-step-5, statistical-layer |  |
-| File and API adapters for standalone use | recon-engine | build-step-6, adapter |  |
-| Missions in constitution §1 | recon-engine |  |  |
-| Missions in constitution §1 | rewind-arcade |  |  |
-| Missions in constitution §1 | SCHEMA |  |  |
-| schema_lint check --json | SCHEMA |  | /SCHEMA/tools/schema_lint.py |
-| AGENTS.md protocol snippet | SCHEMA |  | /SCHEMA/protocol |
-| Recursive-descent parser producing an AST | schema-lang | phase-2 |  |
-| Semantic checks with span-based diagnostics | schema-lang | phase-2 |  |
-| Emit SCHEMA.md contracts and gitorio blueprints | schema-lang | phase-3 |  |
-| Language server (LSP) for editors | schema-lang | phase-3 |  |
-| Missions in constitution §1 | scripts |  |  |
-| Safety guard: refuses to start on a non-loopback bind without an expli | sec-lab | phase-1 |  |
-| First challenge set: SQL injection and XSS with flags | sec-lab | phase-2 |  |
-| SAST workflow (Semgrep + Bandit) publishing SARIF | sec-lab | phase-2 |  |
-| DAST baseline scan with OWASP ZAP in CI against a container | sec-lab | phase-3 |  |
-| Fix write-ups linked per challenge | sec-lab | phase-3 |  |
-| PlatformIO project for esp32dev that builds | sensor-mesh | phase-1 |  |
-| Wi-Fi + MQTT publish loop with reconnect | sensor-mesh | phase-2 |  |
-| BME280 temperature/humidity driver | sensor-mesh | phase-2 |  |
-| OTA firmware updates | sensor-mesh | phase-3 |  |
-| MQTT → OTLP bridge into fleet-observe | sensor-mesh | phase-3 |  |
-| Autocomplete | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Hover documentation | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Error reporting | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Status bar | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Daemon auto-start | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Cue log | vs-sonic-pi |  | /vs-sonic-pi/src |
-| MIDI monitor | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Audio scope | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Multi-buffer workspaces | vs-sonic-pi |  | /vs-sonic-pi/src |
-| Missions in constitution §1 | zer0-CMS |  |  |
-| JWKS endpoint with a generated signing key | zer0-id | phase-1 |  |
-| Authorization code + PKCE flow with a client registry | zer0-id | phase-2 |  |
-| ID token and access token issuance (RS256/EdDSA) | zer0-id | phase-2 |  |
-| WebAuthn passkey registration and login | zer0-id | phase-3 |  |
-| Conformance test run against the OpenID suite | zer0-id | phase-3 |  |
-| Signing-key rotation with JWKS overlap | zer0-id | phase-4 |  |
-| Persistent storage with SQLite backend | zer0-id | phase-4 |  |
-| Structured auth audit log | zer0-id | phase-4 |  |
-| Accessible passkey login UI | zer0-id | phase-4 |  |
-| Kernel ELF links with a linker script and boots in QEMU (grub-mkrescue | zer0-kernel | phase-1 |  |
-| Serial and VGA text output drivers | zer0-kernel | phase-2 |  |
-| IDT, exceptions and timer interrupts | zer0-kernel | phase-2 |  |
-| Paging and physical frame allocator | zer0-kernel | phase-3 |  |
-| Round-robin scheduler and a minimal shell | zer0-kernel | phase-3 |  |
 
 
 ---
@@ -638,4 +433,4 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 *This index is generated automatically by `/scripts/generate_features_index.py`.
 
 
-Last updated: 2026-12-07T02:13:19Z
+Last updated: 2026-12-08T02:14:59Z

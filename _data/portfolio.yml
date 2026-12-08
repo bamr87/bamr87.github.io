@@ -2,7 +2,7 @@
 # Enriched project data + totals the homepage dashboard reads via site.data.portfolio.
 # Curate projects in _data/projects.yml and rerun the generator.
 owner: bamr87
-generated_at: '2026-12-07T02:13:25Z'
+generated_at: '2026-12-08T02:15:03Z'
 totals:
   public_repos: 42
   followers: 19
@@ -29,7 +29,7 @@ projects:
   - jekyll
   - learning-path
   - zer0-mistakes
-  pushed_at: '2026-12-06T22:19:56Z'
+  pushed_at: '2026-12-07T22:20:16Z'
   license: MIT
   repo_url: https://github.com/bamr87/it-journey
   site_url: https://it-journey.dev/
@@ -48,7 +48,7 @@ projects:
   - jekyll
   - jekyll-theme
   - ruby
-  pushed_at: '2026-12-06T08:07:53Z'
+  pushed_at: '2026-12-08T02:12:55Z'
   license: MIT
   repo_url: https://github.com/bamr87/zer0-mistakes
   site_url: https://zer0-mistakes.com/
@@ -67,7 +67,7 @@ projects:
   - github-pages
   - jekyll
   - monorepo
-  pushed_at: '2026-12-06T13:18:53Z'
+  pushed_at: '2026-12-08T02:14:42Z'
   license: MIT
   repo_url: https://github.com/bamr87/bamr87
   site_url: https://bamr87.github.io/bamr87/
@@ -103,7 +103,7 @@ projects:
   - github-actions
   - github-app
   - python
-  pushed_at: '2026-12-05T07:01:08Z'
+  pushed_at: '2026-12-08T01:57:54Z'
   license: MIT
   repo_url: https://github.com/bamr87/githubai
   site_url: null
@@ -187,7 +187,7 @@ projects:
   - react
   - sec-edgar
   - typescript
-  pushed_at: '2026-12-05T14:52:56Z'
+  pushed_at: '2026-12-08T01:59:47Z'
   license: MIT
   repo_url: https://github.com/bamr87/fredgar-ai
   site_url: https://bamr87.github.io/fredgar-ai/
@@ -205,7 +205,7 @@ projects:
   - mcp
   - mkdocs
   - python
-  pushed_at: '2026-12-01T03:54:58Z'
+  pushed_at: '2026-12-08T02:13:37Z'
   license: MIT
   repo_url: https://github.com/bamr87/README
   site_url: https://bamr87.github.io/README/
@@ -222,7 +222,7 @@ projects:
   - developer-tools
   - github
   - scaffolding
-  pushed_at: '2026-11-23T10:42:42Z'
+  pushed_at: '2026-12-08T02:13:16Z'
   license: MIT
   repo_url: https://github.com/bamr87/scripts
   site_url: null
