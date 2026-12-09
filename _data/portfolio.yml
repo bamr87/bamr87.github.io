@@ -2,7 +2,7 @@
 # Enriched project data + totals the homepage dashboard reads via site.data.portfolio.
 # Curate projects in _data/projects.yml and rerun the generator.
 owner: bamr87
-generated_at: '2026-12-08T02:15:03Z'
+generated_at: '2026-12-09T02:12:39Z'
 totals:
   public_repos: 42
   followers: 19
@@ -29,7 +29,7 @@ projects:
   - jekyll
   - learning-path
   - zer0-mistakes
-  pushed_at: '2026-12-07T22:20:16Z'
+  pushed_at: '2026-12-08T22:20:12Z'
   license: MIT
   repo_url: https://github.com/bamr87/it-journey
   site_url: https://it-journey.dev/
@@ -48,7 +48,7 @@ projects:
   - jekyll
   - jekyll-theme
   - ruby
-  pushed_at: '2026-12-08T02:12:55Z'
+  pushed_at: '2026-12-08T03:08:11Z'
   license: MIT
   repo_url: https://github.com/bamr87/zer0-mistakes
   site_url: https://zer0-mistakes.com/
@@ -67,7 +67,7 @@ projects:
   - github-pages
   - jekyll
   - monorepo
-  pushed_at: '2026-12-08T02:14:42Z'
+  pushed_at: '2026-12-09T00:13:16Z'
   license: MIT
   repo_url: https://github.com/bamr87/bamr87
   site_url: https://bamr87.github.io/bamr87/
@@ -103,7 +103,7 @@ projects:
   - github-actions
   - github-app
   - python
-  pushed_at: '2026-12-08T01:57:54Z'
+  pushed_at: '2026-12-08T13:15:52Z'
   license: MIT
   repo_url: https://github.com/bamr87/githubai
   site_url: null
@@ -222,7 +222,7 @@ projects:
   - developer-tools
   - github
   - scaffolding
-  pushed_at: '2026-12-08T02:13:16Z'
+  pushed_at: '2026-12-08T02:32:22Z'
   license: MIT
   repo_url: https://github.com/bamr87/scripts
   site_url: null
