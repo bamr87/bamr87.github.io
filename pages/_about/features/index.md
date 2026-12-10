@@ -6,7 +6,7 @@ permalink: /about/features/
 sidebar:
   nav: about
 date: 2024-12-08T14:08:06-07:00
-lastmod: 2026-12-09T02:12:33Z
+lastmod: 2026-12-10T02:15:10Z
 ---
 
 
@@ -205,15 +205,6 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 | Constitution missions | ocrmd |  | /ocrmd/docs/constitution.md |
 | Phone app for iOS and Android | ocrmd |  | /ocrmd/mobile/ |
 | Paired-device access and the /api/v1 contract | ocrmd |  | /ocrmd/ocrmd/web/v1.py |
-| Agents: scout (env/clock), claimant-a (fast), claimant-b… | outbox |  | /outbox/agents |
-| CLI: init, run, watch, score, suite, relay | outbox |  | /outbox/src/outbox/cli.py |
-| Task families: stale_fact, ambiguous, deadline | outbox |  | /outbox/tasks |
-| Relay to inboxes + ledger.jsonl | outbox |  | /outbox/src/outbox/mailbox.py |
-| Scoring: winner, correctness, confidence inversion, retracts | outbox |  | /outbox/src/outbox/score.py |
-| Belt profile: handoff messages through one gapless, crash-repairable relay | outbox |  | /outbox/src/outbox/belt.py |
-| Claim desk: race a draft's claims, resolve later, calibrate | outbox |  | /outbox/src/outbox/claimdesk.py |
-| Local end-to-end proof of the platform plan across the sibling repos | outbox |  | /outbox/e2e/run.py |
-| Constitution missions | outbox |  | /outbox/docs/constitution.md |
 
 
 ## Requested / Backlog Features
@@ -332,4 +323,4 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 *This index is generated automatically by `/scripts/generate_features_index.py`.
 
 
-Last updated: 2026-12-09T02:12:33Z
+Last updated: 2026-12-10T02:15:10Z
