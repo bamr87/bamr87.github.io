@@ -6,7 +6,7 @@ permalink: /about/features/
 sidebar:
   nav: about
 date: 2024-12-08T14:08:06-07:00
-lastmod: 2026-12-11T02:14:37Z
+lastmod: 2026-12-12T02:13:55Z
 ---
 
 
@@ -129,52 +129,6 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 | Missions in constitution §1 | fleet-mobile | governance | /fleet-mobile/docs/constitution.md |
 | docker compose stack (otel-collector, prometheus, grafana) | fleet-observe | phase-1 | /fleet-observe/compose.yml |
 | Standard CI gate | fleet-observe | ci | /fleet-observe/.github/workflows/ci.yml |
-| SEC EDGAR sync and ingest | fredgar-ai |  | /fredgar-ai/src/sec_edgar |
-| Financial data warehouse | fredgar-ai |  | /fredgar-ai/src/warehouse |
-| REST API v1 | fredgar-ai |  | /fredgar-ai/src/api |
-| React dashboard | fredgar-ai |  | /fredgar-ai/frontend/src |
-| Versioned reference data | fredgar-ai |  | /fredgar-ai/data/reference |
-| Leadership narrative analyzer (optional AI) | fredgar-ai |  | /fredgar-ai/src/warehouse/services/leadership_ai.py |
-| Core finance formulas and ratio metrics | fredgar-ai | metrics, ratios, valuation | /fredgar-ai/src/warehouse/services/finance_formulas.py |
-| FRED transforms and vintages | fredgar-ai | macro, fred, transforms, vintages | /fredgar-ai/src/public_data/services/transforms.py |
-| Company metric vs macro overlay | fredgar-ai | macro, fred, charts | /fredgar-ai/src/warehouse/services/macro_overlay.py |
-| Python package with an EDGAR User-Agent config and tests | fredgar-ai | edgar-pipeline, phase-1 | /fredgar-ai/edgar-pipeline/src/edgar_pipeline/config.py |
-| CI gate for the EDGAR pipeline | fredgar-ai | edgar-pipeline, ci | /fredgar-ai/.github/workflows/ci.yml |
-| One-command install of the Claude lanes | githubai |  | /githubai/setup |
-| Repo-type profiles | githubai |  | /githubai/profiles |
-| Issue triage | githubai |  | /githubai/.github/workflows/claude-triage.yml |
-| Implement and auto-merge lanes | githubai |  | /githubai/.github/workflows/claude-implement.yml |
-| PR review, maintenance and release lanes | githubai |  | /githubai/.github/workflows/claude-review.yml |
-| GitHub App relay and org policy | githubai |  | /githubai/app |
-| Constitution missions | githubai |  | /githubai/docs/constitution.md |
-| The agent identity App | githubai |  | /githubai/app/identity |
-| Drag-and-drop canvas | gitorio |  | /gitorio/app/src/canvas |
-| Blueprint → Actions workflow compiler with vitest invariant tests | gitorio |  | /gitorio/app/src/compiler |
-| Demo mode ?demo=1 on a fixture-backed three-repo fleet | gitorio |  | /gitorio/app/src/demo |
-| Fleet Ops cockpit and telemetry views | gitorio |  | /gitorio/app/src/fleet |
-| Packages absorbed under packages/ | gitorio |  | /gitorio/packages |
-| Docker and VS Code task/debug workflows | gitorio |  | /gitorio/.vscode/tasks.json |
-| Constitution missions | gitorio |  | /gitorio/docs/constitution.md |
-| Framework addon with zero-dependency test runner | godotgo |  | /godotgo/framework/addons |
-| Sample games: orb-run, leap, swarm, shift, cascade, shellkeep | godotgo |  | /godotgo/games |
-| Tools: install_godot, verify, run, export, new_game | godotgo |  | /godotgo/tools |
-| Generated placeholder sprites/sounds/meshes | godotgo |  | /godotgo/tools/gen_assets.py |
-| Docker image and CI verifying every project in parallel | godotgo |  | /godotgo/docker/Dockerfile |
-| Claude Code settings | godotgo |  | /godotgo/.claude/settings.json |
-| Shellkeep: a 3D dungeon crawl that teaches the command line | godotgo |  | /godotgo/games/shellkeep |
-| Parallax backgrounds | godotgo |  | /godotgo/framework/addons/godotgo/util/parallax.gd |
-| Jekyll site generation | it-journey | site, jekyll, build | / |
-| Algolia Search indexing | it-journey | search, algolia | /search/ |
-| Auto features index generation | it-journey | automation, features | /about/features/ |
-| Quest collection | it-journey |  | /quests/ |
-| Interactive terminal interface | it-journey |  | /it-journey/journey.sh |
-| Docker development and quest validation | it-journey |  | /it-journey/docker-compose.yml |
-| Quest validation workflow | it-journey |  | /it-journey/.github/workflows/quest-validation.yml |
-| Front matter validation | it-journey |  | /it-journey/.github/workflows/frontmatter-validation.yml |
-| Link health check | it-journey |  | /it-journey/scripts/validation/link-checker.py |
-| PRD synchronization (prd-machine) | it-journey |  | /it-journey/scripts/prd-machine |
-| Quest Atom feed | it-journey | feed, atom, quests | /quests/feed.xml |
-| Quest page feedback | it-journey | feedback, quests, issues | /quests/ |
 
 
 ## Requested / Backlog Features
@@ -223,33 +177,6 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 | Trace backend (Grafana Tempo) | fleet-observe | phase-4 |  |
 | Logs pipeline over OTLP | fleet-observe | phase-4 |  |
 | Fleet activity log ingest and dashboard | fleet-observe | phase-4 |  |
-| Core product roadmap | fredgar-ai |  |  |
-| Advanced / growth features | fredgar-ai |  |  |
-| Institutional holdings (13F) | fredgar-ai |  |  |
-| Watchlist and new-filing alerts | fredgar-ai |  |  |
-| Fetch company submissions JSON with rate limiting (10 req/s cap) | fredgar-ai | edgar-pipeline, phase-1 |  |
-| Dagster assets for raw submissions and company facts | fredgar-ai | edgar-pipeline, phase-2 |  |
-| dbt project on DuckDB with staging and mart models | fredgar-ai | edgar-pipeline, phase-2 |  |
-| MLflow-tracked baseline model on filing features | fredgar-ai | edgar-pipeline, phase-3 |  |
-| Export marts consumed by fredgar-ai and law-ai | fredgar-ai | edgar-pipeline, phase-3 |  |
-| Constitution missions (edgar-pipeline) | fredgar-ai | edgar-pipeline, governance |  |
-| Harness Studio live map (Observe over fleetgraph/v1) | gitorio |  | /gitorio/app/src/map |
-| Design fragments from the blueprint editor | gitorio |  | /gitorio/app/src/canvas |
-| Manage via confirm-gated hub console ops | gitorio |  | /gitorio/app/src/fleet |
-| Console embed of the live map | gitorio |  | /gitorio/app/src/state |
-| JEV numbering and main-only generated files | gitorio |  | /gitorio/features |
-| Engine/API layer over fleetgraph/v1 | gitorio |  | /gitorio/app/src |
-| Plugin SDK: node types, engine adapters, config-driven behavior | gitorio |  | /gitorio/app/src/machines |
-| Community release 1.0 | gitorio |  | /gitorio/release-please-config.json |
-| PerfectPixel Studio sprite-sheet import | godotgo |  | /godotgo/framework/addons |
-| Missions in constitution §1 | godotgo |  |  |
-| Shellkeep as the engine for command-line dungeons, with a web build | godotgo |  | /godotgo/games/shellkeep |
-| Blog posts | it-journey |  | /posts/ |
-| Documentation section | it-journey |  | /docs/ |
-| Jupyter notebooks | it-journey |  | /notebooks/ |
-| Quest editorial charter | it-journey | governance, editorial, quests |  |
-| Editorial charter CI checks | it-journey | governance, ci, quests |  |
-| Missions in constitution §1 | it-journey |  |  |
 
 
 ---
@@ -257,4 +184,4 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 *This index is generated automatically by `/scripts/generate_features_index.py`.
 
 
-Last updated: 2026-12-11T02:14:37Z
+Last updated: 2026-12-12T02:13:55Z
