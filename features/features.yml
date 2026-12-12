@@ -117,7 +117,7 @@ features:
       by: agent
   - id: PROFILE-010
     title: "Beit Shawarma site preview"
-    description: "A static rebuild of a restaurant client's site (beitshawarma.com): home, menu, catering (party trays and a request form), about and contact pages, published as a noindex preview at `/beit-shawarma/` from source in `src/beit-shawarma/`; launch on the restaurant's own domain is pending"
+    description: "A static rebuild of a restaurant client's site (beitshawarma.com): home, menu, catering (party trays and a request form), about and contact pages, published as a noindex preview at `/beit-shawarma/` from source in `src/beit-shawarma/`, with a reviews band that shows the Google reviews a person chose in zer0-CMS (`content/reviews.json`, empty until the profile is connected; see `src/beit-shawarma/REPUTATION.md`); launch on the restaurant's own domain is pending"
     implemented: true
     status: partial
     prd: [TBD]

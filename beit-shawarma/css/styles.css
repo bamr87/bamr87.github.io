@@ -232,6 +232,16 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* ---------- reviews ---------- */
 .stars { display: flex; justify-content: center; gap: 4px; color: var(--saffron); margin-bottom: 12px; }
 .stars .icon { width: 26px; height: 26px; fill: currentColor; }
+.stars-sm { justify-content: flex-start; margin-bottom: 8px; }
+.stars-sm .icon { width: 18px; height: 18px; }
+.review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 8px 0 20px; text-align: left; }
+.review-card { margin: 0; padding: 24px 22px; background: rgba(251, 239, 217, 0.06); border-top: 3px solid var(--saffron); display: flex; flex-direction: column; }
+.review-card blockquote { margin: 0 0 16px; flex: 1; }
+.review-card blockquote p { margin: 0; font-size: 1.05rem; line-height: 1.55; }
+.review-card figcaption { font: 500 0.9rem/1.4 var(--font-head); letter-spacing: 0.06em; text-transform: uppercase; color: var(--saffron); }
+.review-source { font-size: 0.9rem; margin: 0 0 16px; }
+.review-source a { color: var(--on-dark); }
+@media (max-width: 960px) { .review-grid { grid-template-columns: 1fr; max-width: 640px; margin-inline: auto; } }
 
 /* ---------- visit: info + map, edge to edge ---------- */
 .visit { display: grid; grid-template-columns: 1fr 1fr; min-height: 480px; }
