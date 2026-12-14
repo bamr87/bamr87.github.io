@@ -2,10 +2,10 @@
 # Enriched project data + totals the homepage dashboard reads via site.data.portfolio.
 # Curate projects in _data/projects.yml and rerun the generator.
 owner: bamr87
-generated_at: '2026-12-13T02:15:08Z'
+generated_at: '2026-12-14T02:15:14Z'
 totals:
   public_repos: 44
-  followers: 19
+  followers: 18
   shown: 12
   featured: 3
   stars: 72
@@ -29,7 +29,7 @@ projects:
   - jekyll
   - learning-path
   - zer0-mistakes
-  pushed_at: '2026-12-13T01:34:33Z'
+  pushed_at: '2026-12-13T07:02:43Z'
   license: MIT
   repo_url: https://github.com/bamr87/it-journey
   site_url: https://it-journey.dev/
@@ -67,7 +67,7 @@ projects:
   - github-pages
   - jekyll
   - monorepo
-  pushed_at: '2026-12-13T01:00:25Z'
+  pushed_at: '2026-12-13T16:43:38Z'
   license: MIT
   repo_url: https://github.com/bamr87/bamr87
   site_url: https://bamr87.github.io/bamr87/
@@ -157,7 +157,7 @@ projects:
   - sonic-pi
   - typescript
   - vscode-extension
-  pushed_at: '2026-12-01T15:23:20Z'
+  pushed_at: '2026-12-13T07:57:26Z'
   license: ''
   repo_url: https://github.com/bamr87/vs-sonic-pi
   site_url: null
@@ -187,7 +187,7 @@ projects:
   - react
   - sec-edgar
   - typescript
-  pushed_at: '2026-12-12T14:52:23Z'
+  pushed_at: '2026-12-13T07:05:41Z'
   license: MIT
   repo_url: https://github.com/bamr87/fredgar-ai
   site_url: https://bamr87.github.io/fredgar-ai/
@@ -205,7 +205,7 @@ projects:
   - mcp
   - mkdocs
   - python
-  pushed_at: '2026-12-12T17:26:02Z'
+  pushed_at: '2026-12-13T05:29:53Z'
   license: MIT
   repo_url: https://github.com/bamr87/README
   site_url: https://bamr87.github.io/README/
