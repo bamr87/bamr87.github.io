@@ -1,16 +1,29 @@
 # Site generation scripts
 
-> The generators that write the site's portfolio, features index and collections reference from curated sources, how to run each one, and the validator other repos use for their features metadata.
+> The scripts that build the site and refresh its data: the Node build under `site/`, the fleet and résumé sync, the Python generators for GitHub metadata and the features index, and the validator other repos use for their features metadata.
 
-The two GitHub-backed generators follow the same pattern: a small curated source plus live GitHub metadata becomes committed, deterministic Markdown. All three are idempotent: a rerun with no input change writes nothing.
+Every script that writes a committed file is idempotent and has a `--check` mode: a rerun with no input change writes nothing. Where each file comes from is tabled in [docs/DATA.md](../docs/DATA.md).
 
-## `generate_portfolio.py` — profile / portfolio landing page
+## `site/` — the build
 
-Reads the curated registry `_data/projects.yml`, fetches live metadata for each repo from the GitHub API (stars, language, homepage / GitHub Pages URL, topics, license, last commit), and writes three outputs:
+`npm run build` runs Vite with [`site/vite-plugin.mjs`](site/vite-plugin.mjs), which compiles `_data/` and the Markdown collections into the modules the app imports and, after Vite writes `dist/`, adds a static page per address, redirects, feeds and the sitemap ([docs/DEPLOY.md](../docs/DEPLOY.md), [docs/CONTENT.md](../docs/CONTENT.md)).
 
-- `_data/portfolio.yml` — enriched data and totals the homepage dashboard (`index.html`) renders via `site.data.portfolio`.
-- `pages/_about/portfolio/index.md` — the full showcase, grouped by category.
-- the `<!-- AUTO:portfolio:start -->…<!-- AUTO:portfolio:end -->` span in `README.md` — the featured table on the GitHub profile and the `/profile/` page.
+| Script | What it does |
+| --- | --- |
+| `site/lib/content.mjs`, `site/lib/markdown.mjs` | Read the collections named in `_data/site.yml`: front matter, addresses, legacy redirects, and Markdown written in Jekyll's dialect |
+| `site/lib/build.mjs` | Joins settings, fleet, résumé, features, demos and content; lists every address |
+| `site/lib/outputs.mjs` | Writes the page per address, redirect pages, `feed.xml`, `sitemap.xml`, `robots.txt`, `404.html`, `resume.json` |
+| `site/sync-fleet.mjs` | Refreshes `_data/fleet.json`, `_data/resume.json` and `public/theme.css` from the hub's snapshot and bamr87/cv-pro. Needs the network; `--check` exits 1 when a refresh would change a file |
+| `site/check-links.mjs` | `npm run check:links`: every internal link in `dist/` resolves |
+| `site/report.mjs` | Prints stubs, missing images and unresolved Liquid; `--all` for every notice |
+| `site/site.test.mjs` | The build's tests (`npm test`), including the list of addresses that must keep answering (`site/fixtures/legacy-urls.txt`) and the JSON Resume schema |
+
+## `generate_portfolio.py` — GitHub metadata and the README table
+
+Reads the curated registry `_data/projects.yml`, fetches live metadata for each repo from the GitHub API (stars, language, homepage / GitHub Pages URL, topics, license, last commit), and writes two outputs:
+
+- `_data/portfolio.yml` — enriched data and totals. The site build overlays it on the fleet rows (`site/lib/build.mjs` `mergeFleet`).
+- the `<!-- AUTO:portfolio:start -->…<!-- AUTO:portfolio:end -->` span in `README.md` — the featured table on the repository's front page.
 
 ```bash
 python3 scripts/generate_portfolio.py            # regenerate (writes only what changed)
@@ -18,9 +31,9 @@ python3 scripts/generate_portfolio.py --check    # CI drift gate: exit 1 if outp
 python3 scripts/generate_portfolio.py --owner bamr87 --token "$GH_TOKEN"
 ```
 
-To add / reorder / feature a project, edit `_data/projects.yml` (display order = file order) and rerun — do not hand-edit the generated files. A token resolves from `--token`, then `FEATURES_GITHUB_TOKEN`/`GITHUB_TOKEN`/`GH_TOKEN`, then `gh auth token`; public repos work without one but share a low rate limit. Output is timestamp-stable, so a no-op rerun produces no diff. See `.claude/skills/profile-portfolio/SKILL.md` for the full workflow.
+To feature a project or change its blurb, edit `_data/projects.yml` and rerun — do not hand-edit the generated files. A token resolves from `--token`, then `FEATURES_GITHUB_TOKEN`/`GITHUB_TOKEN`/`GH_TOKEN`, then `gh auth token`; public repos work without one but share a low rate limit. Output is timestamp-stable, so a no-op rerun produces no diff. See `.claude/skills/profile-portfolio/SKILL.md` for the full workflow.
 
-The generator **fails closed**: if any GitHub fetch fails (a rate-limited request is retried once, honouring `Retry-After` up to 60 s), it prints `error: N GitHub fetch(es) failed (…); nothing written` and exits 2 without touching any of the three outputs, so a rate-limited CI run can never replace good links with degraded ones. When the API reports a repo under a different owner or name (a rename or transfer), it prints `warn: <registry URL> moved to <actual URL>`, and the links and badges use the resolved `full_name`; update `_data/projects.yml` to match. The nightly `generate-features-index.yml` passes its own `github.token` explicitly and commits `_data/portfolio.yml` alongside the page and the README.
+The generator **fails closed**: if any GitHub fetch fails (a rate-limited request is retried once, honouring `Retry-After` up to 60 s), it prints `error: N GitHub fetch(es) failed (…); nothing written` and exits 2 without touching either output, so a rate-limited CI run can never replace good links with degraded ones. When the API reports a repo under a different owner or name (a rename or transfer), it prints `warn: <registry URL> moved to <actual URL>`, and the links use the resolved `full_name`; update `_data/projects.yml` to match. The nightly `generate-features-index.yml` passes its own `github.token` explicitly and commits `_data/portfolio.yml` alongside the README.
 
 ## `generate_features_index.py` — consolidated features index
 
@@ -50,7 +63,7 @@ Running locally:
 
 ```bash
 # Install script dependencies (PyYAML, pytest for tests)
-python3 -m pip install -r scripts/requirements.txt
+python3 -m pip install -r requirements.txt
 
 # Local mode (workspace contains sibling repos):
 python3 scripts/generate_features_index.py --mode=local --root=/path/to/repos
@@ -65,23 +78,12 @@ FEATURES_GITHUB_TOKEN=$GH_TOKEN python3 scripts/generate_features_index.py --mod
 
 The script writes to `pages/_about/features/index.md` by default — make sure the repository has commit access if you plan to have a scheduled GitHub Action commit updates automatically.
 
-Automation: `.github/workflows/generate-features-index.yml` ("Regenerate site indexes") runs both GitHub-backed generators nightly at 02:00 UTC and on `workflow_dispatch` (the features index in remote mode), with the `FEATURES_GITHUB_TOKEN` secret. It runs `scripts/tests` first (non-blocking) and commits any change with `[skip ci]`. Each repo declares its features in a short `features/features.yml` (this repo's is the example).
+Automation: `.github/workflows/generate-features-index.yml` ("Regenerate site indexes") runs `site/sync-fleet.mjs` and both GitHub-backed generators nightly at 02:00 UTC and on `workflow_dispatch` (the features index in remote mode), with the `FEATURES_GITHUB_TOKEN` secret. It runs `scripts/tests` first (non-blocking), checks that the refreshed data still builds, commits any change with `[skip ci]`, and then deploys. Each repo declares its features in a short `features/features.yml` (this repo's is the example).
 
 If you'd like, the script can be extended to fetch additional context (issues, PRs, changelog, release tags) or render richer tables, badges and links.
 
 Validator: a minimal validator is available at `scripts/validate_features.py`. Repositories can copy `scripts/feature-validator-template.yml` into `.github/workflows/` to run it on pull requests, so their `features` metadata is checked before changes are merged.
 
-## `generate_collections_reference.py` — collections reference
-
-Reads `_config.yml` (`collections_dir`, `collections:`, `defaults:`) and writes [`docs/reference/collections.md`](../docs/reference/collections.md): every declared collection with its directory, whether that directory exists, its permalink, and the layout and sidebar its front-matter defaults resolve to. No network, no token.
-
-```bash
-python3 scripts/generate_collections_reference.py           # rewrite the reference
-python3 scripts/generate_collections_reference.py --check   # exit 1 if it is stale
-```
-
-`scripts/tests/test_generate_collections_reference.py` runs the same check, so editing a collection or a default without regenerating fails the tests.
-
 ## Tests
 
-`python -m pytest -q scripts/tests` from the repo root. Besides the generator unit tests, `tests/test_content_links.py` is an offline guard over `pages/`: hosts verified dead may only be linked through a `web.archive.org` snapshot, the retired `{{ site.github_user }}.netlify.*` mirror is never hyperlinked, no image loads over plain `http://` (mixed content), and the Markdown cheat sheet's Liquid example stays a single raw code block. When a link dies, replace it with a Wayback snapshot if one exists (otherwise unlink it and keep the text), and add the host to `DEAD` there.
+`python -m pytest -q scripts/tests` from the repo root (the build's own tests are `npm test`). Besides the generator unit tests, `tests/test_site_metadata.py` checks site identity, authors, post file names and that no Jekyll scaffolding has returned, and `tests/test_content_links.py` is an offline guard over `pages/`: hosts verified dead may only be linked through a `web.archive.org` snapshot, the retired `{{ site.github_user }}.netlify.*` mirror is never hyperlinked, no image loads over plain `http://` (mixed content), and the Markdown cheat sheet's Liquid example stays a single raw code block. When a link dies, replace it with a Wayback snapshot if one exists (otherwise unlink it and keep the text), and add the host to `DEAD` there.

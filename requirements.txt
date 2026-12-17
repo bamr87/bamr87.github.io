@@ -1,0 +1,4 @@
+# Generator and test dependencies (scripts/). A root file so the shared CI gate
+# (bamr87/bamr87 standard-ci.yml) sets Python up and runs pytest.
+pyyaml>=6.0
+pytest>=7.0

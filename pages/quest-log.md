@@ -27,32 +27,6 @@ The plan: every repository that gets its deep dive also gets an entry here. What
 
 A corporate status report rounds everything to a color. This one gets a score out of 100 once the deep dive records it, and links to the open issues.
 
-## The entries
-
-{% assign quests = site.posts | where_exp: "post", "post.categories contains 'quest-log'" %}
-{% if quests.size > 0 %}
-Newest first.
-
-<div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
-{% for post in quests %}
-{% assign img = post.preview %}
-{% if img %}{% unless img contains '://' %}{% assign first = img | slice: 0 %}{% if first != '/' %}{% assign img = '/' | append: img %}{% endif %}{% unless img contains '/assets/' %}{% assign img = site.public_folder | append: img %}{% endunless %}{% assign img = img | relative_url %}{% endunless %}{% endif %}
-<div class="col">
-<article class="card h-100 position-relative">
-{% if img %}<img src="{{ img }}" class="card-img-top" alt="" loading="lazy">{% endif %}
-<div class="card-body">
-<h3 class="h5 card-title"><a class="stretched-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-<p class="card-text">{{ post.sub-title | default: post.description | escape }}</p>
-</div>
-<div class="card-footer"><small class="text-body-secondary"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time></small></div>
-</article>
-</div>
-{% endfor %}
-</div>
-{% else %}
-No entries yet. The first one appears here the day it is published.
-{% endif %}
-
 ## Follow along
 
 Each entry is also drafted as a LinkedIn post, and it goes out only after I approve it. To catch them as they land, follow [Amr Abdel-Motaleb on LinkedIn](https://linkedin.com/in/amrabdel).

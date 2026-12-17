@@ -1,7 +1,9 @@
 ---
 title: Purpose
+description: "A statement of purpose: why I work on information technology education and open-source tools."
+author: bamr87
 date: 2024-05-11T22:54:10.783Z
-lastmod: 2024-05-11T22:54:10.783Z
+lastmod: 2026-12-17T00:00:00.000Z
 ---
 
 ## Statement of Purpose
@@ -10,46 +12,31 @@ The comprehension of our universe is constantly morphed by the information avail
 
 ## Goals
 
-Personal Knowledge Management
-
-Technological Literacy
-
-Information Truth
+- Personal knowledge management
+- Technological literacy
+- Information truth
 
 ## Approaches
 
-Path of least resistance (PoLR)
-
-Open Source As Possible (OSAP)
-
-Keeping it stupid simple (KISS)
+- Path of least resistance (PoLR)
+- Open source as possible (OSAP)
+- Keep it simple, stupid (KISS)
 
 ## Projects
 
-Bootstrap Docs with co-pilot
+- Bootstrap docs with Copilot
+- Open EDGAR fundamentals with Python
+- Parody news with an LLM
+- Hooded Robin
+- An SEC financial data analyzer, on the [EDGAR data API](https://www.sec.gov/os/accessing-edgar-data)
+- zer0 her0: a Jekyll CMS
 
-Open Edgar Fundamentals with Python
+## Mission
 
-Parady News with LLM
+Equalize the imbalance between the haves and the have-nots by educating and empowering the public with tools that are designed with grassroots potential. This can only be achieved with open source.
 
-# Mission
-Equalize the imbalance between the have and havenots by educating and empowering the public with tools that are designed with grassroot potential. This can only be achieved with open sourced
+Any financial proceeds are to be deposited into the not-for-profit collective and spent only on critical maintenance costs. The master production environment should be designed to operate in perpetuity, and decentralized.
 
-All/any financial procedes are to be deposited to into the not for profit collective, and only critical maintenance costs. The master production environment should be designed to operate in perpetuity, and decentralized. 
-
-
-minimum 
-
-Hooded Robin
-
-SEC Financial Data Analyzer
-
-**https://www.sec.gov/os/accessing-edgar-data** **[EDGAR Data API](https://www.sec.gov/os/accessing-edgar-data)**
-
-Data Source
-
-zer0 her0
-
-Jekyll CMS
-
-The day of combination is here to stay, individualism is gone and never to return - John D Rockefeller.
+> The day of combination is here to stay. Individualism has gone, never to return.
+>
+> John D. Rockefeller

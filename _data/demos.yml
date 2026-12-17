@@ -1,0 +1,88 @@
+# What the Demos page shows. Three kinds:
+#
+#   tours     narrated videos recorded by the verify kit's demo mode from the
+#             same scenarios that test the app (`node verify/runner.mjs --demo`).
+#             A tour is listed only while its file exists under public/ at build
+#             time; recordings are never committed (see docs/DEMOS.md).
+#   diagrams  the hub's animated architecture diagrams, embedded from the same
+#             origin (bamr87.github.io/bamr87/diagrams/), sandboxed.
+#   live      fleet apps a visitor can open and use right now.
+tours:
+  - id: portfolio-tour
+    title: "This site, toured"
+    description: "Every section of the portfolio in one take: the constellation, a project page, the pulse charts, the career timeline and the roadmap, each step checked as it is filmed."
+    video: /media/portfolio-tour.mp4
+    poster: /media/portfolio-tour.jpg
+    source: "verify/scenarios, played by the verify kit's demo mode"
+  - id: harness-console-tour
+    title: "The Harness Console, toured by Claude Code"
+    description: "Thirteen console features in a sandbox with no credentials: overview, projects, the bashOS desktop, the PR queue, the work board, harnesses, the fleet graph, jobs, the terminal, stars, docs and apps."
+    video: /media/harness-console-tour.mp4
+    poster: /media/harness-console-tour.jpg
+    source: "bamr87/bamr87 `tools/dash verify console --demo`"
+
+diagrams:
+  - id: hub-architecture
+    kind: architecture
+    title: "The hub as a control plane"
+    description: "Registries, generators, snapshots, the shared core and the surfaces that draw them, with the loops and kits that reach every repository."
+    url: /bamr87/diagrams/hub-architecture.architecture.html
+  - id: harness-layers
+    kind: architecture
+    title: "The six harness layers"
+    description: "What sits between a model and a repository, and what stays outside the boundary: the model and the human."
+    url: /bamr87/diagrams/harness-layers.architecture.html
+  - id: fleet-pulse
+    kind: workflow
+    title: "The daily fleet pulse"
+    description: "Gather, score, publish one data commit, queue the fixes, then open a draft pull request or fall back to an issue."
+    url: /bamr87/diagrams/fleet-pulse.workflow.html
+  - id: fleet-signals
+    kind: dataflow
+    title: "From GitHub signals to a fix queue"
+    description: "How raw repository signals become the registries an agent works from and the scorecard people read."
+    url: /bamr87/diagrams/fleet-signals.dataflow.html
+  - id: issue-pipeline
+    kind: lifecycle
+    title: "An issue's life"
+    description: "The label state machine that moves work from triage to merged, with the gates where a human decides."
+    url: /bamr87/diagrams/issue-pipeline.lifecycle.html
+  - id: repo-evolution
+    kind: sequence
+    title: "A repository evolving itself"
+    description: "The weekly cross-repo loop: plan and probe before spending, then a draft pull request into the project's own upstream."
+    url: /bamr87/diagrams/repo-evolution.sequence.html
+
+live:
+  - project: bamr87
+    title: "Harness Console"
+    description: "The control plane behind the fleet: projects, health, agent loops and the bashOS desktop, rebuilt from the repo every day."
+    url: https://bamr87.github.io/bamr87/
+  - project: bashcrawl
+    title: "Bashcrawl trainer"
+    description: "Learn real terminal commands by playing a dungeon crawl in a browser shell."
+    url: https://bamr87.github.io/bashcrawl/
+  - project: rewind-arcade
+    title: "Rewind Arcade"
+    description: "Nineteen arcade recreations, playable in the browser."
+    url: https://bamr87.github.io/rewind-arcade/
+  - project: gitorio
+    title: "Gitorio"
+    description: "A factory builder for GitHub automation: lay out blueprints, compile them to Actions workflows."
+    url: https://bamr87.github.io/gitorio/
+  - project: fredgar-ai
+    title: "FREDGAR"
+    description: "Explore SEC EDGAR filings and FRED macro series side by side."
+    url: https://bamr87.github.io/fredgar-ai/
+  - project: law-ai
+    title: "Law AI"
+    description: "An open legal-intelligence platform, starting with an LSAT lab."
+    url: https://bamr87.github.io/law-ai/
+  - project: it-journey
+    title: "IT-Journey"
+    description: "Learn IT and software development as quests, zero to hero."
+    url: https://it-journey.dev
+  - project: zer0-mistakes
+    title: "zer0-mistakes"
+    description: "The Jekyll theme this site ran on until 2026, with its design studio."
+    url: https://zer0-mistakes.com

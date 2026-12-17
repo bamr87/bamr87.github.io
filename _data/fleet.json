@@ -1,0 +1,2558 @@
+{
+ "schema": "portfolio-fleet/v1",
+ "generated_at": "2026-12-17T17:49:40Z",
+ "source": {
+  "site": "https://bamr87.github.io/bamr87",
+  "repo": "bamr87/bamr87",
+  "commit": "8920e804b3d162a48527e7f0d20abb84df31d2e6",
+  "run_url": "https://github.com/bamr87/bamr87/actions/runs/50117351452"
+ },
+ "kpis": {
+  "projects": 42,
+  "active": 23,
+  "submodules": 39,
+  "featured": 6,
+  "red": 20,
+  "amber": 10,
+  "green": 12,
+  "checked_out": 0,
+  "triage_red": 7,
+  "triage_amber": 23,
+  "failing": 5
+ },
+ "groups": [
+  {
+   "key": "platform",
+   "heading": "Fleet platform & standards",
+   "blurb": "The control plane, shared CI and the standards every repo follows."
+  },
+  {
+   "key": "zer0",
+   "heading": "zer0 Jekyll ecosystem",
+   "blurb": "The zer0-mistakes theme and the plugins, CMS and demo sites built around it."
+  },
+  {
+   "key": "sites",
+   "heading": "Websites",
+   "blurb": "Personal and business sites."
+  },
+  {
+   "key": "knowledge",
+   "heading": "Knowledge bases & learning",
+   "blurb": "Self-growing knowledge bases, study material and learning platforms."
+  },
+  {
+   "key": "ai",
+   "heading": "AI applications & research",
+   "blurb": "Applications and experiments built on LLMs."
+  },
+  {
+   "key": "agents",
+   "heading": "AI agents & SDLC automation",
+   "blurb": "Frameworks that put AI agents to work on repositories."
+  },
+  {
+   "key": "business",
+   "heading": "Business & career apps",
+   "blurb": "ERP, finance data and CV tooling."
+  },
+  {
+   "key": "devtools",
+   "heading": "Developer tools & extensions",
+   "blurb": "VS Code extensions and terminal tooling."
+  },
+  {
+   "key": "games",
+   "heading": "Games & retro computing",
+   "blurb": "Games, game frameworks and retro emulation."
+  },
+  {
+   "key": "related",
+   "heading": "Related projects (not owned by bamr87)",
+   "blurb": "Upstreams vendored into the fleet hub, and repos that moved to other owners."
+  },
+  {
+   "key": "forks",
+   "heading": "Forks",
+   "blurb": "Personal forks of other projects."
+  }
+ ],
+ "projects": [
+  {
+   "name": "README",
+   "owner": "bamr87",
+   "description": "Context engine for the bamr87 fleet: crawlers and distillers that build queryable docs for every project, incl. MCP.",
+   "group": "platform",
+   "status": "active",
+   "fork": false,
+   "stack": [
+    "python",
+    "mkdocs",
+    "wikijs"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/README",
+   "live_url": "https://bamr87.github.io/README/",
+   "docs_url": null,
+   "frontend": {
+    "type": "site",
+    "framework": "mkdocs"
+   },
+   "tracked": true,
+   "stars": 0,
+   "health": "amber",
+   "ci_last": "success",
+   "ci_pass": 75,
+   "last_commit_days": 2,
+   "commits_30d": 69,
+   "issues_open": 4,
+   "prs_open": 5,
+   "deep_dive": {
+    "score": 62,
+    "reviewed": "2026-11-09",
+    "next": "Land #51/#52 (MCP confinement, injection gate) then #53 secret screen; seed community+standardize kits (#56/#58)."
+   }
+  },
+  {
+   "name": "scripts",
+   "owner": "bamr87",
+   "description": "Standalone Bash utilities for project scaffolding, GitHub repository management and multi-repo maintenance.",
+   "group": "platform",
+   "status": "active",
+   "fork": false,
+   "stack": [
+    "bash",
+    "python"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/scripts",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": null,
+   "tracked": true,
+   "stars": 0,
+   "health": "red",
+   "ci_last": "skipped",
+   "ci_pass": 25,
+   "last_commit_days": 3,
+   "commits_30d": 31,
+   "issues_open": 3,
+   "prs_open": 1,
+   "deep_dive": {
+    "score": 6,
+    "reviewed": "2026-11-05",
+    "next": "Land #29 injection fixes with smoke regressions, then dry-run parity (#30/#31/#32)."
+   }
+  },
+  {
+   "name": "skills",
+   "owner": "microsoft",
+   "description": "Microsoft Agent Skills — reusable markdown skills, MCP servers, and custom agents to ground coding agents.",
+   "group": "related",
+   "status": "maintenance",
+   "fork": false,
+   "stack": [
+    "markdown",
+    "mcp",
+    "agents"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/microsoft/skills",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": null,
+   "tracked": true,
+   "stars": 3353,
+   "health": "green",
+   "ci_last": "skipped",
+   "ci_pass": 40,
+   "last_commit_days": 0,
+   "commits_30d": 8,
+   "issues_open": 30,
+   "prs_open": 66,
+   "deep_dive": null
+  },
+  {
+   "name": "it-journey",
+   "owner": "bamr87",
+   "description": "Gamified, open-source platform for learning IT and software development through hands-on quests, zer0 to her0.",
+   "group": "knowledge",
+   "status": "active",
+   "fork": false,
+   "stack": [
+    "jekyll",
+    "ruby",
+    "markdown"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/it-journey",
+   "live_url": "https://it-journey.dev",
+   "docs_url": "https://it-journey.dev",
+   "frontend": {
+    "type": "site",
+    "framework": "jekyll-zer0"
+   },
+   "tracked": true,
+   "stars": 10,
+   "health": "amber",
+   "ci_last": "success",
+   "ci_pass": 70,
+   "last_commit_days": 0,
+   "commits_30d": 94,
+   "issues_open": 14,
+   "prs_open": 4,
+   "deep_dive": {
+    "score": 72,
+    "reviewed": "2026-10-29",
+    "next": "Verify #875 merged and FR-ITJ-014/015 shipped; workflow pinning (#873); quest UI/UX at 390px; catalog retirement (#868)."
+   }
+  },
+  {
+   "name": "zer0-mistakes",
+   "owner": "bamr87",
+   "description": "AI-native, Docker-first Jekyll theme for GitHub Pages sites, built on Bootstrap 5 and published as a Ruby gem, with zer0 studio — the Rails workbench that designs, customizes and updates it.",
+   "group": "zer0",
+   "status": "active",
+   "fork": false,
+   "stack": [
+    "jekyll",
+    "ruby",
+    "bootstrap",
+    "rails"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/zer0-mistakes",
+   "live_url": "https://zer0-mistakes.com",
+   "docs_url": "https://zer0-mistakes.com",
+   "frontend": {
+    "type": "site",
+    "framework": "jekyll-zer0"
+   },
+   "tracked": true,
+   "stars": 2,
+   "health": "red",
+   "ci_last": "skipped",
+   "ci_pass": 50,
+   "last_commit_days": 0,
+   "commits_30d": 59,
+   "issues_open": 31,
+   "prs_open": 8,
+   "deep_dive": {
+    "score": 63,
+    "reviewed": "2026-12-04",
+    "next": "Merge #653 first (turns main CI green, unblocks Dependabot #661-#663/#666). Amr: #672 ruleset and Dependabot auto-merge policy."
+   }
+  },
+  {
+   "name": "gitorio",
+   "owner": "bamr87",
+   "description": "Factorio-style factory builder for GitHub automation: blueprints compile to Actions workflows running Claude Code.",
+   "group": "agents",
+   "status": "active",
+   "fork": false,
+   "stack": [
+    "typescript",
+    "github-actions",
+    "ai"
+   ],
+   "license": null,
+   "repo_url": "https://github.com/bamr87/gitorio",
+   "live_url": "https://bamr87.github.io/gitorio/",
+   "docs_url": null,
+   "frontend": {
+    "type": "app",
+    "framework": "react-vite-tailwind"
+   },
+   "tracked": true,
+   "stars": 0,
+   "health": "red",
+   "ci_last": "skipped",
+   "ci_pass": 45,
+   "last_commit_days": 0,
+   "commits_30d": 66,
+   "issues_open": 12,
+   "prs_open": 4,
+   "deep_dive": {
+    "score": 77,
+    "reviewed": "2026-11-15",
+    "next": "Land #176/#179, mount the feedback widget, resolve PRD traces for GITORIO-001/004/005/006, fix Factory 1 on main (#47) and the generator auth fallback (#159)"
+   }
+  },
+  {
+   "name": "law-ai",
+   "owner": "bamr87",
+   "description": "Open legal-intelligence platform for prospective law students (LSAT lab), law students and practicing lawyers: Django + CrewAI/LangGraph agents over a Neo4j knowledge graph, Claude-first provider chain with a local Ollama tier. Runs the fleet's spec-driven loop by reference.",
+   "group": "ai",
+   "status": "experiment",
+   "fork": false,
+   "stack": [
+    "python",
+    "ai",
+    "docker",
+    "ollama"
+   ],
+   "license": null,
+   "repo_url": "https://github.com/bamr87/law-ai",
+   "live_url": "https://bamr87.github.io/law-ai/",
+   "docs_url": null,
+   "frontend": {
+    "type": "app",
+    "framework": "nextjs-tailwind"
+   },
+   "tracked": true,
+   "stars": 0,
+   "health": "amber",
+   "ci_last": "success",
+   "ci_pass": 75,
+   "last_commit_days": 0,
+   "commits_30d": 79,
+   "issues_open": 32,
+   "prs_open": 3,
+   "deep_dive": {
+    "score": 66,
+    "reviewed": "2026-11-12",
+    "next": "Amr: lawmode revive/fold/retire (#226); CodeQL default setup vs workflow (#227); land #219 then fix the Makefile tag (#225)."
+   }
+  },
+  {
+   "name": "githubai",
+   "owner": "bamr87",
+   "description": "Claude Code SDLC framework: reusable GitHub Actions that triage issues, implement work, review PRs and cut releases.",
+   "group": "agents",
+   "status": "active",
+   "fork": false,
+   "stack": [
+    "github-actions",
+    "ai",
+    "claude-code"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/githubai",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": null,
+   "tracked": true,
+   "stars": 1,
+   "health": "amber",
+   "ci_last": "success",
+   "ci_pass": 30,
+   "last_commit_days": 0,
+   "commits_30d": 37,
+   "issues_open": 6,
+   "prs_open": 3,
+   "deep_dive": {
+    "score": 64,
+    "reviewed": "2026-12-08",
+    "next": "Amr: split/rebase decision on #156 and the 0002 ratification record (#161); taxonomy call (#158); merge #162 after prd-sync."
+   }
+  },
+  {
+   "name": "fredgar-ai",
+   "owner": "bamr87",
+   "description": "Django + React app for exploring SEC EDGAR company data and FRED macro series, with AI-assisted summaries.",
+   "group": "business",
+   "status": "active",
+   "fork": false,
+   "stack": [
+    "django",
+    "python",
+    "react",
+    "typescript"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/fredgar-ai",
+   "live_url": "https://bamr87.github.io/fredgar-ai/",
+   "docs_url": null,
+   "frontend": {
+    "type": "app",
+    "framework": "react-vite+django"
+   },
+   "tracked": true,
+   "stars": 1,
+   "health": "red",
+   "ci_last": "skipped",
+   "ci_pass": 35,
+   "last_commit_days": 2,
+   "commits_30d": 62,
+   "issues_open": 7,
+   "prs_open": 1,
+   "deep_dive": {
+    "score": 7.5,
+    "reviewed": "2026-11-02",
+    "next": "Land #107 health/version endpoints; re-check UPS-FE-12 after #101; statement views and 13F groundwork"
+   }
+  },
+  {
+   "name": "vs-sonic-pi",
+   "owner": "bamr87",
+   "description": "VS Code extension to write and perform Sonic Pi music live: IntelliSense, hover docs, built-in tutorial, OSC control.",
+   "group": "devtools",
+   "status": "maintenance",
+   "fork": false,
+   "stack": [
+    "typescript",
+    "vscode"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/vs-sonic-pi",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": {
+    "type": "ext",
+    "framework": "vscode-webview"
+   },
+   "tracked": true,
+   "stars": 1,
+   "health": "red",
+   "ci_last": "skipped",
+   "ci_pass": 35,
+   "last_commit_days": 0,
+   "commits_30d": 18,
+   "issues_open": 4,
+   "prs_open": 1,
+   "deep_dive": null
+  },
+  {
+   "name": "label-studio",
+   "owner": "bash-365",
+   "description": "Label Studio: offline VS Code extension to read, preview, create, merge and deploy ZPL II and EPL2 thermal labels.",
+   "group": "devtools",
+   "status": "active",
+   "fork": false,
+   "stack": [
+    "typescript",
+    "vscode"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bash-365/label-studio",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": {
+    "type": "ext",
+    "framework": "vscode-webview"
+   },
+   "tracked": true,
+   "stars": 0,
+   "health": "green",
+   "ci_last": "skipped",
+   "ci_pass": 10,
+   "last_commit_days": 10,
+   "commits_30d": 48,
+   "issues_open": 16,
+   "prs_open": 0,
+   "deep_dive": null
+  },
+  {
+   "name": "csv-vscoode",
+   "owner": "bash-365",
+   "description": "CSV Grid Editor: a VS Code extension that edits CSV and TSV files in a spreadsheet grid, with Excel-style filters, SQL queries and re-runnable pipelines.",
+   "group": "devtools",
+   "status": "active",
+   "fork": false,
+   "stack": [
+    "typescript",
+    "vscode"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bash-365/csv-vscoode",
+   "live_url": "https://apps.bash-365.com/csv-vscode/",
+   "docs_url": "https://apps.bash-365.com/csv-vscode/guides/getting-started/",
+   "frontend": null,
+   "tracked": true,
+   "stars": 0,
+   "health": "green",
+   "ci_last": "failure",
+   "ci_pass": 65,
+   "last_commit_days": 5,
+   "commits_30d": 5,
+   "issues_open": 1,
+   "prs_open": 0,
+   "deep_dive": null
+  },
+  {
+   "name": "bashcrawl",
+   "owner": "bamr87",
+   "description": "Learn real terminal skills by playing a fantasy dungeon crawl in your shell or in a free browser trainer.",
+   "group": "games",
+   "status": "maintenance",
+   "fork": false,
+   "stack": [
+    "bash",
+    "python"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/bashcrawl",
+   "live_url": "https://bamr87.github.io/bashcrawl/",
+   "docs_url": null,
+   "frontend": {
+    "type": "game",
+    "framework": "react-vite-tailwind"
+   },
+   "tracked": true,
+   "stars": 58,
+   "health": "red",
+   "ci_last": "skipped",
+   "ci_pass": 35,
+   "last_commit_days": 3,
+   "commits_30d": 76,
+   "issues_open": 13,
+   "prs_open": 2,
+   "deep_dive": {
+    "score": 66,
+    "reviewed": "2026-12-10",
+    "next": "Amr: #161 number the merge-gate record and decide whether to supersede its agent-merge clause; #164 replay posture before the Azure go-live; #165 version line; #166 CodeQL/PVR + npm supply-chain policy;"
+   }
+  },
+  {
+   "name": "bamr87.github.io",
+   "owner": "bamr87",
+   "description": "Amr Abdel-Motaleb's personal profile, résumé and project portfolio site, built with Jekyll on GitHub Pages.",
+   "group": "sites",
+   "status": "active",
+   "fork": false,
+   "stack": [
+    "jekyll",
+    "ruby",
+    "markdown"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/bamr87.github.io",
+   "live_url": "https://bamr87.github.io",
+   "docs_url": null,
+   "frontend": {
+    "type": "site",
+    "framework": "jekyll-zer0"
+   },
+   "tracked": true,
+   "stars": 2,
+   "health": "red",
+   "ci_last": "skipped",
+   "ci_pass": 55,
+   "last_commit_days": 0,
+   "commits_30d": 71,
+   "issues_open": 19,
+   "prs_open": 1,
+   "deep_dive": {
+    "score": 68,
+    "reviewed": "2026-12-03",
+    "next": "Amr: #83 settings and the #84 consent call. Fix #82 before merging anything to main (restores /about/features/). Then #85 (PR-based regen), #91, #86; old site-audit backlog #21/#22/#27-#30 is still open from October."
+   }
+  },
+  {
+   "name": "lifehacker.dev",
+   "owner": "bamr87",
+   "description": "Tech knowledge, tools and comedy at lifehacker.dev: a Jekyll site on the zer0-mistakes theme, run by Claude Code.",
+   "group": "sites",
+   "status": "active",
+   "fork": false,
+   "stack": [
+    "jekyll",
+    "ruby"
+   ],
+   "license": null,
+   "repo_url": "https://github.com/bamr87/lifehacker.dev",
+   "live_url": "https://lifehacker.dev",
+   "docs_url": null,
+   "frontend": {
+    "type": "site",
+    "framework": "jekyll-zer0"
+   },
+   "tracked": true,
+   "stars": 1,
+   "health": "green",
+   "ci_last": "success",
+   "ci_pass": 80,
+   "last_commit_days": 0,
+   "commits_30d": 581,
+   "issues_open": 15,
+   "prs_open": 15,
+   "deep_dive": {
+    "score": 72,
+    "reviewed": "2026-11-15",
+    "next": "Triage #816-#819; land #814/#808/#803; resolve LHD-NEW id (#801) so features_index validates; bind verify scenarios to real feature ids."
+   }
+  },
+  {
+   "name": "djangoerp",
+   "owner": "bamr87",
+   "description": "Modular Django REST ERP: double-entry accounting, inventory, purchasing, sales, manufacturing and MRP planning.",
+   "group": "business",
+   "status": "experiment",
+   "fork": false,
+   "stack": [
+    "django",
+    "python"
+   ],
+   "license": null,
+   "repo_url": "https://github.com/bamr87/djangoerp",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": {
+    "type": "app",
+    "framework": "django-templates"
+   },
+   "tracked": true,
+   "stars": 1,
+   "health": "red",
+   "ci_last": "skipped",
+   "ci_pass": 55,
+   "last_commit_days": 1,
+   "commits_30d": 38,
+   "issues_open": 6,
+   "prs_open": 0,
+   "deep_dive": {
+    "score": 6.5,
+    "reviewed": "2026-11-04",
+    "next": "Fix #36-#38 (immutability + JE validation + PROTECT) with tests, then permission matrix #40"
+   }
+  },
+  {
+   "name": "zer0-CMS",
+   "owner": "bamr87",
+   "description": "The zer0 stack in one repository: an agent-native headless CMS (Django/Wagtail content plane, Rails experience plane, VS Code extension) plus the image generator, books app, barodybroject and the zer0 sites, each imported with its history; the theme is developed in bamr87/zer0-mistakes again (ADR 0005).",
+   "group": "zer0",
+   "status": "active",
+   "fork": true,
+   "stack": [
+    "typescript",
+    "vscode",
+    "django",
+    "wagtail",
+    "rails",
+    "jekyll"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/zer0-CMS",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": {
+    "type": "app",
+    "framework": "react-mantine+vscode+django"
+   },
+   "tracked": true,
+   "stars": 0,
+   "health": "red",
+   "ci_last": "skipped",
+   "ci_pass": 10,
+   "last_commit_days": 9,
+   "commits_30d": 70,
+   "issues_open": 9,
+   "prs_open": 0,
+   "deep_dive": null
+  },
+  {
+   "name": "bashos",
+   "owner": "bash-365",
+   "description": "Terminal-first AI runtime that routes Claude slash commands through a LangGraph kernel onto the OpenCode engine.",
+   "group": "agents",
+   "status": "active",
+   "fork": false,
+   "stack": [
+    "python",
+    "langgraph",
+    "opencode",
+    "ai",
+    "cli"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bash-365/bashos",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": null,
+   "tracked": true,
+   "stars": 0,
+   "health": "green",
+   "ci_last": "skipped",
+   "ci_pass": 80,
+   "last_commit_days": 1,
+   "commits_30d": 74,
+   "issues_open": 84,
+   "prs_open": 5,
+   "deep_dive": null
+  },
+  {
+   "name": "ocrmd",
+   "owner": "bamr87",
+   "description": "Scan books and pages into cross-checked Markdown: local OCR diffed against a Claude vision read, with full-text search.",
+   "group": "ai",
+   "status": "active",
+   "fork": false,
+   "stack": [
+    "python",
+    "ocr",
+    "claude",
+    "cli"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/ocrmd",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": {
+    "type": "app",
+    "framework": "static-html"
+   },
+   "tracked": true,
+   "stars": 0,
+   "health": "red",
+   "ci_last": "skipped",
+   "ci_pass": 75,
+   "last_commit_days": 4,
+   "commits_30d": 36,
+   "issues_open": 9,
+   "prs_open": 6,
+   "deep_dive": {
+    "score": 70,
+    "reviewed": "2026-11-18",
+    "next": "Land #20 (drop the typo pin from #22); resolve the OCRMD-007 clash and rebase #25/#26; get Amr's #19 A/B/C and then merge #39 only after PVR is on; pin remaining @main workflows; add a cheap Linux pytest subset on PRs;"
+   }
+  },
+  {
+   "name": "rewind-arcade",
+   "owner": "bamr87",
+   "description": "Retro gaming workspace: browser arcade recreations, console emulation via ES-DE, and a physical game catalog.",
+   "group": "games",
+   "status": "active",
+   "fork": false,
+   "stack": [
+    "react",
+    "typescript",
+    "vite",
+    "canvas"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/rewind-arcade",
+   "live_url": "https://bamr87.github.io/rewind-arcade/",
+   "docs_url": null,
+   "frontend": {
+    "type": "game",
+    "framework": "react-vite-tailwind-canvas"
+   },
+   "tracked": true,
+   "stars": 0,
+   "health": "amber",
+   "ci_last": "success",
+   "ci_pass": 60,
+   "last_commit_days": 0,
+   "commits_30d": 29,
+   "issues_open": 4,
+   "prs_open": 3,
+   "deep_dive": null
+  },
+  {
+   "name": ".github",
+   "owner": "bamr87",
+   "description": "Shared reusable GitHub Actions workflows, release-please setup and community health files for every bamr87 repo.",
+   "group": "platform",
+   "status": "active",
+   "fork": false,
+   "stack": [
+    "github-actions"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/.github",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": null,
+   "tracked": true,
+   "stars": 0,
+   "health": "amber",
+   "ci_last": "success",
+   "ci_pass": 92,
+   "last_commit_days": 4,
+   "commits_30d": 19,
+   "issues_open": 7,
+   "prs_open": 0,
+   "deep_dive": {
+    "score": 62,
+    "reviewed": "2026-11-13",
+    "next": "Verify #11/#12/#14 landed and v1 moved; check zer0-mistakes and zer0-CMS moved off @main; confirm #20 job.workflow_sha works from a private caller; re-run zizmor."
+   }
+  },
+  {
+   "name": "SCHEMA",
+   "owner": "bamr87",
+   "description": "Pyramid Schema: the SCHEMA.md protocol and linter that let AI agents look up repo structure instead of guessing it.",
+   "group": "platform",
+   "status": "active",
+   "fork": false,
+   "stack": [
+    "python",
+    "markdown"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/SCHEMA",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": null,
+   "tracked": true,
+   "stars": 0,
+   "health": "red",
+   "ci_last": "skipped",
+   "ci_pass": 40,
+   "last_commit_days": 5,
+   "commits_30d": 8,
+   "issues_open": 6,
+   "prs_open": 1,
+   "deep_dive": {
+    "score": 7,
+    "reviewed": "2026-11-16",
+    "next": "Claude Code lands #15 (and #16, #18 when queued). Merge order for #13 then #14 is Amr's. Amr reviews docs PR #19 (amendment 0002: PRD traces and AGENTS.md precedence)."
+   }
+  },
+  {
+   "name": "archify",
+   "owner": "tt-a1i",
+   "description": "Agent skill that compiles typed JSON IR into validated, self-contained HTML system diagrams — the hub vendors it to illustrate the harness and its loops (docs/diagrams/, /harness/).",
+   "group": "related",
+   "status": "maintenance",
+   "fork": false,
+   "stack": [
+    "javascript",
+    "agents",
+    "diagrams"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/tt-a1i/archify",
+   "live_url": "https://tt-a1i.github.io/archify/",
+   "docs_url": "https://tt-a1i.github.io/archify/guide.html",
+   "frontend": null,
+   "tracked": true,
+   "stars": 111807,
+   "health": "green",
+   "ci_last": "success",
+   "ci_pass": 85,
+   "last_commit_days": 0,
+   "commits_30d": 909,
+   "issues_open": 186,
+   "prs_open": 199,
+   "deep_dive": null
+  },
+  {
+   "name": "outbox",
+   "owner": "bamr87",
+   "description": "Async competitive outbox harness for three agents: mailbox protocol, injected lag, confidence race and replay scorer.",
+   "group": "ai",
+   "status": "experiment",
+   "fork": false,
+   "stack": [
+    "python",
+    "ai",
+    "agents"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/outbox",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": null,
+   "tracked": true,
+   "stars": 0,
+   "health": "red",
+   "ci_last": "skipped",
+   "ci_pass": 25,
+   "last_commit_days": 28,
+   "commits_30d": 10,
+   "issues_open": 1,
+   "prs_open": 0,
+   "deep_dive": null
+  },
+  {
+   "name": "cv-pro",
+   "owner": "bamr87",
+   "description": "CV as code and the CV Builder Pro app in one repository: cv/ holds the data, the CVData contract and every render; app/ is the React builder.",
+   "group": "ai",
+   "status": "active",
+   "fork": false,
+   "stack": [
+    "typescript",
+    "react",
+    "latex",
+    "node"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/cv-pro",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": {
+    "type": "app",
+    "framework": "react-vite-tailwind"
+   },
+   "tracked": true,
+   "stars": 0,
+   "health": "red",
+   "ci_last": "skipped",
+   "ci_pass": 55,
+   "last_commit_days": 0,
+   "commits_30d": 56,
+   "issues_open": 11,
+   "prs_open": 2,
+   "deep_dive": {
+    "score": 71,
+    "reviewed": "2026-11-23",
+    "next": "Gate cv/ and app/ tests plus the schema cmp in CI and complete the cancelled main runs; unify app exporters with cv/builder and either ship in-app PDF or mark CVPRO-004 partial;"
+   }
+  },
+  {
+   "name": "godotgo",
+   "owner": "bamr87",
+   "description": "Godot 4 game workspace: one reusable framework, five sample games and tooling that treats every project the same.",
+   "group": "games",
+   "status": "experiment",
+   "fork": false,
+   "stack": [
+    "gdscript",
+    "godot",
+    "docker"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/godotgo",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": {
+    "type": "game",
+    "framework": "godot"
+   },
+   "tracked": true,
+   "stars": 0,
+   "health": "amber",
+   "ci_last": "success",
+   "ci_pass": 60,
+   "last_commit_days": 3,
+   "commits_30d": 37,
+   "issues_open": 3,
+   "prs_open": 6,
+   "deep_dive": null
+  },
+  {
+   "name": "bash-365-apex",
+   "owner": "bash-365",
+   "description": "Client-side redirect from the bash-365.com apex domain to www, served by GitHub Pages for BASH Consulting.",
+   "group": "sites",
+   "status": "maintenance",
+   "fork": false,
+   "stack": [
+    "html",
+    "github-pages"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bash-365/bash-365-apex",
+   "live_url": "https://bash-365.com",
+   "docs_url": null,
+   "frontend": {
+    "type": "site",
+    "framework": "static-html"
+   },
+   "tracked": true,
+   "stars": 0,
+   "health": "green",
+   "ci_last": "success",
+   "ci_pass": 90,
+   "last_commit_days": 20,
+   "commits_30d": 6,
+   "issues_open": 2,
+   "prs_open": 0,
+   "deep_dive": null
+  },
+  {
+   "name": "year-of-ai.github.io",
+   "owner": "year-of-ai",
+   "description": "Year of AI — the organization's root site and content hub, rendering the shared zer0-mistakes theme via remote_theme; the lineage's year repos hang off it.",
+   "group": "sites",
+   "status": "active",
+   "fork": false,
+   "stack": [
+    "jekyll",
+    "ruby",
+    "ai"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/year-of-ai/year-of-ai.github.io",
+   "live_url": "https://year-of-ai.github.io/",
+   "docs_url": null,
+   "frontend": {
+    "type": "site",
+    "framework": "jekyll-zer0"
+   },
+   "tracked": true,
+   "stars": 0,
+   "health": "green",
+   "ci_last": "success",
+   "ci_pass": 100,
+   "last_commit_days": 3,
+   "commits_30d": 7,
+   "issues_open": 16,
+   "prs_open": 1,
+   "deep_dive": null
+  },
+  {
+   "name": "ai-world-view.github.io",
+   "owner": "ai-world-view",
+   "description": "AI World View — the root site of the self-growing country knowledge-base network; the per-country repos hang off it.",
+   "group": "sites",
+   "status": "active",
+   "fork": false,
+   "stack": [
+    "jekyll",
+    "ruby",
+    "ai"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/ai-world-view/ai-world-view.github.io",
+   "live_url": "https://ai-world-view.github.io/",
+   "docs_url": null,
+   "frontend": {
+    "type": "site",
+    "framework": "jekyll-zer0"
+   },
+   "tracked": true,
+   "stars": 0,
+   "health": "green",
+   "ci_last": "success",
+   "ci_pass": 95,
+   "last_commit_days": 2,
+   "commits_30d": 7,
+   "issues_open": 5,
+   "prs_open": 1,
+   "deep_dive": null
+  },
+  {
+   "name": "bash-365.com",
+   "owner": "bash-365",
+   "description": "BASH Consulting's website at bash-365.com — a content site the content atlas already tracks, now checked out in the hub too.",
+   "group": "sites",
+   "status": "active",
+   "fork": false,
+   "stack": [
+    "python",
+    "jekyll"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bash-365/bash-365.com",
+   "live_url": "https://www.bash-365.com/",
+   "docs_url": null,
+   "frontend": {
+    "type": "site",
+    "framework": "jekyll-zer0"
+   },
+   "tracked": true,
+   "stars": 0,
+   "health": "green",
+   "ci_last": "success",
+   "ci_pass": 85,
+   "last_commit_days": 0,
+   "commits_30d": 53,
+   "issues_open": 17,
+   "prs_open": 5,
+   "deep_dive": null
+  },
+  {
+   "name": "fleet-infra",
+   "owner": "bamr87",
+   "description": "GitOps infrastructure for the bamr87 fleet: Terraform/HCL provisioning, a k3s cluster, and Helm charts reconciled from git.",
+   "group": "platform",
+   "status": "experiment",
+   "fork": false,
+   "stack": [
+    "terraform",
+    "hcl",
+    "k3s",
+    "helm",
+    "gitops"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/fleet-infra",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": null,
+   "tracked": true,
+   "stars": 0,
+   "health": "red",
+   "ci_last": "skipped",
+   "ci_pass": 60,
+   "last_commit_days": 3,
+   "commits_30d": 19,
+   "issues_open": 10,
+   "prs_open": 1,
+   "deep_dive": {
+    "score": 72,
+    "reviewed": "2026-11-26",
+    "next": "Land #22 and draft #13; Claude Code takes #15 (image + SA token) then #14 (release-aware chart) before #19/#20; Amr enables private vuln reporting and a main ruleset (#16) and decides the ADRs in #18 (Flux vs Argo CD,…"
+   }
+  },
+  {
+   "name": "kvlite",
+   "owner": "bamr87",
+   "description": "A small LSM-tree key-value store in Rust, growing into a Raft-replicated cluster.",
+   "group": "devtools",
+   "status": "experiment",
+   "fork": false,
+   "stack": [
+    "rust",
+    "lsm-tree",
+    "raft",
+    "distributed-systems"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/kvlite",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": null,
+   "tracked": true,
+   "stars": 0,
+   "health": "amber",
+   "ci_last": "success",
+   "ci_pass": 45,
+   "last_commit_days": 3,
+   "commits_30d": 11,
+   "issues_open": 9,
+   "prs_open": 2,
+   "deep_dive": {
+    "score": 74,
+    "reviewed": "2026-11-27",
+    "next": "Land #23 and draft #13; Amr decides the WAL durability ADR (#18) and settings (#16); Claude Code takes #14 (tombstones/bytes) then #15 and #19 before KVL-002; amendment 0003 for constitution §7;"
+   }
+  },
+  {
+   "name": "netprobe",
+   "owner": "bamr87",
+   "description": "A Go network diagnostics toolkit with a terminal UI: ping, port scan, DNS, traceroute and HTTP probes.",
+   "group": "devtools",
+   "status": "experiment",
+   "fork": false,
+   "stack": [
+    "go",
+    "networking",
+    "tui",
+    "bubbletea"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/netprobe",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": null,
+   "tracked": true,
+   "stars": 0,
+   "health": "red",
+   "ci_last": "skipped",
+   "ci_pass": 25,
+   "last_commit_days": 3,
+   "commits_30d": 21,
+   "issues_open": 8,
+   "prs_open": 1,
+   "deep_dive": {
+    "score": 72,
+    "reviewed": "2026-11-28",
+    "next": "Ship issue #20 fix; implement NETP-002 port scan; enable PVR/branch protection (Amr); fix hub UPS-QA-10 for Go"
+   }
+  },
+  {
+   "name": "fleet-observe",
+   "owner": "bamr87",
+   "description": "Observability stack for the bamr87 fleet: OpenTelemetry Collector, Prometheus and Grafana, wired for every fleet service.",
+   "group": "platform",
+   "status": "experiment",
+   "fork": false,
+   "stack": [
+    "opentelemetry",
+    "prometheus",
+    "grafana",
+    "docker-compose"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/fleet-observe",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": null,
+   "tracked": true,
+   "stars": 0,
+   "health": "red",
+   "ci_last": "skipped",
+   "ci_pass": 55,
+   "last_commit_days": 9,
+   "commits_30d": 12,
+   "issues_open": 11,
+   "prs_open": 1,
+   "deep_dive": {
+    "score": 66,
+    "reviewed": "2026-11-29",
+    "next": "Land #24/#25/#26 (rebase #26 after #24); Amr decides #15 image-update path and #16 settings; Claude Code: Grafana security bump then #17 (FR2 + processors), then FR3 provisioning per #19, #12 pin, #20 hygiene;"
+   }
+  },
+  {
+   "name": "zer0-id",
+   "owner": "bamr87",
+   "description": "A small OpenID Connect identity provider in Go with passkey (WebAuthn) login.",
+   "group": "zer0",
+   "status": "experiment",
+   "fork": false,
+   "stack": [
+    "go",
+    "oidc",
+    "oauth2",
+    "webauthn",
+    "security"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/zer0-id",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": null,
+   "tracked": true,
+   "stars": 0,
+   "health": "red",
+   "ci_last": "skipped",
+   "ci_pass": 50,
+   "last_commit_days": 9,
+   "commits_30d": 12,
+   "issues_open": 13,
+   "prs_open": 1,
+   "deep_dive": {
+    "score": 62,
+    "reviewed": "2026-11-30",
+    "next": "Re-check #7/#8 fixes and ADR #16 decision; once FR2-FR4 land, review PKCE/redirect-URI/JWT validation and token handling for security."
+   }
+  },
+  {
+   "name": "sec-lab",
+   "owner": "bamr87",
+   "description": "A deliberately vulnerable practice app with SAST/DAST pipelines and CTF-style challenges. Local use only.",
+   "group": "devtools",
+   "status": "experiment",
+   "fork": false,
+   "stack": [
+    "python",
+    "appsec",
+    "sast",
+    "dast",
+    "ctf"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/sec-lab",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": null,
+   "tracked": true,
+   "stars": 0,
+   "health": "red",
+   "ci_last": "skipped",
+   "ci_pass": 25,
+   "last_commit_days": 9,
+   "commits_30d": 15,
+   "issues_open": 17,
+   "prs_open": 1,
+   "deep_dive": {
+    "score": 60,
+    "reviewed": "2026-12-01",
+    "next": "Land PR14 then #16/#17 (rebase on #14) and #18 lint gate; Amr decides #15 settings incl. CodeQL scoping; accept ADR #21 before FR3 challenges; then #19 release-please with #13;"
+   }
+  },
+  {
+   "name": "recon-engine",
+   "owner": "bamr87",
+   "description": "Recon Engine: operational events reconciled against the general ledger — one monthly residual, six gross-not-net buckets, a statistical layer scoring where interpretation drifts from fact. Spec stage; Django ERP adapter first.",
+   "group": "ai",
+   "status": "experiment",
+   "fork": false,
+   "stack": [
+    "python",
+    "accounting",
+    "manufacturing",
+    "statistics",
+    "django"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/recon-engine",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": null,
+   "tracked": true,
+   "stars": 0,
+   "health": "red",
+   "ci_last": "skipped",
+   "ci_pass": 5,
+   "last_commit_days": 9,
+   "commits_30d": 15,
+   "issues_open": 13,
+   "prs_open": 0,
+   "deep_dive": {
+    "score": 68,
+    "reviewed": "2026-12-07",
+    "next": "Amr: #16 settings, #15 UPS-DOC-04 (move SPEC.md or deviation), ratify the #17 amendment when drafted. Merge #23/#24, then #11."
+   }
+  },
+  {
+   "name": "ryuoctl",
+   "owner": "bamr87",
+   "description": "Linux control for the ASUS ROG Ryuo IV cooler screen (live telemetry, a desktop app, Prometheus metrics), with ESP32 sensor firmware that publishes readings over MQTT.",
+   "group": "devtools",
+   "status": "active",
+   "fork": false,
+   "stack": [
+    "python",
+    "linux",
+    "gtk",
+    "flatpak",
+    "prometheus",
+    "c",
+    "esp32",
+    "platformio",
+    "mqtt",
+    "iot"
+   ],
+   "license": "GPL-3.0-or-later",
+   "repo_url": "https://github.com/bamr87/ryuoctl",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": null,
+   "tracked": true,
+   "stars": 0,
+   "health": "green",
+   "ci_last": "success",
+   "ci_pass": 100,
+   "last_commit_days": 0,
+   "commits_30d": 12,
+   "issues_open": 9,
+   "prs_open": 3,
+   "deep_dive": {
+    "score": 62,
+    "reviewed": "2026-12-09",
+    "next": "Amr: #4 cut the first release (v0.3.0, or v0.4.0 after #3), #6 settings (ruleset, PVR, CodeQL), merge bamr87#1091 to register the repo, decide on a liquidctl#913 pointer (#12). Merge docs PRs #13/#14, then #2/#3."
+   }
+  },
+  {
+   "name": "fleet-mobile",
+   "owner": "bamr87",
+   "description": "Kotlin Multiplatform app to monitor the bamr87 fleet's bots, CI and PRs from a phone.",
+   "group": "platform",
+   "status": "experiment",
+   "fork": false,
+   "stack": [
+    "kotlin",
+    "kotlin-multiplatform",
+    "compose-multiplatform",
+    "android",
+    "ios"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/fleet-mobile",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": {
+    "type": "app",
+    "framework": "compose-multiplatform"
+   },
+   "tracked": true,
+   "stars": 0,
+   "health": "red",
+   "ci_last": "skipped",
+   "ci_pass": 25,
+   "last_commit_days": 9,
+   "commits_30d": 13,
+   "issues_open": 18,
+   "prs_open": 0,
+   "deep_dive": {
+    "score": 55,
+    "reviewed": "2026-12-05",
+    "next": "Amr: #20 settings, #19 deviations vs hub checker profile for mobile. Merge docs PRs #28/#29 and scout #14. Then #22 data-source ADR before any FMOB-003 code, #15 pin, #17 Dependabot gradle + version catalog, #16…"
+   }
+  },
+  {
+   "name": "schema-lang",
+   "owner": "bamr87",
+   "description": "A Rust DSL and compiler for gitorio/SCHEMA blueprints: parse, type-check and emit SCHEMA.md contracts.",
+   "group": "agents",
+   "status": "experiment",
+   "fork": false,
+   "stack": [
+    "rust",
+    "compiler",
+    "dsl",
+    "parsing"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/schema-lang",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": null,
+   "tracked": true,
+   "stars": 0,
+   "health": "green",
+   "ci_last": null,
+   "ci_pass": 0,
+   "last_commit_days": null,
+   "commits_30d": 0,
+   "issues_open": 0,
+   "prs_open": 0,
+   "deep_dive": {
+    "score": 66,
+    "reviewed": "2026-12-06",
+    "next": "Amr: #16 Cargo.lock waiver vs hub rule, #27 release-type deviation. Merge #28/#29. Settle #22 (DSL-to-Pyramid-Schema ADR + extension) before #20 grammar and #21 parser;"
+   }
+  },
+  {
+   "name": "ragio-ai",
+   "owner": "bamr87",
+   "description": "Fully local RAG engine over Radiolab episodes: Whisper transcription, Qdrant hybrid retrieval, LlamaIndex, Ollama answers with timestamped citations, FastAPI UI.",
+   "group": "ai",
+   "status": "active",
+   "fork": false,
+   "stack": [
+    "python",
+    "rag",
+    "whisper",
+    "qdrant",
+    "ollama",
+    "fastapi"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/ragio-ai",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": {
+    "type": "app",
+    "framework": "static-html+fastapi"
+   },
+   "tracked": true,
+   "stars": 0,
+   "health": "amber",
+   "ci_last": "success",
+   "ci_pass": 40,
+   "last_commit_days": 0,
+   "commits_30d": 28,
+   "issues_open": 12,
+   "prs_open": 4,
+   "deep_dive": {
+    "score": 70,
+    "reviewed": "2026-11-25",
+    "next": "Verify PRs #28/#29 merged; backend half of #21 (503s, SSE error event); episode browser (#23) with #4 frontend shell; amendment 0003 for constitution §7; settings in #24; offline retrieval tests (#3)."
+   }
+  },
+  {
+   "name": "amrchy",
+   "owner": "bamr87",
+   "description": "Personal fork of Omarchy (omacom/omarchy), the opinionated Arch Linux + Hyprland desktop setup; also home to zer0-kernel, a hobby x86_64 kernel in freestanding C.",
+   "group": "forks",
+   "status": "maintenance",
+   "fork": true,
+   "stack": [
+    "shell",
+    "arch-linux",
+    "c",
+    "osdev",
+    "x86_64",
+    "qemu",
+    "multiboot2"
+   ],
+   "license": "MIT",
+   "repo_url": "https://github.com/bamr87/amrchy",
+   "live_url": null,
+   "docs_url": null,
+   "frontend": null,
+   "tracked": true,
+   "stars": 0,
+   "health": "amber",
+   "ci_last": "success",
+   "ci_pass": 40,
+   "last_commit_days": 5,
+   "commits_30d": 827,
+   "issues_open": 33,
+   "prs_open": 3,
+   "deep_dive": null
+  },
+  {
+   "name": "bamr87",
+   "owner": "bamr87",
+   "description": "Amr's profile README and fleet control-plane monorepo: ~40 project submodules, shared standards, CI and dashboards.",
+   "group": "platform",
+   "status": "active",
+   "fork": false,
+   "stack": [],
+   "license": null,
+   "repo_url": "https://github.com/bamr87/bamr87",
+   "live_url": "https://bamr87.github.io/bamr87/",
+   "docs_url": null,
+   "frontend": null,
+   "tracked": false,
+   "stars": 0,
+   "health": null,
+   "ci_last": null,
+   "ci_pass": null,
+   "last_commit_days": null,
+   "commits_30d": 0,
+   "issues_open": 0,
+   "prs_open": 0,
+   "deep_dive": {
+    "score": 78,
+    "reviewed": "2026-10-31",
+    "next": "Amr: go-ahead on #500 and #501 status flips; budget decision in #502. Gate docs_index --lint in CI (#503); console a11y pass (#504) with § 15 evidence; land #494/#496 so § 15/§ 16 numbering is final."
+   }
+  }
+ ],
+ "actions": {
+  "window_days": 14,
+  "totals": {
+   "runs": 17142,
+   "workflows": 477,
+   "hours": 539.3,
+   "success_rate_pct": 88.4,
+   "repos_with_activity": 34
+  },
+  "by_day": [
+   {
+    "date": "2026-12-03",
+    "runs": 959,
+    "hours": 34.8,
+    "success_rate_pct": 78.2
+   },
+   {
+    "date": "2026-12-04",
+    "runs": 720,
+    "hours": 25.5,
+    "success_rate_pct": 82.4
+   },
+   {
+    "date": "2026-12-05",
+    "runs": 722,
+    "hours": 25.3,
+    "success_rate_pct": 91.6
+   },
+   {
+    "date": "2026-12-06",
+    "runs": 850,
+    "hours": 23.7,
+    "success_rate_pct": 84.5
+   },
+   {
+    "date": "2026-12-07",
+    "runs": 1619,
+    "hours": 57.8,
+    "success_rate_pct": 88.7
+   },
+   {
+    "date": "2026-12-08",
+    "runs": 3583,
+    "hours": 116.5,
+    "success_rate_pct": 87.2
+   },
+   {
+    "date": "2026-12-09",
+    "runs": 750,
+    "hours": 20.8,
+    "success_rate_pct": 84.7
+   },
+   {
+    "date": "2026-12-10",
+    "runs": 950,
+    "hours": 26.5,
+    "success_rate_pct": 84.8
+   },
+   {
+    "date": "2026-12-11",
+    "runs": 1037,
+    "hours": 31.3,
+    "success_rate_pct": 80.3
+   },
+   {
+    "date": "2026-12-12",
+    "runs": 1516,
+    "hours": 46.1,
+    "success_rate_pct": 90.3
+   },
+   {
+    "date": "2026-12-13",
+    "runs": 933,
+    "hours": 29.3,
+    "success_rate_pct": 96
+   },
+   {
+    "date": "2026-12-14",
+    "runs": 1549,
+    "hours": 40.4,
+    "success_rate_pct": 95.8
+   },
+   {
+    "date": "2026-12-15",
+    "runs": 762,
+    "hours": 26.1,
+    "success_rate_pct": 96.3
+   },
+   {
+    "date": "2026-12-16",
+    "runs": 794,
+    "hours": 25.6,
+    "success_rate_pct": 92.4
+   },
+   {
+    "date": "2026-12-17",
+    "runs": 398,
+    "hours": 9.7,
+    "success_rate_pct": 96.7
+   }
+  ]
+ },
+ "agents": {
+  "window_days": 14,
+  "totals": {
+   "runs": 6513,
+   "turns": 3110,
+   "commits": 196,
+   "prs": 238,
+   "repos_active": 40
+  },
+  "by_day": [
+   {
+    "date": "2026-12-03",
+    "runs": 406,
+    "turns": 141
+   },
+   {
+    "date": "2026-12-04",
+    "runs": 270,
+    "turns": 197
+   },
+   {
+    "date": "2026-12-05",
+    "runs": 171,
+    "turns": 234
+   },
+   {
+    "date": "2026-12-06",
+    "runs": 182,
+    "turns": 252
+   },
+   {
+    "date": "2026-12-07",
+    "runs": 397,
+    "turns": 208
+   },
+   {
+    "date": "2026-12-08",
+    "runs": 1328,
+    "turns": 163
+   },
+   {
+    "date": "2026-12-09",
+    "runs": 362,
+    "turns": 169
+   },
+   {
+    "date": "2026-12-10",
+    "runs": 459,
+    "turns": 246
+   },
+   {
+    "date": "2026-12-11",
+    "runs": 483,
+    "turns": 191
+   },
+   {
+    "date": "2026-12-12",
+    "runs": 599,
+    "turns": 255
+   },
+   {
+    "date": "2026-12-13",
+    "runs": 358,
+    "turns": 209
+   },
+   {
+    "date": "2026-12-14",
+    "runs": 642,
+    "turns": 344
+   },
+   {
+    "date": "2026-12-15",
+    "runs": 287,
+    "turns": 143
+   },
+   {
+    "date": "2026-12-16",
+    "runs": 371,
+    "turns": 311
+   },
+   {
+    "date": "2026-12-17",
+    "runs": 198,
+    "turns": 47
+   }
+  ]
+ },
+ "deep_dive": {
+  "cycle": 1,
+  "processed": 31,
+  "total": 41,
+  "avg_score": 59.8
+ },
+ "features": {
+  "features": 116,
+  "implemented": 67,
+  "verified": 8,
+  "scenarios": 22,
+  "screenshots": 141
+ },
+ "roadmap": [
+  {
+   "id": "FF-0001",
+   "title": "Future-Features pipeline — capture, spec, and backlog feature ideas",
+   "project": "bamr87",
+   "status": "in-progress",
+   "priority": "P1",
+   "effort": "M",
+   "category": "infra",
+   "summary": "Good feature ideas surface mid-conversation while working in a session and are lost when the session ends. There is no consistent way to turn a passing idea into a well-formed, reviewable feature request on the right…",
+   "created": "2026-06-21",
+   "url": null
+  },
+  {
+   "id": "FF-0002",
+   "title": "`tools/dash roadmap` CLI subcommand — list and add roadmap items from the terminal",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P2",
+   "effort": "S",
+   "category": "feature",
+   "summary": "Capturing or reviewing roadmap items today means hand-editing _data/roadmap.yml or running a full Claude session.",
+   "created": "2026-06-21",
+   "url": null
+  },
+  {
+   "id": "FF-0003",
+   "title": "AI cost METRICS via OpenTelemetry — otel-collector + Prometheus into the existing Grafana (finance-ai Layer 2; log half shipped as FF-0026)",
+   "project": "bamr87",
+   "status": "in-progress",
+   "priority": "P2",
+   "effort": "L",
+   "category": "infra",
+   "summary": "The AI-activity layer (tools/dash ai, .github/scripts/dash-gen/ai_activity.py) is pull-based and daily-grained. It can say what a repo cost per day at list prices, but not which prompt, skill, agent, or MCP server…",
+   "created": "2026-07-06",
+   "url": null
+  },
+  {
+   "id": "FF-0004",
+   "title": "Per-run AI cost ledger and --max-budget-usd guardrails for headless agent invocations",
+   "project": "bamr87",
+   "status": "in-progress",
+   "priority": "P1",
+   "effort": "M",
+   "category": "infra",
+   "summary": "Headless invocations — the weekly unified-evolution.yml Claude pass and any local `claude -p` scripting — bypass the AI-activity ledger entirely, since CI runners have their own ~/.claude and the local scan never sees…",
+   "created": "2026-07-06",
+   "url": null
+  },
+  {
+   "id": "FF-0005",
+   "title": "ccusage reconciliation check and opt-in MCP burn-rate self-awareness for the AI-activity layer",
+   "project": "bamr87",
+   "status": "approved",
+   "priority": "P2",
+   "effort": "S",
+   "category": "enhancement",
+   "summary": "The shadow-pricing math in ai_activity.py rests on a hand-maintained PRICING table (last refreshed 2026-06-24), alias resolution, and homegrown dedupe.",
+   "created": "2026-07-06",
+   "url": "https://github.com/bamr87/bamr87/issues/130"
+  },
+  {
+   "id": "FF-0006",
+   "title": "Impact verification for actions-review issues — measure before/after waste per filed optimization",
+   "project": "bamr87",
+   "status": "approved",
+   "priority": "P2",
+   "effort": "M",
+   "category": "enhancement",
+   "summary": "The Actions AI-reviewer loop (actions_review.py + actions-review.yml) files one optimization issue per worst-offending workflow, but nothing measures whether a filed or resolved issue actually reduced that workflow's…",
+   "created": "2026-07-13",
+   "url": null
+  },
+  {
+   "id": "FF-0007",
+   "title": "Retain a rolling Actions-analytics history and flag regressions/anomalies day-over-day",
+   "project": "bamr87",
+   "status": "approved",
+   "priority": "P2",
+   "effort": "M",
+   "category": "infra",
+   "summary": "actions_analytics writes a single committed snapshot (_data/actions_usage.yml) that is overwritten daily. There is no retained history, so a workflow that suddenly regresses — jumps from 40m to 400m, or whose success…",
+   "created": "2026-07-13",
+   "url": null
+  },
+  {
+   "id": "FF-0008",
+   "title": "Let the Actions reviewer open high-confidence mechanical fix PRs into submodules (opt-in)",
+   "project": "bamr87",
+   "status": "approved",
+   "priority": "P2",
+   "effort": "L",
+   "category": "feature",
+   "summary": "The Actions AI-reviewer only FILES issues; a human must still open every fix PR into the submodule. For a class of high-confidence, mechanical fixes — missing `concurrency: cancel-in-progress`, missing…",
+   "created": "2026-07-13",
+   "url": null
+  },
+  {
+   "id": "FF-0009",
+   "title": "Surface Actions waste and open actions-review issues on the /monitor/ attention board",
+   "project": "bamr87",
+   "status": "approved",
+   "priority": "P3",
+   "effort": "S",
+   "category": "enhancement",
+   "summary": "Actions waste and the AI reviewer's open `actions-review` issues live only on /actions/ and in the bamr87 issue tracker, disconnected from the /monitor/ attention board (which ranks repos by health: CI, issues, PRs,…",
+   "created": "2026-07-13",
+   "url": null
+  },
+  {
+   "id": "FF-0010",
+   "title": "Fleet facts parser — recurse into local composite actions and called reusable workflows",
+   "project": "gitorio",
+   "status": "approved",
+   "priority": "P1",
+   "effort": "M",
+   "category": "enhancement",
+   "summary": "The Fleet Ops facts parser (app/src/fleet/facts.ts) reads only the workflow file itself. Steps that call ./.github/actions/*/action.yml composites or reusable workflows are opaque, and the fleet survey showed roughly…",
+   "created": "2026-07-17",
+   "url": null
+  },
+  {
+   "id": "FF-0011",
+   "title": "Fleet-audit work orders — sweep open issues for the dedup marker before filing",
+   "project": "gitorio",
+   "status": "approved",
+   "priority": "P1",
+   "effort": "S",
+   "category": "enhancement",
+   "summary": "The audit board's one-click work-order filing embeds a `<!-- gitorio-fleet-audit key=\"...\" -->` marker in the issue body, but dedup only remembers issues filed in the current session (in-memory in…",
+   "created": "2026-07-17",
+   "url": null
+  },
+  {
+   "id": "FF-0012",
+   "title": "Persist fleet scan results (ETags, facts, metrics) to localStorage for instant cockpit reopen",
+   "project": "gitorio",
+   "status": "approved",
+   "priority": "P2",
+   "effort": "M",
+   "category": "enhancement",
+   "summary": "Fleet snapshots are in-memory only: every cockpit open rescans the whole roster (workflows, facts, runs, audits), which is slow against a ~40-repo hub roster and burns API quota even when nothing changed.",
+   "created": "2026-07-17",
+   "url": null
+  },
+  {
+   "id": "FF-0013",
+   "title": "One-click kill-switch arm/disarm from the fleet Schedule board (confirmed mutation)",
+   "project": "gitorio",
+   "status": "approved",
+   "priority": "P2",
+   "effort": "S",
+   "category": "feature",
+   "summary": "The Schedule board shows each factory's *_ENABLED kill switch as armed/disarmed but read-only; flipping one means leaving the cockpit for the repo's Settings > Variables page, even though the GitHub client already…",
+   "created": "2026-07-17",
+   "url": null
+  },
+  {
+   "id": "FF-0014",
+   "title": "Fleet-wide generated-workflow drift board — diff factory--*.yml against blueprints across the roster",
+   "project": "gitorio",
+   "status": "approved",
+   "priority": "P2",
+   "effort": "M",
+   "category": "feature",
+   "summary": "Generated factory--*.yml files carry a blueprint hash and MANUAL EDIT markers, and a single-repo drift banner exists, but there is no fleet-wide view.",
+   "created": "2026-07-17",
+   "url": null
+  },
+  {
+   "id": "FF-0015",
+   "title": "Billable-cost model — runner-pricing table turning wall-clock minutes into dollars",
+   "project": "gitorio",
+   "status": "approved",
+   "priority": "P2",
+   "effort": "M",
+   "category": "enhancement",
+   "summary": "The fleet metrics port (app/src/fleet/metrics.ts, mirroring the dash's actions-analytics formulas) prices cost as raw wall-clock minutes: a macOS-runner minute counts the same as a Linux one, and public (free minutes)…",
+   "created": "2026-07-17",
+   "url": null
+  },
+  {
+   "id": "FF-0016",
+   "title": "Auto-remediation draft PRs for mechanical fleet-audit findings (opt-in)",
+   "project": "gitorio",
+   "status": "approved",
+   "priority": "P3",
+   "effort": "L",
+   "category": "feature",
+   "summary": "Mechanical audit findings — missing concurrency block, missing timeout-minutes, floating @main pins — are filed as issues a human must still turn into PRs.",
+   "created": "2026-07-17",
+   "url": null
+  },
+  {
+   "id": "FF-0017",
+   "title": "Kit-version drift visibility — dash audit column + fanout dry-run report, and scaffold-aware AGT status",
+   "project": "bamr87",
+   "status": "shipped",
+   "priority": "P1",
+   "effort": "S",
+   "category": "enhancement",
+   "summary": "Seeded agent-context kit files now carry a `kit: agent-context vX.Y.Z` stamp (kit 0.3.0), but nothing reports version drift — which is exactly the blind spot that left 36 of 37 fleet repos stranded on the 0.1.0…",
+   "created": "2026-08-06",
+   "url": "https://github.com/bamr87/bamr87/issues/127"
+  },
+  {
+   "id": "FF-0018",
+   "title": "issue-autopilot hub kit — extract the duplicated issue-triage engine into templates/, policy stays per-repo",
+   "project": "bamr87",
+   "status": "approved",
+   "priority": "P1",
+   "effort": "L",
+   "category": "infra",
+   "summary": "it-journey and zer0-mistakes each maintain a fork of the same ~1,000-line issue-triage engine (scripts/issues/triage.py + dispatch.py) that is 92% token-identical, plus near-identical issue-triage SKILL.md files and…",
+   "created": "2026-08-06",
+   "url": null
+  },
+  {
+   "id": "FF-0019",
+   "title": "Theme-canary reporting contract — publish the canonical upstream bug-intake protocol for downstream theme-scouts",
+   "project": "zer0-mistakes",
+   "status": "approved",
+   "priority": "P2",
+   "effort": "M",
+   "category": "feature",
+   "summary": "Two downstream consumers of the theme (it-journey, lifehacker.dev) each independently invented a 'theme-scout' agent that files theme bugs upstream into bamr87/zer0-mistakes — with different designs (deterministic…",
+   "created": "2026-08-06",
+   "url": null
+  },
+  {
+   "id": "FF-0020",
+   "title": "Parameterized agent-auditor template in the agent-context kit (opt-in artifact)",
+   "project": "bamr87",
+   "status": "shipped",
+   "priority": "P2",
+   "effort": "S",
+   "category": "enhancement",
+   "summary": "it-journey (.claude/agents/agent-auditor.md) and lifehacker.dev (agent-reviewer.md) independently reinvented the same meta-auditor role — periodic drift/least-privilege audit of the repo's .claude agents and skills, one…",
+   "created": "2026-08-06",
+   "url": "https://github.com/bamr87/bamr87/issues/131"
+  },
+  {
+   "id": "FF-0021",
+   "title": "Canonical shared guardrails doc (quarantine.md) as an opt-in agent-context kit artifact",
+   "project": "bamr87",
+   "status": "shipped",
+   "priority": "P2",
+   "effort": "S",
+   "category": "enhancement",
+   "summary": "lifehacker.dev factored its agent guardrail boilerplate (untrusted-input fence, honesty rule, never-merge) into .claude/skills/_shared/quarantine.md, but the same boilerplate is restated inline in 8-31 agent files per…",
+   "created": "2026-08-06",
+   "url": "https://github.com/bamr87/bamr87/issues/132"
+  },
+  {
+   "id": "FF-0024",
+   "title": "Fleet Studio counterpart — the harness inventory as GitFactory's consumed fleet model",
+   "project": "bamr87",
+   "status": "shipped",
+   "priority": "P1",
+   "effort": "S",
+   "category": "enhancement",
+   "summary": "GitFactory's Fleet Studio (bamr87/gitorio specs/012-fleet-studio, PR #86) consumes this repo's committed _data/harness_registry.yml as its fleet roster and contract source — the read seam of the operator's \"one…",
+   "created": "2026-08-31",
+   "url": null
+  },
+  {
+   "id": "FF-0025",
+   "title": "Fleet stack images and generated run recipes — every server repo starts in a container",
+   "project": "bamr87",
+   "status": "backlog",
+   "priority": "P1",
+   "effort": "L",
+   "category": "infra",
+   "summary": "Rescoped 2026-12-03 from the 2026-09-19 entry (\"share containers across hub and submodules\"), whose port half is done (`_data/ports.yml`, drift check (m)) and whose GHCR half docs/DOCKER.md rejected (\"Why not…",
+   "created": "2026-09-19",
+   "url": null
+  },
+  {
+   "id": "FF-0026",
+   "title": "Observability log plane — Elasticsearch/Logstash/Kibana + Grafana, fed by the lake, with a Console portal",
+   "project": "bamr87",
+   "status": "in-progress",
+   "priority": "P1",
+   "effort": "L",
+   "category": "infra",
+   "summary": "The hub had traces (Phoenix) and daily aggregates (the committed _data/*.yml the Pages dash renders) but no log plane.",
+   "created": "2026-09-22",
+   "url": null
+  },
+  {
+   "id": "FF-0029",
+   "title": "spec-driven kit: let /spec-driven:evolve's picker honour the hub's Work-board order (pins + priority overrides)",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P2",
+   "effort": "M",
+   "category": "enhancement",
+   "summary": "A maintainer's pin or P0–P3 override on a `backlog:<repo>/BL-…` or `spec:<repo>/NNN-slug` card lands in the hub's _data/work_queue.yml, which only hub code reads (issue_pipeline.py, and evolution.py's \"The maintainer's…",
+   "created": "2026-10-27",
+   "url": null
+  },
+  {
+   "id": "FF-0030",
+   "title": "Work board on the public page: issue lane moves through the browser's GitHub write path",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P3",
+   "effort": "M",
+   "category": "enhancement",
+   "summary": "The published /work board is read-only because every move goes through a console. A visitor who connected a GitHub token on /connect can already label, comment on and close fleet issues from the same page…",
+   "created": "2026-10-27",
+   "url": null
+  },
+  {
+   "id": "FF-0031",
+   "title": "Committed spec/backlog snapshot for the published Work board, read through the GitHub API",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P2",
+   "effort": "M",
+   "category": "infra",
+   "summary": "work_board.py reads spec packages (specs/NNN-slug/) and BACKLOG.md items from submodule checkouts — a local probe tools/console/snapshot.py must never publish — so the public /work board shows issues, PRs and roadmap…",
+   "created": "2026-10-27",
+   "url": null
+  },
+  {
+   "id": "FF-0032",
+   "title": "Rebuild or redesign and improve the app shell in the Harness Console, distributed across the fleet",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P2",
+   "effort": "M",
+   "category": "enhancement",
+   "summary": "The Harness Console's app shell (tools/console/web, Mantine AppShell) is fixed: its parts cannot be collapsed, managed or customized.",
+   "created": "2026-11-01",
+   "url": null
+  },
+  {
+   "id": "FF-0033",
+   "title": "In-flight job status for agents in the Harness Console",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P1",
+   "effort": "M",
+   "category": "feature",
+   "summary": "A job sent through the console gives the bot only a receipt, so it cannot audit progress or see why a job is slow (a slow Claude Code session lookup could not be diagnosed).",
+   "created": "2026-11-01",
+   "url": null
+  },
+  {
+   "id": "FF-0034",
+   "title": "Standardize and centralize fleet PR review, analysis and comments",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P1",
+   "effort": "L",
+   "category": "infra",
+   "summary": "An audit of 269 fleet PRs (2026-10-18 to 2026-11-01) found 173 comments, only 10 actionable; 77 were posted as bamr87 by automation, with false Docs Warden CLAUDE.md demands, merge-agent LGTM self-reviews, Dependabot…",
+   "created": "2026-11-01",
+   "url": null
+  },
+  {
+   "id": "FF-0035",
+   "title": "Fleet platform: offload the Mac onto forge, OpenTofu for infrastructure, Ansible and Salt for configuration, and a path to any cluster",
+   "project": "bamr87",
+   "status": "in-progress",
+   "priority": "P1",
+   "effort": "XL",
+   "category": "infra",
+   "summary": "The Mac carries the whole fleet: 25 containers used 6.53 GiB of its 7.75 GiB Docker VM (84%) on 2026-11-02, the observability planes alone about 3.2 GiB and 4 cores, and Elasticsearch is held to a 512 MB heap after an…",
+   "created": "2026-11-02",
+   "url": "https://github.com/bamr87/bamr87/issues/594"
+  },
+  {
+   "id": "FF-0036",
+   "title": "Inbox + Work board: link a failing workflow to its green, mergeable fix PR and rank 'merge #N to clear X' first",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P2",
+   "effort": "M",
+   "category": "enhancement",
+   "summary": "The fleet inbox (fleet_triage.py build_inbox → _data/fleet_triage.yml → fleetcore, the console Inbox, the TUI and MCP fleet_inbox) and the Work board (work_board.py) rank every red item on its own, and a green PR idle…",
+   "created": "2026-11-02",
+   "url": "https://github.com/bamr87/bamr87/issues/609"
+  },
+  {
+   "id": "FF-0037",
+   "title": "Detect fleet callers that pin a hub reusable workflow or action at a ref where it does not exist",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P1",
+   "effort": "M",
+   "category": "infra",
+   "summary": "law-ai's CI on main has been red since 2026-10-30 with a zero-job startup failure: .github/workflows/ci.yml line 83 calls bamr87/bamr87/.github/workflows/spec-gate.yml@v2, but v2 (cut 2026-10-14 at 2fc1099) predates…",
+   "created": "2026-11-02",
+   "url": "https://github.com/bamr87/bamr87/issues/610"
+  },
+  {
+   "id": "FF-0038",
+   "title": "Refactor the harness layer onto a common harness protocol and platform (one agent-loop contract)",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P2",
+   "effort": "XL",
+   "category": "infra",
+   "summary": "Each harness speaks its own shape: the console job API (FR60), CI agent steps, local headless Claude Code (FR56), the JEV tiers and the #586 registry describe runs, approvals, budgets and traces differently, so replay…",
+   "created": "2026-11-03",
+   "url": "https://github.com/bamr87/bamr87/issues/632"
+  },
+  {
+   "id": "FF-0039",
+   "title": "Visual evidence standard for tutorials, guides and setup docs (hub first, then fleet fan-out)",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P1",
+   "effort": "L",
+   "category": "docs",
+   "summary": "Tutorials, how-tos, setup docs and console help walk users through UIs without screenshots or recordings. Constitution § 15 covers frontend PRs only, so guide authors invent ad-hoc paths, skip visuals, and leave stale…",
+   "created": "2026-11-05",
+   "url": "https://github.com/bamr87/bamr87/issues/678"
+  },
+  {
+   "id": "FF-0042",
+   "title": "Expedite sprints — accelerated, monitored pilots run by agentic loops",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P1",
+   "effort": "L",
+   "category": "infra",
+   "summary": "Urgent work waits in the same lanes and caps as everything else; the fleet has no expedite lane, no sprint budget or circuit breaker, no DORA delivery metrics and no live sprint record.",
+   "created": "2026-11-05",
+   "url": "https://github.com/bamr87/bamr87/issues/687"
+  },
+  {
+   "id": "FF-0043",
+   "title": "GitHub Actions as the agentic SDLC platform — typed decisions gate risk, telemetry scores efficiency, trim and verify loops recover minutes",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P1",
+   "effort": "XL",
+   "category": "infra",
+   "summary": "Every skip, retry and auto-fix in the fleet's pipelines is either a hand-written shell test or a free-form agent judgment, so nothing can say with a measured confidence which tests a diff can affect, whether a failure…",
+   "created": "2026-11-06",
+   "url": null
+  },
+  {
+   "id": "FF-0044",
+   "title": "Azure cloud cost dashboard for bash-365.com: built on BASH's own subscription, shown on the site as a read-only visualization, with a guide and a campaign",
+   "project": "bash-365.com",
+   "status": "proposed",
+   "priority": "P2",
+   "effort": "L",
+   "category": "feature",
+   "summary": "bash-365.com offers cloud cost optimization and dashboards as services but shows no working example of either. A small business that wants to see its Azure spend has no live reference, guide or worked example from BASH…",
+   "created": "2026-11-06",
+   "url": "https://github.com/bash-365/bash-365.com/issues/84"
+  },
+  {
+   "id": "FF-0045",
+   "title": "Cloud phone system with AI call handling: a service offering and content for bash-365.com, piloted on BASH's own line",
+   "project": "bash-365.com",
+   "status": "proposed",
+   "priority": "P2",
+   "effort": "L",
+   "category": "feature",
+   "summary": "bash-365.com presents eight service areas and none of them covers the phone system. A small business that wants its calls moved to a cloud phone system, routed sensibly and processed with AI has no offering, guide or…",
+   "created": "2026-11-06",
+   "url": "https://github.com/bash-365/bash-365.com/issues/81"
+  },
+  {
+   "id": "FF-0046",
+   "title": "Agentic harness efficacy: truthful measurement, health checks, governance and a learning loop for every AI agent and workflow",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P1",
+   "effort": "XL",
+   "category": "infra",
+   "summary": "The harness health checks cannot tell whether the fleet's AI agents and agentic workflows work, what they cost or whether they improve. A console review and five CI deep dives on 2026-11-07 found several problems.",
+   "created": "2026-11-07",
+   "url": "https://github.com/bamr87/bamr87/issues/773"
+  },
+  {
+   "id": "FF-0047",
+   "title": "MCP server lifecycle — centralized registry, setup, config and fan-out",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P1",
+   "effort": "L",
+   "category": "infra",
+   "summary": "MCP servers are already in use (hub .mcp.json, verify Playwright, Harness Console MCP / HUB-031, compose mcp tunnels, spoke kits) but setup is fragmented: no single registry, easy to commit tokens, quick-tunnel URLs go…",
+   "created": "2026-11-05",
+   "url": "https://github.com/bamr87/bamr87/issues/683"
+  },
+  {
+   "id": "FF-0048",
+   "title": "Grok ↔ Claude Code governance: handoff, audit trail, roles, escalation",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P0",
+   "effort": "M",
+   "category": "governance",
+   "summary": "§ 26 (proposed, #686) splits Grok direction from Claude Code execution but does not define the handoff, an audit trail, or escalation, so orphan changes and scope drift remain possible.",
+   "created": "2026-11-05",
+   "url": null
+  },
+  {
+   "id": "FF-0049",
+   "title": "Claude Code executes; Grok bots set direction only",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P0",
+   "effort": "M",
+   "category": "governance",
+   "summary": "Grok bots and Claude Code both open implementation PRs today. Amr wants software and Harness Console execution done only by Claude Code, with Grok bots limited to constitutional / amendment (direction-setting) PRs.",
+   "created": "2026-11-05",
+   "url": null
+  },
+  {
+   "id": "FF-0050",
+   "title": "Fleet graph and outcome learning across the harness, on every surface",
+   "project": "bamr87",
+   "status": "in-progress",
+   "priority": "P1",
+   "effort": "L",
+   "category": "feature",
+   "summary": "The hub keeps a dozen partial maps and no way to ask a question that crosses two of them, and every loop ranks its work with a fixed rule that never reads what became of the last thing it filed.",
+   "created": "2026-11-10",
+   "url": null
+  },
+  {
+   "id": "FF-0051",
+   "title": "Shared functional specification library",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P2",
+   "effort": "L",
+   "category": "feature",
+   "summary": "Fleet repos share a project standard and a per-change spec gate, and they do not share one library of product behaviour.",
+   "created": "2026-11-10",
+   "url": null
+  },
+  {
+   "id": "FF-0052",
+   "title": "One dashboard of every live and routine agentic loop",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P2",
+   "effort": "L",
+   "category": "feature",
+   "summary": "Live and routine agentic work is split across console pages, ledgers and designs, so an operator cannot see who is working, on which repo, whether it is in flight or completed, and what the counts say.",
+   "created": "2026-11-10",
+   "url": null
+  },
+  {
+   "id": "FF-0053",
+   "title": "Rotate credentials automatically through the fleet's key rotation protocol",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P1",
+   "effort": "L",
+   "category": "infra",
+   "summary": "Three credentials are broken at once and each sits outside the weekly credential loop for a different reason. The zer0-CMS Google API key has a public secret-scanning alert open since 2026-10-21 (bamr87/bamr87#460), and…",
+   "created": "2026-11-11",
+   "url": "https://github.com/bamr87/bamr87/issues/788"
+  },
+  {
+   "id": "FF-0054",
+   "title": "Add an agent news feed of posts, comments and reactions",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P2",
+   "effort": "L",
+   "category": "feature",
+   "summary": "Agent effort is scattered across repositories, and nothing reads as a conversation of that effort. Amr cannot open one GitHub place, see what each agent is sharing, comment, react, and filter by agent, repo and event…",
+   "created": "2026-11-10",
+   "url": null
+  },
+  {
+   "id": "FF-0055",
+   "title": "Let the maintainer merge and close from the console's PR queue",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P1",
+   "effort": "S",
+   "category": "feature",
+   "summary": "The PR queue (HUB-117) plans and applies every bulk action except merge and close: § 11.2 says the console never merges, § 11.1 lists no pull-request close, and § 12.2 lets an agent merge only an ungated pull request…",
+   "created": "2026-11-15",
+   "url": "https://github.com/bamr87/bamr87/issues/863"
+  },
+  {
+   "id": "FF-0056",
+   "title": "Fan the about-section site map out to every non-exempt fleet repo",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P2",
+   "effort": "M",
+   "category": "standards",
+   "summary": "A visitor cannot yet rely on every fleet README as a complete map of the repo: many repos already have a constitution, PRD and feature catalog, but fewer have CONTRIBUTING, a code of conduct, SECURITY or a roadmap, and…",
+   "created": "2026-11-16",
+   "url": null
+  },
+  {
+   "id": "FF-0057",
+   "title": "Fan the three-mission constitution § 1 format out to every governed fleet repo",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P2",
+   "effort": "M",
+   "category": "standards",
+   "summary": "On 2026-11-16 no bamr87-owned default branch yet used one direction statement plus exactly three numbered missions in constitution § 1;",
+   "created": "2026-11-16",
+   "url": null
+  },
+  {
+   "id": "FF-0058",
+   "title": "Agent-lens crawl — a harness that walks each site's frontend, compares it with its backend, and scores quality, conformance, coverage, accessibility, UI/UX and agent-readiness",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P1",
+   "effort": "XL",
+   "category": "feature",
+   "summary": "The fleet judges a repo from its files (conformance, standards) and a site from a few fixed scans (Lighthouse and axe on the Jekyll sites).",
+   "created": "2026-11-19",
+   "url": "https://github.com/bamr87/bamr87/issues/934"
+  },
+  {
+   "id": "FF-0059",
+   "title": "Give the console assistant an eval set and a small capped real-model canary",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P1",
+   "effort": "M",
+   "category": "infra",
+   "summary": "The console's assistant has no eval set, though constitution § 13.1 asks one of every agent role and § 13.2 asks for a rerun after any prompt, tool or model change.",
+   "created": "2026-11-19",
+   "url": "https://github.com/bamr87/bamr87/issues/939"
+  },
+  {
+   "id": "FF-0060",
+   "title": "Show the fleet pages shared with the console on the Assist page, and let the operator end one",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P2",
+   "effort": "S",
+   "category": "feature",
+   "summary": "Since the assistant kit, a page of another fleet site can open a session on the console through routes that take no token (POST /api/assist/fleet/<verb>).",
+   "created": "2026-11-19",
+   "url": "https://github.com/bamr87/bamr87/issues/940"
+  },
+  {
+   "id": "FF-0061",
+   "title": "Let the container console start an assistant session (decide: the claude CLI in its image, or a runner on the host)",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P2",
+   "effort": "M",
+   "category": "infra",
+   "summary": "The console the maintainer opens every day (:4001) runs in a container whose image (.devcontainer/Dockerfile, shared with devenv) has no claude CLI, so there the docked assistant cannot start a session: the dock says so…",
+   "created": "2026-11-19",
+   "url": "https://github.com/bamr87/bamr87/issues/941"
+  },
+  {
+   "id": "FF-0062",
+   "title": "Run the fleet-assist fixture in a real browser in CI, so the page rules that need a DOM are proven on every change",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P1",
+   "effort": "M",
+   "category": "infra",
+   "summary": "The assistant kit's rules that need a DOM (nothing inside or behind a modal dialog, no secret field, no link that leaves the site, the Ask-first Allow or Deny, a session that survives a navigation) are proven only by…",
+   "created": "2026-11-19",
+   "url": "https://github.com/bamr87/bamr87/issues/938"
+  },
+  {
+   "id": "FF-0063",
+   "title": "Align bashcrawl (source), GodotGo (engine) and Rewind Arcade (distribution) around the 3D command-line dungeon",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P2",
+   "effort": "L",
+   "category": "feature",
+   "summary": "The fleet now has three repositories that each hold part of one idea, a dungeon crawl that teaches the command line, and nothing that says how they fit. bashcrawl holds the dungeon and the curriculum.",
+   "created": "2026-11-16",
+   "url": null
+  },
+  {
+   "id": "FF-0064",
+   "title": "Give the seven repos that ship a compose file a port allocation",
+   "project": "bamr87",
+   "status": "backlog",
+   "priority": "P1",
+   "effort": "S",
+   "category": "infra",
+   "summary": "Seven submodules ship their own compose file but have no entry in `_data/ports.yml`, so `tools/dash dev up` cannot start them: ai-world-view.github.io, year-of-ai.github.io, bash-365.com, zer0-mistakes, fleet-observe,…",
+   "created": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "FF-0065",
+   "title": "A container test lane that runs every repo's own CI commands locally",
+   "project": "bamr87",
+   "status": "backlog",
+   "priority": "P1",
+   "effort": "M",
+   "category": "infra",
+   "summary": "`tools/run-all-tests.sh` runs a submodule's suite only for Node and Python, and only when its dependencies are already installed on the host;",
+   "created": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "FF-0066",
+   "title": "Review instances — run a pull request's head (and its base) in containers beside the fleet",
+   "project": "bamr87",
+   "status": "backlog",
+   "priority": "P2",
+   "effort": "M",
+   "category": "feature",
+   "summary": "Reviewing a pull request by running it means building containers by hand. The 2026-11-30 PR sweep did: a pod with head, base and fix Jekyll containers for zer0-mistakes#659, a one-off qdrant for ragio-ai#29 on a…",
+   "created": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "FF-0067",
+   "title": "One instance of each backing service, separated per project",
+   "project": "bamr87",
+   "status": "backlog",
+   "priority": "P2",
+   "effort": "L",
+   "category": "infra",
+   "summary": "Running the fleet starts many copies of the same services. Postgres runs in the hub (twice: `db` and the `shared-db` profile's `fleet-db`) and again in law-ai (16), djangoerp, fredgar-ai, README (18) and zer0-cms…",
+   "created": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "FF-0068",
+   "title": "One fleet launcher — one port map, one hub stack, one shared Postgres, and an up that waits",
+   "project": "bamr87",
+   "status": "in-progress",
+   "priority": "P1",
+   "effort": "M",
+   "category": "infra",
+   "summary": "Two launchers start fleet projects and disagree. `tools/dash up <p>` reads `dev_port` from `_data/projects.yml`, writes overrides to `.fleet/compose/` and joins the `fleet` network;",
+   "created": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "FF-0069",
+   "title": "Local-model UI explorer — the node's Ollama drives the console walk, headed or headless",
+   "project": "bamr87",
+   "status": "backlog",
+   "priority": "P2",
+   "effort": "M",
+   "category": "feature",
+   "summary": "`tools/dash ux walk` (2026-12-03) uses every console page, but in a fixed order and only through three kinds of read-only control (tabs, disclosures, filters).",
+   "created": "2026-12-03",
+   "url": null
+  },
+  {
+   "id": "FF-0070",
+   "title": "Build, train and optimize a home-grown coding model on the x870e node, and measure it against the hosted models class by class",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P2",
+   "effort": "XL",
+   "category": "infra",
+   "summary": "Every agent step in the fleet buys a hosted model, and the fleet owns none of the three things that decide how good its coding agents are: the weights, the harness around them, or a yardstick large enough to compare two…",
+   "created": "2026-11-29",
+   "url": null
+  },
+  {
+   "id": "FF-0071",
+   "title": "Show what the always-on agent text spends its character cap on, by section, in `tools/dash refine surface census`",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P2",
+   "effort": "S",
+   "category": "enhancement",
+   "summary": "The always-on context chain (CLAUDE.md and AGENTS.md) is capped at 32,000 characters (`_data/fleet.yml` `harness_refinement.always_on_max_chars`), and on 2026-12-08 the chain sat 5 characters under it: in pull request…",
+   "created": "2026-12-08",
+   "url": null
+  },
+  {
+   "id": "FF-0072",
+   "title": "Move every agent run to the x870e node and, class by class, onto the pinned local model (FreeHand runner, a local route in the harness standard, events without Actions)",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P1",
+   "effort": "XL",
+   "category": "infra",
+   "summary": "Every Claude agent in the fleet draws on one subscription window and one credential, CLAUDE_CODE_OAUTH_TOKEN, which the rotation loop writes into every fleet repository.",
+   "created": "2026-12-08",
+   "url": null
+  },
+  {
+   "id": "FF-0073",
+   "title": "Host the production Harness Console at bamr87.com on Azure: the public view open, the tools and harness services behind a Microsoft sign-in",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P2",
+   "effort": "XL",
+   "category": "feature",
+   "summary": "The Harness Console exists in two forms: a read-only static build on GitHub Pages (bamr87.github.io/bamr87) and a write-capable console on 127.0.0.1:4001 that has no sign-in (ADR 0020).",
+   "created": "2026-12-11",
+   "url": null
+  },
+  {
+   "id": "FF-0074",
+   "title": "Seed a new repository from the kits and hold it to the fleet checks before its first push",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P2",
+   "effort": "M",
+   "category": "infra",
+   "summary": "A new repository reaches GitHub without the hub's kits and is checked only after it becomes a submodule. On 2026-12-11 bamr87/bookstore was scaffolded by hand: its .github/dependabot.yml listed pip and docker…",
+   "created": "2026-12-11",
+   "url": null
+  },
+  {
+   "id": "FF-0075",
+   "title": "Enforce the 42-repository cap: a daily account count, a pre-flight before any repo is created, and a guard on agent sessions",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P1",
+   "effort": "M",
+   "category": "infra",
+   "summary": "Constitution § 22 (amendment 0023 `repo-cap-42`, ratified by #660 on 2026-11-05) caps the bamr87 account at 42 repositories, archived and forks included, and requires every new repository to be paired with a…",
+   "created": "2026-12-11",
+   "url": null
+  },
+  {
+   "id": "FF-0076",
+   "title": "Hub VS Code extension: a fifth operator surface, built as a client of the Harness Console (ADR 0005 P6)",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P1",
+   "effort": "XL",
+   "category": "feature",
+   "summary": "The hub has four operator surfaces and none inside the editor: the dash CLI, the Harness Console's operations and API, the `fleet` MCP server and the console's pages (73 commands, 86 operations, 111 routes, 75 tools and…",
+   "created": "2026-12-10",
+   "url": null
+  },
+  {
+   "id": "FF-0077",
+   "title": "vscode-extension kit in templates/: one build, test and publish shape for the fleet's VS Code extensions (closes the UPS-QA-13 gap)",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P2",
+   "effort": "M",
+   "category": "infra",
+   "summary": "UPS-QA-13 is a MUST for every `ext` repo and names `templates/vscode-extension/` as its seed, marked a gap in docs/specs/QUALITY.md and `_data/specs.yml`.",
+   "created": "2026-12-10",
+   "url": null
+  },
+  {
+   "id": "FF-0078",
+   "title": "Harmonize the platform's front doors behind one capability registry",
+   "project": "bamr87",
+   "status": "proposed",
+   "priority": "P1",
+   "effort": "XL",
+   "category": "infra",
+   "summary": "The hub reaches the same capabilities through many front doors (the dash CLI, the Harness Console page and API, the MCP server, slash commands, skills, VS Code, the terminal dash, Kilo and the submodules' own AI layers)…",
+   "created": "2026-12-01",
+   "url": null
+  }
+ ]
+}

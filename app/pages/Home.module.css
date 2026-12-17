@@ -1,0 +1,172 @@
+.hero {
+  position: relative;
+  padding: clamp(3rem, 9vw, 6.5rem) var(--fleet-space-container-x) clamp(2rem, 5vw, 3.5rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+/* Two soft washes of the accent and highlight roles behind the headline. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: -20% -10% auto;
+  height: 130%;
+  z-index: -1;
+  background:
+    radial-gradient(42% 46% at 18% 24%, var(--hero-wash-a), transparent 70%),
+    radial-gradient(38% 42% at 86% 12%, var(--hero-wash-b), transparent 72%);
+  pointer-events: none;
+}
+.heroInner {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 22px;
+  padding: 5px 13px 5px 11px;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--fleet-radius-pill);
+  font-size: 0.84rem;
+}
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--good);
+}
+.headline {
+  margin: 0;
+  max-width: 17ch;
+  font-size: clamp(2.5rem, 7.4vw, 5.2rem);
+  font-weight: 760;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.headline em {
+  font-style: normal;
+  color: var(--fleet-color-link);
+}
+.lede {
+  margin: 24px 0 0;
+  max-width: 62ch;
+  color: var(--ink-2);
+  font-size: clamp(1.05rem, 1.7vw, 1.25rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+.figures {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  @media (max-width: $mantine-breakpoint-sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  margin-top: clamp(2.2rem, 5vw, 3.6rem);
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--fleet-radius-lg);
+  overflow: hidden;
+}
+.figure {
+  padding: 16px 18px;
+  background: var(--surface);
+  @media (max-width: $mantine-breakpoint-sm) {
+    /* Five figures in two columns: the last takes the whole row. */
+    &:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+}
+.figureValue {
+  display: block;
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  font-weight: 720;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.figureLabel {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink-2);
+  font-size: 0.84rem;
+}
+
+.skyCard {
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--fleet-radius-xl);
+}
+
+.pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--fleet-radius-lg);
+}
+.pillarIcon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--fleet-color-link);
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  border-radius: var(--fleet-radius-base);
+}
+.pillarTitle {
+  margin: 4px 0 0;
+  font-size: 1.12rem;
+  font-weight: 650;
+}
+.pillarText {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.94rem;
+}
+.pillarProof {
+  margin-top: auto;
+  padding-top: 10px;
+  color: var(--ink-2);
+  font-size: 0.84rem;
+  border-top: 1px solid var(--border);
+}
+.pillarProof strong {
+  color: var(--ink);
+}
+
+.cta {
+  margin-top: var(--fleet-space-section);
+  padding: clamp(1.75rem, 5vw, 3rem);
+  background:
+    radial-gradient(60% 120% at 0% 0%, var(--hero-wash-a), transparent 70%),
+    var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--fleet-radius-xl);
+}
+.ctaTitle {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+  font-weight: 720;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  max-width: 24ch;
+}
+.ctaText {
+  margin: 12px 0 0;
+  max-width: 58ch;
+  color: var(--ink-2);
+}

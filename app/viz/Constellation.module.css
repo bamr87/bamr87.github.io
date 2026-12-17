@@ -1,0 +1,164 @@
+.wrap {
+  position: relative;
+  width: 100%;
+}
+.sky {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.spoke {
+  stroke: var(--viz-axis);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+.thread {
+  stroke: var(--viz-grid);
+  stroke-width: 1;
+}
+.halo {
+  fill: var(--viz-glow);
+}
+.label {
+  fill: var(--ink-2);
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  transition: fill var(--fleet-motion-fast) var(--fleet-motion-ease);
+}
+.label[data-on='true'] {
+  fill: var(--ink);
+}
+.count {
+  fill: var(--muted);
+  font-weight: 400;
+}
+
+.star {
+  cursor: pointer;
+  outline: none;
+}
+.body {
+  stroke: var(--page);
+  stroke-width: 2;
+  transition: opacity var(--fleet-motion-base) var(--fleet-motion-ease);
+}
+.body[data-level='0'] { fill: var(--viz-ramp-1); }
+.body[data-level='1'] { fill: var(--viz-ramp-2); }
+.body[data-level='2'] { fill: var(--viz-ramp-3); }
+.body[data-level='3'] { fill: var(--viz-ramp-4); }
+.body[data-level='4'] { fill: var(--viz-ramp-5); }
+/* The hub is not graded like the repos it runs: it takes the accent, not a step of the activity ramp. */
+.body.hub {
+  fill: var(--viz-series-2);
+}
+.star:focus-visible .ring,
+.star[data-on='true'] .ring {
+  opacity: 1;
+}
+.ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  opacity: 0;
+  transition: opacity var(--fleet-motion-fast) var(--fleet-motion-ease);
+}
+.dim .star:not([data-on='true']):not([data-group-on='true']) .body {
+  opacity: 0.35;
+}
+.hubName {
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+/* Each star drifts a few pixels on its own period; a repo committed to today also pulses. */
+.drift {
+  animation: drift var(--period, 9s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+@keyframes drift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(var(--dx, 2px), var(--dy, -3px)); }
+}
+.pulse {
+  fill: none;
+  stroke: var(--viz-ramp-4);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 2.8s var(--fleet-motion-ease) var(--delay, 0s) infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.9; }
+  80%, 100% { transform: scale(2.3); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drift,
+  .pulse {
+    animation: none;
+  }
+  .pulse {
+    opacity: 0;
+  }
+}
+
+.tip {
+  position: absolute;
+  z-index: var(--fleet-layer-tooltip);
+  pointer-events: none;
+  width: max-content;
+  max-width: min(280px, 80vw);
+  padding: 10px 12px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--grid);
+  border-radius: var(--fleet-radius-base);
+  box-shadow: var(--fleet-shadow-lg);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.tipName {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+.tipText {
+  display: block;
+  margin: 2px 0 6px;
+  color: var(--ink-2);
+}
+.tipFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  color: var(--ink-2);
+}
+.tipFacts strong {
+  color: var(--ink);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 18px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+  font-size: 0.8rem;
+}
+.ramp {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin: 0 6px;
+  vertical-align: -1px;
+}
+.ramp i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}

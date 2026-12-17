@@ -25,9 +25,7 @@ __pycache__
 .pytest_cache
 .mypy_cache
 .ruff_cache
-.jekyll-cache
-.sass-cache
-_site
+dist
 .DS_Store
 *.log
 coverage

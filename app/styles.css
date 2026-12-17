@@ -1,0 +1,390 @@
+/* Global styles. Base palette roles (--page, --surface, --ink, --accent, …)
+   come from /theme.css, the hub's bashOS palette. This file adds:
+     1. the fleet token vocabulary (UPS-FE-01..05) as aliases of those roles,
+        so components are written against --fleet-* and a future
+        @bamr87/fleet-tokens release replaces this block, not the components;
+     2. the chart roles, validated with the dataviz palette checker against
+        each surface (scripts/site/README.md lists the runs);
+     3. prose and a few utilities the pages share. */
+
+:root {
+  /* colour roles */
+  --fleet-color-primary: var(--accent);
+  --fleet-color-secondary: var(--secondary);
+  --fleet-color-accent: var(--highlight);
+  --fleet-color-success: var(--good);
+  --fleet-color-warning: var(--warning);
+  --fleet-color-danger: var(--critical);
+  --fleet-color-bg: var(--page);
+  --fleet-color-bg-elevated: var(--surface);
+  --fleet-color-bg-muted: var(--panel);
+  --fleet-color-ink: var(--ink);
+  --fleet-color-ink-muted: var(--ink-2);
+  --fleet-color-border: var(--grid);
+  --fleet-color-code-bg: var(--panel);
+  --fleet-color-code-ink: var(--ink);
+  /* spacing, radius, shadow, motion, layers */
+  --fleet-space-0: 0;
+  --fleet-space-1: 0.25rem;
+  --fleet-space-2: 0.5rem;
+  --fleet-space-3: 1rem;
+  --fleet-space-4: 1.5rem;
+  --fleet-space-5: 3rem;
+  --fleet-space-section: clamp(3rem, 8vw, 6rem);
+  --fleet-space-container-x: clamp(1rem, 4vw, 2rem);
+  --fleet-radius-sm: 4px;
+  --fleet-radius-base: 8px;
+  --fleet-radius-lg: 14px;
+  --fleet-radius-xl: 22px;
+  --fleet-radius-pill: 999px;
+  --fleet-shadow-sm: 0 1px 2px rgba(16, 20, 24, 0.06), 0 1px 3px rgba(16, 20, 24, 0.08);
+  --fleet-shadow-md: 0 4px 12px rgba(16, 20, 24, 0.08), 0 2px 4px rgba(16, 20, 24, 0.06);
+  --fleet-shadow-lg: 0 18px 40px rgba(16, 20, 24, 0.14);
+  --fleet-shadow-focus: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent);
+  --fleet-motion-fast: 120ms;
+  --fleet-motion-base: 200ms;
+  --fleet-motion-slow: 320ms;
+  --fleet-motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  --fleet-layer-sticky: 1020;
+  --fleet-layer-header: 1030;
+  --fleet-layer-fab: 1050;
+  --fleet-layer-tooltip: 1080;
+  --fleet-layer-skip-link: 1100;
+}
+
+/* Light values. Links are a darker step of the accent: #008a94 is 4.15:1 on
+   white, below the 4.5:1 body-text floor. */
+:root,
+:root[data-theme='light'] {
+  --fleet-color-link: #00727d;
+  --fleet-color-link-hover: #00545d;
+  --viz-series-1: #0096a6;
+  --viz-series-2: #e0622e;
+  --viz-ramp-1: #5db3bc;
+  --viz-ramp-2: #2a9ba6;
+  --viz-ramp-3: #008089;
+  --viz-ramp-4: #00626a;
+  --viz-ramp-5: #00454b;
+  --viz-grid: #e3e7eb;
+  --viz-axis: #b9c1c9;
+  --viz-track: color-mix(in srgb, var(--accent) 14%, transparent);
+  --viz-on-status: #ffffff;
+  --viz-glow: rgba(0, 150, 166, 0.22);
+  --hero-wash-a: rgba(0, 150, 166, 0.14);
+  --hero-wash-b: rgba(143, 77, 138, 0.1);
+}
+:root[data-theme='dark'] {
+  --fleet-color-link: #00b7c3;
+  --fleet-color-link-hover: #62d5de;
+  --viz-series-1: #00a9b5;
+  --viz-series-2: #d95926;
+  --viz-ramp-1: #0e5a62;
+  --viz-ramp-2: #0a7882;
+  --viz-ramp-3: #0098a4;
+  --viz-ramp-4: #3cbac5;
+  --viz-ramp-5: #8fe0e7;
+  --viz-grid: #232b34;
+  --viz-axis: #3a4450;
+  --viz-track: color-mix(in srgb, var(--accent) 18%, transparent);
+  --viz-on-status: #101418;
+  --viz-glow: rgba(0, 183, 195, 0.28);
+  --hero-wash-a: rgba(0, 183, 195, 0.16);
+  --hero-wash-b: rgba(197, 134, 192, 0.1);
+  --fleet-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --fleet-shadow-md: 0 6px 16px rgba(0, 0, 0, 0.42);
+  --fleet-shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.55);
+}
+/* Without JavaScript nothing stamps data-theme, so the OS preference decides. */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme])) {
+    --fleet-color-link: #00b7c3;
+    --fleet-color-link-hover: #62d5de;
+    --viz-series-1: #00a9b5;
+    --viz-series-2: #d95926;
+    --viz-ramp-1: #0e5a62;
+    --viz-ramp-2: #0a7882;
+    --viz-ramp-3: #0098a4;
+    --viz-ramp-4: #3cbac5;
+    --viz-ramp-5: #8fe0e7;
+    --viz-grid: #232b34;
+    --viz-axis: #3a4450;
+    --viz-on-status: #101418;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fleet-motion-fast: 0.01ms;
+    --fleet-motion-base: 0.01ms;
+    --fleet-motion-slow: 0.01ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--fleet-color-link);
+}
+a:hover {
+  color: var(--fleet-color-link-hover);
+}
+/* One focus ring everywhere (UPS-FE-50). */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--fleet-radius-sm);
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -64px;
+  z-index: var(--fleet-layer-skip-link);
+  padding: 10px 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--accent);
+  border-radius: var(--fleet-radius-base);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top var(--fleet-motion-fast) var(--fleet-motion-ease);
+}
+.skip-link:focus {
+  top: 10px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* What the build writes into #root for readers without JavaScript, and what
+   every reader sees for the first frame (scripts/site/routes.mjs). */
+.prerender {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 88px 20px 64px;
+}
+.prerender h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+.prerender nav a {
+  margin-right: 14px;
+}
+
+/* Long-form content rendered from Markdown at build time. */
+.prose {
+  font-size: 1.04rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  line-height: 1.25;
+  margin: 2.2em 0 0.6em;
+  scroll-margin-top: 84px;
+}
+.prose h1 {
+  font-size: 1.9rem;
+}
+.prose h2 {
+  font-size: 1.5rem;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--grid);
+}
+.prose h3 {
+  font-size: 1.2rem;
+}
+.prose h4 {
+  font-size: 1.05rem;
+}
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose table,
+.prose pre,
+.prose figure {
+  margin: 0 0 1.15em;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+.prose li + li {
+  margin-top: 0.3em;
+}
+.prose img,
+.prose video {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--fleet-radius-base);
+  border: 1px solid var(--grid);
+}
+.prose blockquote {
+  padding: 0.2em 1.1em;
+  border-left: 3px solid var(--accent);
+  color: var(--ink-2);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  border-radius: 0 var(--fleet-radius-base) var(--fleet-radius-base) 0;
+}
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  padding: 0.14em 0.4em;
+  background: var(--panel);
+  border-radius: var(--fleet-radius-sm);
+}
+.prose pre {
+  padding: 14px 16px;
+  overflow-x: auto;
+  background: var(--panel);
+  border: 1px solid var(--grid);
+  border-radius: var(--fleet-radius-base);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  overflow-wrap: normal;
+}
+.prose pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+/* Wide tables scroll inside their own box, never the page (UPS-FE-52). */
+.prose .table-wrap {
+  overflow-x: auto;
+  margin: 0 0 1.15em;
+}
+.prose table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.94rem;
+  margin: 0;
+}
+.prose th,
+.prose td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--grid);
+  text-align: left;
+  vertical-align: top;
+}
+.prose th {
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--grid);
+  margin: 2.2em 0;
+}
+.prose .heading-anchor {
+  margin-left: 0.4em;
+  opacity: 0;
+  text-decoration: none;
+  font-weight: 400;
+}
+.prose :is(h2, h3, h4):hover .heading-anchor,
+.prose .heading-anchor:focus-visible {
+  opacity: 0.7;
+}
+.prose .callout {
+  padding: 12px 16px;
+  border: 1px solid var(--grid);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--fleet-radius-base);
+  background: var(--surface);
+  margin: 0 0 1.15em;
+}
+.prose .callout > :last-child {
+  margin-bottom: 0;
+}
+.prose details {
+  margin: 0 0 1.15em;
+  padding: 10px 14px;
+  border: 1px solid var(--grid);
+  border-radius: var(--fleet-radius-base);
+  background: var(--surface);
+}
+.prose summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* highlight.js token colours, drawn from the palette roles. */
+.hljs-comment,
+.hljs-quote {
+  color: var(--muted);
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in,
+.hljs-name,
+.hljs-tag {
+  color: var(--fleet-color-link);
+}
+.hljs-string,
+.hljs-attr,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+  color: var(--good);
+}
+.hljs-number,
+.hljs-literal,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-type {
+  color: var(--warning);
+}
+.hljs-title,
+.hljs-section,
+.hljs-function {
+  color: var(--highlight);
+}
+.hljs-deletion,
+.hljs-meta {
+  color: var(--critical);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}

@@ -1,0 +1,253 @@
+.page {
+  /* 1240px of content, the same measure as the header and the hero. */
+  max-width: calc(1240px + 2 * var(--fleet-space-container-x));
+  margin: 0 auto;
+  padding: var(--fleet-space-5) var(--fleet-space-container-x) 0;
+}
+.pageProse {
+  max-width: calc(880px + 2 * var(--fleet-space-container-x));
+}
+
+.pageHeader {
+  margin-bottom: var(--fleet-space-5);
+  max-width: 62ch;
+}
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--fleet-color-link);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.pageTitle {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 720;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.lede {
+  margin: 14px 0 0;
+  color: var(--ink-2);
+  font-size: clamp(1.02rem, 1.6vw, 1.18rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.section {
+  margin-top: var(--fleet-space-section);
+}
+.section:first-child {
+  margin-top: 0;
+}
+.sectionHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: var(--fleet-space-4);
+}
+.sectionTitle {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.018em;
+}
+.sectionLede {
+  margin: 6px 0 0;
+  max-width: 60ch;
+  color: var(--ink-2);
+}
+.sectionAction {
+  font-size: 0.925rem;
+  font-weight: 550;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.sectionAction:hover {
+  text-decoration: underline;
+}
+
+.grid {
+  display: grid;
+  gap: var(--fleet-space-3);
+  grid-template-columns: repeat(var(--fit, auto-fill), minmax(min(100%, var(--min, 280px)), 1fr));
+}
+
+/* Stat tile: label, one figure, a note, an optional trend. */
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--fleet-radius-lg);
+  min-width: 0;
+}
+.statLabel {
+  color: var(--ink-2);
+  font-size: 0.84rem;
+}
+.statRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+.statValue {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.statHint {
+  color: var(--ink-2);
+  font-size: 0.8rem;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--fleet-radius-lg);
+  min-width: 0;
+  transition: border-color var(--fleet-motion-base) var(--fleet-motion-ease), transform var(--fleet-motion-base) var(--fleet-motion-ease), box-shadow var(--fleet-motion-base) var(--fleet-motion-ease);
+}
+.cardLink:hover,
+.cardLink:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--grid));
+  box-shadow: var(--fleet-shadow-md);
+  transform: translateY(-2px);
+}
+/* The whole card is the link's hit area; other links inside sit above it. */
+.stretched::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.cardTitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.cardTitle a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.cardText {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+.cardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: auto;
+  padding-top: 4px;
+  color: var(--ink-2);
+  font-size: 0.8rem;
+}
+.cardLinks {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 12px;
+  font-size: 0.84rem;
+}
+.cardImage {
+  margin: -18px -18px 4px;
+  aspect-ratio: 1200 / 627;
+  object-fit: cover;
+  width: calc(100% + 36px);
+  max-width: none;
+  border-radius: var(--fleet-radius-lg) var(--fleet-radius-lg) 0 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  color: var(--ink-2);
+  background: var(--panel);
+  border-radius: var(--fleet-radius-pill);
+  font-size: 0.76rem;
+  line-height: 1.6;
+  text-decoration: none;
+  white-space: nowrap;
+}
+a.chip:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--accent) 18%, var(--panel));
+}
+
+/* A status never rides on colour alone: a shape and a word come with it. */
+.health {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.healthMark {
+  flex: none;
+}
+
+.activity {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+.activity span {
+  width: 4px;
+  border-radius: 1px;
+  background: var(--viz-track);
+}
+.activity span[data-on='true'] {
+  background: var(--viz-ramp-3);
+}
+
+.empty {
+  padding: var(--fleet-space-5) var(--fleet-space-3);
+  text-align: center;
+  color: var(--ink-2);
+  border: 1px dashed var(--grid);
+  border-radius: var(--fleet-radius-lg);
+}

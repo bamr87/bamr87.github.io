@@ -15,7 +15,8 @@ from scripts.generate_portfolio import (
     pages_url,
     resolve_site_url,
     render_readme_block,
-    render_portfolio_page,
+    render_portfolio_data_yaml,
+    build_portfolio_data,
     splice_readme,
     _strip_volatile,
     README_BEGIN,
@@ -86,8 +87,8 @@ def test_live_url_override():
 
 
 def test_readme_block_table_has_blank_line_before_it():
-    # kramdown only parses the table as a table if a blank line precedes it;
-    # otherwise the homepage shows raw '| ... |' pipes. Guard against regression.
+    # A table directly under the HTML comment is read as a paragraph by some renderers,
+    # which then show raw '| ... |' pipes. Guard against regression.
     projects = [merge_project('bamr87', {'repo': 'feat', 'featured': True, 'blurb': 'A'}, {})]
     block = render_readme_block(projects)
     lines = block.splitlines()
@@ -113,7 +114,7 @@ def _sandbox(monkeypatch, tmp_path, repos):
     registry = tmp_path / 'projects.yml'
     registry.write_text('owner: bamr87\nprojects:\n' + ''.join(f'  - repo: {r}\n' for r in repos))
     outputs = {}
-    for name, attr in (('page.md', 'PORTFOLIO_PAGE'), ('README.md', 'README_FILE'), ('portfolio.yml', 'PORTFOLIO_DATA')):
+    for name, attr in (('README.md', 'README_FILE'), ('portfolio.yml', 'PORTFOLIO_DATA')):
         f = tmp_path / name
         f.write_text(f'GOOD {name}\n')
         monkeypatch.setattr(gp, attr, str(f))
@@ -141,13 +142,20 @@ def test_moved_repo_warns_and_uses_resolved_full_name(monkeypatch, tmp_path, cap
     err = capsys.readouterr().err
     assert 'warn:' in err
     assert 'https://github.com/bamr87/csv-vscoode' in err and 'https://github.com/bash-365/csv-vscoode' in err
-    assert 'github.com/bamr87/csv-vscoode' not in out['page']
-    assert 'img.shields.io/github/stars/bash-365/csv-vscoode' in out['page']
+    assert 'github.com/bamr87/csv-vscoode' not in out['data_yaml']
+    assert 'https://github.com/bash-365/csv-vscoode' in out['data_yaml']
+    assert 'page' not in out  # the generated portfolio page went with the Jekyll site (ADR 0002)
     assert out['failed'] == []
 
 
 def test_strip_volatile_ignores_timestamps():
-    a = render_portfolio_page([], '2026-01-01T00:00:00Z')
-    b = render_portfolio_page([], '2099-12-31T23:59:59Z')
+    a = render_portfolio_data_yaml(build_portfolio_data('bamr87', [], None, '2026-01-01T00:00:00Z'))
+    b = render_portfolio_data_yaml(build_portfolio_data('bamr87', [], None, '2099-12-31T23:59:59Z'))
     assert a != b                                   # timestamps differ
     assert _strip_volatile(a) == _strip_volatile(b)  # ...but substance is identical
+
+
+def test_readme_block_links_the_live_projects_page():
+    block = render_readme_block([merge_project('bamr87', {'repo': 'feat', 'featured': True, 'blurb': 'A'}, {})])
+    assert 'https://bamr87.github.io/projects/' in block
+    assert '/about/portfolio/' not in block
