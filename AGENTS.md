@@ -92,7 +92,7 @@ Edit the source, rerun the generator, never edit the output. Sources and copies 
 - `virtual:site/*` modules exist only inside Vite. A unit test that imports a module using one mocks it (`vi.mock('virtual:site/fleet', …)`), as `app/data/live.test.ts` does.
 - A test in `scripts/site/site.test.mjs` reads this repository's real content, so a new document with a broken address, a script tag or a duplicate URL fails `npm test`.
 - The preview serves on port 4002, the port the fleet registry names for this site.
-- The scripts tests import `scripts.*`, so run pytest from the repo root, not from inside `scripts/`.
+- The scripts tests import `scripts.*`, so run pytest from the repo root, not from inside `scripts/`. `pytest.ini` puts the root on the import path, because the shared CI gate runs a bare `pytest` rather than `python -m pytest`.
 
 ## Fleet context
 
