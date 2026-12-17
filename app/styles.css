@@ -300,6 +300,12 @@ a:hover {
   text-align: left;
   vertical-align: top;
 }
+.prose [data-align='right'] {
+  text-align: right;
+}
+.prose [data-align='center'] {
+  text-align: center;
+}
 .prose th {
   font-weight: 600;
   color: var(--ink-2);

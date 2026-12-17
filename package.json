@@ -5,6 +5,9 @@
   "description": "Amr Abdel-Motaleb's portfolio: a React + Mantine showcase of the bamr87 fleet, built static for GitHub Pages",
   "type": "module",
   "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

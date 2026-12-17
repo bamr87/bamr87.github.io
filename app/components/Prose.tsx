@@ -6,12 +6,22 @@ import { useMemo, type MouseEvent } from 'react';
 import { useNavigate } from 'react-router';
 import DOMPurify from 'dompurify';
 
-const ALLOWED = { ADD_ATTR: ['loading', 'decoding', 'controls', 'data-missing-src'], FORBID_TAGS: ['style', 'form', 'iframe'], FORBID_ATTR: ['style'] };
+// The same policy as the build's (scripts/site/lib/markdown.mjs, which explains the id rule); keep the two in step.
+const POLICY = {
+  FORBID_TAGS: ['script', 'style', 'iframe', 'frame', 'object', 'embed', 'form', 'link', 'meta', 'base'],
+  FORBID_ATTR: ['style', 'name'],
+  ADD_ATTR: ['loading', 'decoding', 'controls', 'target'],
+  SANITIZE_DOM: false,
+};
+const SAFE_ID = /^[\p{Ll}\p{Lo}\p{Nd}][\p{Ll}\p{Lo}\p{Nd}-]*$/u;
+const RESERVED_IDS = new Set(['process', 'global', 'module', 'exports', 'define', 'require', 'gtag', 'google', 'chrome', 'opera', 'safari']);
+DOMPurify.addHook('uponSanitizeAttribute', (_node, data) => {
+  if (data.attrName === 'id' && (!SAFE_ID.test(data.attrValue) || RESERVED_IDS.has(data.attrValue))) data.keepAttr = false;
+});
 
 export function Prose({ html }: { html: string }) {
   const navigate = useNavigate();
-  // Table cells carry a text-align style the build wrote; everything else's style is dropped.
-  const clean = useMemo(() => DOMPurify.sanitize(html.replace(/ style="text-align:(left|right|center)"/g, ' data-align="$1"'), ALLOWED).replace(/ data-align="(left|right|center)"/g, ' style="text-align:$1"'), [html]);
+  const clean = useMemo(() => DOMPurify.sanitize(html, POLICY), [html]);
 
   const onClick = (e: MouseEvent<HTMLDivElement>) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

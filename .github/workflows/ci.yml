@@ -20,4 +20,7 @@ concurrency:
 jobs:
   ci:
     uses: bamr87/bamr87/.github/workflows/standard-ci.yml@v2
+    with:
+      # React Router 8 and Vitest 5 need Node 22 (package.json `engines`).
+      node-version: "22"
     secrets: inherit

@@ -10,15 +10,49 @@
 //                  the url filters) and drops the rest, reporting each drop;
 //   2. kramdown()  removes attribute lists and extension tags;
 //   3. render()    runs marked with a renderer that numbers headings, builds
-//                  the table of contents, highlights code, rewrites links and
-//                  images, and neutralises live embeds (scripts, iframes).
+//                  the table of contents and highlights code; then, on a parsed
+//                  DOM, rewrites links and media addresses, turns frames into
+//                  links and sanitises the result with DOMPurify.
 //
-// Output is HTML the app injects after sanitising it again in the browser.
+// The sanitiser is a real HTML parser, not a set of regular expressions: the
+// HTML this module returns is written into static pages as it is (and
+// sanitised once more in the browser before the app injects it).
 import { Marked } from 'marked';
 import hljs from 'highlight.js/lib/common';
+import { JSDOM } from 'jsdom';
+import createDOMPurify from 'dompurify';
 
-const escapeHtml = (s) =>
-  String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const { window } = new JSDOM('');
+const purify = createDOMPurify(window);
+// The same policy as the browser's (app/components/Prose.tsx); keep the two in step.
+//
+// DOMPurify's own id check (SANITIZE_DOM) drops any id that is also a property of `document`, which
+// would remove the anchors of ordinary headings: "Title", "Links", "Images", "Location". It is
+// replaced here by a narrower rule that keeps those anchors and still stops an id from defining a
+// global a script might probe: an id is a lower-case slug (so it can never spell a camelCase
+// global), `name` is not allowed at all, and headingId() never produces a reserved word.
+const SANITIZE = {
+  FORBID_TAGS: ['script', 'style', 'iframe', 'frame', 'object', 'embed', 'form', 'link', 'meta', 'base'],
+  FORBID_ATTR: ['style', 'name'],
+  ADD_ATTR: ['loading', 'decoding', 'controls', 'target'],
+  SANITIZE_DOM: false,
+};
+export const SAFE_ID = /^[\p{Ll}\p{Lo}\p{Nd}][\p{Ll}\p{Lo}\p{Nd}-]*$/u;
+/** Lower-case names a script may test for with `typeof x` or `window.x`; an element id would define them. */
+export const RESERVED_IDS = new Set(['process', 'global', 'module', 'exports', 'define', 'require', 'gtag', 'google', 'chrome', 'opera', 'safari']);
+purify.addHook('uponSanitizeAttribute', (_node, data) => {
+  if (data.attrName === 'id' && (!SAFE_ID.test(data.attrValue) || RESERVED_IDS.has(data.attrValue))) data.keepAttr = false;
+});
+
+const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ESCAPES[c]);
+
+/** Parse an HTML fragment into an inert DOM (a <template>: nothing in it loads or runs). */
+function fragment(html) {
+  const template = window.document.createElement('template');
+  template.innerHTML = html;
+  return template;
+}
 
 /** Jekyll's default slugify: runs of anything but letters and digits become one hyphen. */
 export function slugify(text) {
@@ -30,17 +64,16 @@ export function slugify(text) {
     .replace(/^-+|-+$/g, '');
 }
 
-/** kramdown-style heading id: letters, digits, spaces and dashes survive; spaces become dashes. */
+/** kramdown-style heading id from a heading's plain text: letters, digits, spaces and dashes survive; spaces become dashes. */
 export function headingId(text, used) {
   let id = String(text)
     .toLowerCase()
-    .replace(/<[^>]+>/g, '')
-    .replace(/&[a-z#0-9]+;/g, '')
     .replace(/[^\p{L}\p{Nd}\s-]/gu, '')
     .trim()
     .replace(/\s+/g, '-')
     .replace(/^[^\p{L}]+/u, '');
   if (!id) id = 'section';
+  if (RESERVED_IDS.has(id)) id = `${id}-section`;
   const base = id;
   let n = 1;
   while (used.has(id)) id = `${base}-${n++}`;
@@ -132,24 +165,40 @@ export function kramdown(src) {
     .replace(/[ \t]*\{:\s*[.#\w][^}\n]*\}/g, '');
 }
 
-const LIVE_EMBED = /<(script|style|link|meta|object|embed|form)\b[\s\S]*?(?:<\/\1\s*>|\/?>)/gi;
+/** In a parsed fragment, replace each frame with a link to what it framed (https only; anything else just goes). */
+function framesToLinks(root) {
+  for (const frame of [...root.querySelectorAll('iframe')]) {
+    const src = frame.getAttribute('src') ?? '';
+    let url = null;
+    try {
+      url = new URL(src);
+    } catch {
+      /* not an absolute address */
+    }
+    if (url?.protocol !== 'https:') {
+      frame.remove();
+      continue;
+    }
+    const p = window.document.createElement('p');
+    p.className = 'callout';
+    const a = window.document.createElement('a');
+    a.href = url.href;
+    a.rel = 'noopener';
+    a.textContent = `open it on ${url.hostname}`;
+    p.append('Embedded content: ', a, '.');
+    frame.replaceWith(p);
+  }
+}
 
-/** Turn live embeds into inert content: scripts and styles go; an iframe becomes a link to what it framed. */
+/**
+ * Turn live embeds into inert content: a frame becomes a link to what it framed, and scripts, styles,
+ * forms and inline handlers go. Done on a parsed DOM by DOMPurify, so nested or malformed markup
+ * cannot leave a fragment behind.
+ */
 export function neutralise(html) {
-  return html
-    .replace(/<iframe\b[^>]*\bsrc=(["'])(.*?)\1[^>]*>(?:[\s\S]*?<\/iframe\s*>)?/gi, (_, _q, src) => {
-      if (!/^https:\/\//.test(src)) return '';
-      let host = src;
-      try {
-        host = new URL(src).hostname;
-      } catch {
-        /* keep the raw value */
-      }
-      return `<p class="callout">Embedded content: <a href="${escapeHtml(src)}" rel="noopener">open it on ${escapeHtml(host)}</a>.</p>`;
-    })
-    .replace(/<iframe\b[\s\S]*?(?:<\/iframe\s*>|\/>)/gi, '')
-    .replace(LIVE_EMBED, '')
-    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+  const tpl = fragment(html);
+  framesToLinks(tpl.content);
+  return purify.sanitize(tpl.innerHTML, SANITIZE);
 }
 
 /**
@@ -172,7 +221,6 @@ export function render(source, ctx = {}) {
 
   const toc = [];
   const used = new Set();
-  const images = [];
   const link = ctx.link ?? ((h) => h);
   const image = ctx.image ?? ((s) => s);
 
@@ -181,9 +229,10 @@ export function render(source, ctx = {}) {
     renderer: {
       heading({ tokens, depth }) {
         const inner = this.parser.parseInline(tokens);
-        const plain = inner.replace(/<[^>]+>/g, '');
+        // The heading's words, read from the parsed inline HTML: no tags, entities decoded once.
+        const plain = fragment(inner).content.textContent ?? '';
         const id = headingId(plain, used);
-        if (depth === 2 || depth === 3) toc.push({ id, text: plain.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"'), depth });
+        if (depth === 2 || depth === 3) toc.push({ id, text: plain.trim(), depth });
         // Content headings start one level down: the page's own <h1> is its title.
         const level = Math.min(depth + (ctx.demote === false ? 0 : 1), 6);
         return `<h${level} id="${id}">${inner}<a class="heading-anchor" href="#${id}" aria-label="Link to this section">#</a></h${level}>\n`;
@@ -197,23 +246,8 @@ export function render(source, ctx = {}) {
         const body = known ? hljs.highlight(text, { language, ignoreIllegals: true }).value : escapeHtml(text);
         return `<pre><code class="hljs${known ? ` language-${language}` : ''}">${body}</code></pre>\n`;
       },
-      link({ href, title, tokens }) {
-        const inner = this.parser.parseInline(tokens);
-        const target = link(href ?? '');
-        const external = /^https?:\/\//.test(target);
-        return `<a href="${escapeHtml(target)}"${title ? ` title="${escapeHtml(title)}"` : ''}${external ? ' rel="noopener"' : ''}>${inner}</a>`;
-      },
-      image({ href, title, text }) {
-        const src = image(href ?? '');
-        if (src === null) {
-          warnings.push(`missing image: ${href}`);
-          return text ? `<em class="missing-image">[image: ${escapeHtml(text)}]</em>` : '';
-        }
-        images.push(src);
-        return `<img src="${escapeHtml(src)}" alt="${escapeHtml(text ?? '')}"${title ? ` title="${escapeHtml(title)}"` : ''} loading="lazy" decoding="async">`;
-      },
       table(token) {
-        const cell = (c, tag) => `<${tag}${c.align ? ` style="text-align:${c.align}"` : ''}>${this.parser.parseInline(c.tokens)}</${tag}>`;
+        const cell = (c, tag) => `<${tag}${c.align ? ` data-align="${c.align}"` : ''}>${this.parser.parseInline(c.tokens)}</${tag}>`;
         const head = `<thead><tr>${token.header.map((c) => cell(c, 'th')).join('')}</tr></thead>`;
         const body = `<tbody>${token.rows.map((r) => `<tr>${r.map((c) => cell(c, 'td')).join('')}</tr>`).join('')}</tbody>`;
         return `<div class="table-wrap"><table>${head}${body}</table></div>\n`;
@@ -221,29 +255,46 @@ export function render(source, ctx = {}) {
     },
   });
 
-  let html = neutralise(marked.parse(md));
-  // Raw HTML images and videos written by hand get the same address rewrite.
-  html = html.replace(/<(img|video|source)\b([^>]*?)\bsrc=(["'])(.*?)\3/gi, (whole, tag, pre, q, src) => {
-    if (/loading="lazy"/.test(whole) && tag === 'img') return whole; // already rendered above
+  // From here on the document is a DOM: addresses are rewritten on elements, and the sanitiser has the last word.
+  const tpl = fragment(marked.parse(md));
+  const root = tpl.content;
+  framesToLinks(root);
+
+  const images = [];
+  for (const el of [...root.querySelectorAll('img[src], video[src], source[src]')]) {
+    const src = el.getAttribute('src');
     const next = image(src);
     if (next === null) {
-      warnings.push(`missing media: ${src}`);
-      return `<${tag}${pre} data-missing-src=${q}${escapeHtml(src)}${q}`;
+      warnings.push(`missing ${el.tagName === 'IMG' ? 'image' : 'media'}: ${src}`);
+      const alt = el.getAttribute('alt');
+      if (el.tagName === 'IMG' && alt) {
+        const note = window.document.createElement('em');
+        note.className = 'missing-image';
+        note.textContent = `[image: ${alt}]`;
+        el.replaceWith(note);
+      } else el.remove();
+      continue;
     }
-    return `<${tag}${pre}src=${q}${escapeHtml(next)}${q}`;
-  });
-  html = html.replace(/<a\b([^>]*?)\bhref=(["'])(.*?)\2/gi, (whole, pre, q, href) => {
-    if (/rel="noopener"/.test(whole)) return whole;
-    return `<a${pre}href=${q}${escapeHtml(link(href))}${q}`;
-  });
+    el.setAttribute('src', next);
+    if (el.tagName === 'IMG') {
+      el.setAttribute('loading', 'lazy');
+      el.setAttribute('decoding', 'async');
+      images.push(next);
+    }
+  }
+  for (const a of [...root.querySelectorAll('a[href]')]) {
+    if (a.classList.contains('heading-anchor')) continue;
+    const target = link(a.getAttribute('href') ?? '');
+    a.setAttribute('href', target);
+    if (/^https?:\/\//.test(target)) a.setAttribute('rel', 'noopener');
+  }
 
-  const plain = html
-    .replace(/<a class="heading-anchor"[\s\S]*?<\/a>/g, ' ')
-    .replace(/<pre[\s\S]*?<\/pre>/g, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&[a-z#0-9]+;/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  const html = purify.sanitize(tpl.innerHTML, SANITIZE);
+
+  // The words a reader reads: no code blocks, no anchor marks.
+  const text = fragment(html).content;
+  for (const el of [...text.querySelectorAll('pre, .heading-anchor')]) el.remove();
+  const plain = (text.textContent ?? '').replace(/\s+/g, ' ').trim();
   const words = plain ? plain.split(' ').length : 0;
   return { html, toc, plain, words, images, warnings };
 }

@@ -69,8 +69,27 @@ describe('rendering', () => {
     expect(out.images).toEqual(['/assets/here.png']);
   });
 
+  it('sanitises with a parser, so nested or malformed markup leaves nothing behind', () => {
+    const out = render('<scr<script>ipt>alert(1)</scr</script>ipt>\n\n<img src="/assets/a.png" onerror="alert(1)">\n\n<a href="javascript:alert(1)">x</a>\n\n<div name="getElementById" id="dataLayer" style="position:fixed">d</div>', { image: (s) => s });
+    expect(out.html).not.toMatch(/<script|onerror|javascript:|style=|name=|dataLayer/i);
+    expect(neutralise('<ifr<iframe src="https://a.test/x"></iframe>ame src="https://b.test/y"></iframe>')).not.toMatch(/<iframe/i);
+  });
+
+  it('keeps the anchors of ordinary headings and never lets an id name a global', () => {
+    const out = render('## Title\n\n## Links\n\n## Process\n\n## Location');
+    expect(out.html).toContain('<h3 id="title">');
+    expect(out.html).toContain('<h3 id="links">');
+    expect(out.html).toContain('<h3 id="location">');
+    expect(out.html).toContain('<h3 id="process-section">');
+    expect(out.toc.map((t) => t.id)).toEqual(['title', 'links', 'process-section', 'location']);
+    expect(out.toc[0].text).toBe('Title');
+    expect(render('## Q&A <em>and</em> "more"').toc[0]).toMatchObject({ id: 'qa-and-more', text: 'Q&A and "more"' });
+  });
+
   it('wraps tables so a wide one scrolls inside its own box', () => {
-    expect(render('| a | b |\n| --- | ---: |\n| 1 | 2 |').html).toContain('<div class="table-wrap"><table>');
+    const table = render('| a | b |\n| --- | ---: |\n| 1 | 2 |').html;
+    expect(table).toContain('<div class="table-wrap"><table>');
+    expect(table).toContain('<td data-align="right">2</td>');
   });
 
   it('counts words without code, and cuts an excerpt on a sentence', () => {

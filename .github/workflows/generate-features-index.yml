@@ -35,7 +35,8 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
-          node-version: ${{ vars.NODE_VERSION || '22' }}
+          # React Router 8 and Vitest 5 need Node 22 (package.json `engines`); the fleet's NODE_VERSION variable may be older.
+          node-version: '22'
 
       - name: Install dependencies
         run: |
