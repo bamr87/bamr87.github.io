@@ -2,13 +2,13 @@
 # Enriched project data + totals the homepage dashboard reads via site.data.portfolio.
 # Curate projects in _data/projects.yml and rerun the generator.
 owner: bamr87
-generated_at: '2026-12-16T02:10:34Z'
+generated_at: '2026-12-17T02:11:15Z'
 totals:
-  public_repos: 42
+  public_repos: 43
   followers: 19
   shown: 12
   featured: 3
-  stars: 73
+  stars: 74
   languages:
     Python: 7
     JavaScript: 2
@@ -29,7 +29,7 @@ projects:
   - jekyll
   - learning-path
   - zer0-mistakes
-  pushed_at: '2026-12-15T06:01:40Z'
+  pushed_at: '2026-12-16T07:59:49Z'
   license: MIT
   repo_url: https://github.com/bamr87/it-journey
   site_url: https://it-journey.dev/
@@ -48,7 +48,7 @@ projects:
   - jekyll
   - jekyll-theme
   - ruby
-  pushed_at: '2026-12-15T07:02:26Z'
+  pushed_at: '2026-12-16T08:40:38Z'
   license: MIT
   repo_url: https://github.com/bamr87/zer0-mistakes
   site_url: https://zer0-mistakes.com/
@@ -67,7 +67,7 @@ projects:
   - github-pages
   - jekyll
   - monorepo
-  pushed_at: '2026-12-16T01:58:03Z'
+  pushed_at: '2026-12-17T00:48:49Z'
   license: MIT
   repo_url: https://github.com/bamr87/bamr87
   site_url: https://bamr87.github.io/bamr87/
@@ -75,7 +75,7 @@ projects:
   featured: false
   category: Learning & Docs
   description: A terminal game for learning the Linux command line by exploring a dungeon, one `cd` at a time.
-  stars: 57
+  stars: 58
   language: JavaScript
   topics:
   - bash
@@ -157,7 +157,7 @@ projects:
   - sonic-pi
   - typescript
   - vscode-extension
-  pushed_at: '2026-12-15T07:02:24Z'
+  pushed_at: '2026-12-17T00:01:33Z'
   license: ''
   repo_url: https://github.com/bamr87/vs-sonic-pi
   site_url: null

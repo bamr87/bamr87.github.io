@@ -6,7 +6,7 @@ permalink: /about/features/
 sidebar:
   nav: about
 date: 2024-12-08T14:08:06-07:00
-lastmod: 2026-12-16T02:10:30Z
+lastmod: 2026-12-17T02:11:11Z
 ---
 
 
@@ -101,36 +101,6 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 | Python package with an EDGAR User-Agent config and tests | edgar-pipeline | phase-1 | /edgar-pipeline/pyproject.toml |
 | Standard CI gate | edgar-pipeline | ci | /edgar-pipeline/.github/workflows/ci.yml |
 | Constitution missions | edgar-pipeline |  | /edgar-pipeline/docs/constitution.md |
-| Terraform root module validates and plans with no cloud credentials | fleet-infra | phase-1 | /fleet-infra/main.tf |
-| A base Helm chart lints cleanly and renders a namespace + deployment | fleet-infra | phase-1 | /fleet-infra/charts/fleet-base |
-| Standard CI gate | fleet-infra | ci | /fleet-infra/.github/workflows/ci.yml |
-| Missions in constitution §1 | fleet-infra |  |  |
-| Ephemeral k3d smoke install of every chart in CI | fleet-infra | phase-2, deep-dive | /fleet-infra/.github/workflows/smoke.yml |
-| Shared Kotlin module with a fleet status model and JVM unit tests | fleet-mobile | phase-1 | /fleet-mobile/settings.gradle.kts |
-| Gradle build of the shared module in CI | fleet-mobile | phase-1 | /fleet-mobile/.github/workflows/ci.yml |
-| Standard CI gate | fleet-mobile | ci | /fleet-mobile/.github/workflows/ci.yml |
-| Missions in constitution §1 | fleet-mobile | governance | /fleet-mobile/docs/constitution.md |
-| docker compose stack (otel-collector, prometheus, grafana) | fleet-observe | phase-1 | /fleet-observe/compose.yml |
-| Standard CI gate | fleet-observe | ci | /fleet-observe/.github/workflows/ci.yml |
-| SEC EDGAR sync and ingest | fredgar-ai |  | /fredgar-ai/src/sec_edgar |
-| Financial data warehouse | fredgar-ai |  | /fredgar-ai/src/warehouse |
-| REST API v1 | fredgar-ai |  | /fredgar-ai/src/api |
-| React dashboard | fredgar-ai |  | /fredgar-ai/frontend/src |
-| Versioned reference data | fredgar-ai |  | /fredgar-ai/data/reference |
-| Leadership narrative analyzer (optional AI) | fredgar-ai |  | /fredgar-ai/src/warehouse/services/leadership_ai.py |
-| Core finance formulas and ratio metrics | fredgar-ai | metrics, ratios, valuation | /fredgar-ai/src/warehouse/services/finance_formulas.py |
-| FRED transforms and vintages | fredgar-ai | macro, fred, transforms, vintages | /fredgar-ai/src/public_data/services/transforms.py |
-| Company metric vs macro overlay | fredgar-ai | macro, fred, charts | /fredgar-ai/src/warehouse/services/macro_overlay.py |
-| Python package with an EDGAR User-Agent config and tests | fredgar-ai | edgar-pipeline, phase-1 | /fredgar-ai/edgar-pipeline/src/edgar_pipeline/config.py |
-| CI gate for the EDGAR pipeline | fredgar-ai | edgar-pipeline, ci | /fredgar-ai/.github/workflows/ci.yml |
-| One-command install of the Claude lanes | githubai |  | /githubai/setup |
-| Repo-type profiles | githubai |  | /githubai/profiles |
-| Issue triage | githubai |  | /githubai/.github/workflows/claude-triage.yml |
-| Implement and auto-merge lanes | githubai |  | /githubai/.github/workflows/claude-implement.yml |
-| PR review, maintenance and release lanes | githubai |  | /githubai/.github/workflows/claude-review.yml |
-| GitHub App relay and org policy | githubai |  | /githubai/app |
-| Constitution missions | githubai |  | /githubai/docs/constitution.md |
-| The agent identity App | githubai |  | /githubai/app/identity |
 
 
 ## Requested / Backlog Features
@@ -155,44 +125,6 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 | dbt project on DuckDB with staging and mart models | edgar-pipeline | phase-2 |  |
 | MLflow-tracked baseline model on filing features | edgar-pipeline | phase-3 |  |
 | Export marts consumed by fredgar-ai and law-ai | edgar-pipeline | phase-3 |  |
-| k3s cluster provisioning module for a local VM (multipass/libvirt) | fleet-infra | phase-2 |  |
-| GitOps controller bootstrap that reconciles charts/ from main | fleet-infra | phase-2 |  |
-| Per-service Helm charts for fleet apps (ragio-ai, fredgar-ai) | fleet-infra | phase-3 |  |
-| Secrets management via SOPS/age, never plaintext in git | fleet-infra | phase-3 |  |
-| Rendered-manifest and IaC policy gate in CI | fleet-infra | phase-2, deep-dive |  |
-| Namespace security baseline: restricted Pod Security labels and default-deny NetworkPolicy | fleet-infra | phase-3, deep-dive |  |
-| Ktor client fetching hub fleet data | fleet-mobile | phase-2 |  |
-| Android app shell with a repo status list | fleet-mobile | phase-2 |  |
-| iOS target and Compose Multiplatform UI | fleet-mobile | phase-3 |  |
-| Notifications for failing CI and review requests | fleet-mobile | phase-3 |  |
-| Bot-run (AI lane) status view | fleet-mobile | phase-3, deep-dive |  |
-| Sign-in through zer0-id (OIDC) | fleet-mobile | phase-3, deep-dive |  |
-| Offline snapshot and freshness stamp | fleet-mobile | phase-2, deep-dive |  |
-| Deep links to the PR or failing run on GitHub | fleet-mobile | phase-2, deep-dive |  |
-| Prometheus scrapes the collector's own metrics | fleet-observe | phase-1 |  |
-| Grafana datasource and a fleet overview dashboard provisioned from fil | fleet-observe | phase-2 |  |
-| OTLP instrumentation guide and example for a fleet service | fleet-observe | phase-2 |  |
-| Alerting rules for service availability | fleet-observe | phase-3 |  |
-| Helm deployment onto fleet-infra | fleet-observe | phase-3 |  |
-| Missions in constitution §1 | fleet-observe |  |  |
-| Trace backend (Grafana Tempo) | fleet-observe | phase-4 |  |
-| Logs pipeline over OTLP | fleet-observe | phase-4 |  |
-| Fleet activity log ingest and dashboard | fleet-observe | phase-4 |  |
-| Core product roadmap | fredgar-ai |  |  |
-| Advanced / growth features | fredgar-ai |  |  |
-| Institutional holdings (13F) | fredgar-ai |  |  |
-| Watchlist and new-filing alerts | fredgar-ai |  |  |
-| jevv valuation core | fredgar-ai | jevv, valuation, core |  |
-| jevv prioritisation models | fredgar-ai | jevv, valuation, models |  |
-| jevv value vectors | fredgar-ai | jevv, valuation, vector |  |
-| jevv velocity math | fredgar-ai | jevv, valuation, velocity |  |
-| jevv audit ledger and reconciliation | fredgar-ai | jevv, valuation, ledger |  |
-| Fetch company submissions JSON with rate limiting (10 req/s cap) | fredgar-ai | edgar-pipeline, phase-1 |  |
-| Dagster assets for raw submissions and company facts | fredgar-ai | edgar-pipeline, phase-2 |  |
-| dbt project on DuckDB with staging and mart models | fredgar-ai | edgar-pipeline, phase-2 |  |
-| MLflow-tracked baseline model on filing features | fredgar-ai | edgar-pipeline, phase-3 |  |
-| Export marts consumed by fredgar-ai and law-ai | fredgar-ai | edgar-pipeline, phase-3 |  |
-| Constitution missions (edgar-pipeline) | fredgar-ai | edgar-pipeline, governance |  |
 
 
 ---
@@ -200,4 +132,4 @@ The site runbook contains a validator `scripts/validate_features.py` and a workf
 *This index is generated automatically by `/scripts/generate_features_index.py`.
 
 
-Last updated: 2026-12-16T02:10:30Z
+Last updated: 2026-12-17T02:11:11Z
