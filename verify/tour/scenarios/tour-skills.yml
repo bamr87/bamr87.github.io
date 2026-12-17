@@ -1,0 +1,13 @@
+id: tour-skills
+feature: PROFILE-016
+start: /skills/
+title: "Skills"
+demo: { chapter: Skills, headline: "What I can do, and where to check" }
+steps:
+  - goto: /skills/
+  - expect: { visible: "#capabilities" }
+  - caption: "A skill on a résumé is a claim. Here each one sits beside the repositories that prove it."
+  - hold: 1400
+  - scroll: { to: "#evidence" }
+  - caption: "Technologies, counted from the stack each repository declares."
+  - hold: 1600

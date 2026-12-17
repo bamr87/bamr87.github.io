@@ -13,7 +13,7 @@ tours:
     description: "Every section of the portfolio in one take: the constellation, a project page, the pulse charts, the career timeline and the roadmap, each step checked as it is filmed."
     video: /media/portfolio-tour.mp4
     poster: /media/portfolio-tour.jpg
-    source: "verify/scenarios, played by the verify kit's demo mode"
+    source: "verify/tour, played by the verify kit's demo mode"
   - id: harness-console-tour
     title: "The Harness Console, toured by Claude Code"
     description: "Thirteen console features in a sandbox with no credentials: overview, projects, the bashOS desktop, the PR queue, the work board, harnesses, the fleet graph, jobs, the terminal, stars, docs and apps."

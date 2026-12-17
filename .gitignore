@@ -7,9 +7,10 @@ node_modules/
 # Generated at build time by scripts/site (never committed)
 .site-cache/
 
-# Demo recordings (verify kit --demo): link them, never commit them
+# Demo recordings (verify kit --demo): built into the site, never committed (docs/DEMOS.md)
+public/media/
 verify-demo/
-*.mp4.tmp
+test/evidence/tour/
 
 # Python
 __pycache__/

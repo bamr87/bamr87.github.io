@@ -23,4 +23,17 @@ Recordings are never committed. The page lists a tour only while its file exists
 | This site | `public/media/portfolio-tour.mp4` | The verify kit's demo mode, over `verify/scenarios/` |
 | The Harness Console | `public/media/harness-console-tour.mp4` | In bamr87/bamr87: `tools/dash verify console --demo` |
 
-Status on 2026-12-17: the kit's demo mode is on the hub branch `feat/console-demo-harness` and is not yet released, so this repository still carries kit 0.1.0 and no tour is published. When the kit reaches this repo through the hub's fan-out, add a step to `.github/workflows/deploy-pages.yml` that records the tour into `public/media/` before `npm run build`. Until then a recording can be dropped into `public/media/` by hand for a build; `.gitignore` keeps it out of git.
+### Recording this site's tour
+
+The tour's script is `verify/tour/`: nine scenes with captions, one per section. With a preview running (`npm run build && npm run preview`):
+
+```bash
+node <bamr87/bamr87>/templates/verify/runner.mjs --config verify/tour/verify.yml --demo
+```
+
+That needs kit 0.4.0, `ffmpeg` with libx264 and Chromium. It writes `portfolio-tour.mp4` (about 110 seconds, 1080p), its captions as `.srt` and a `timeline.json` to `~/.cache/verify-demo/bamr87.github.io/`. Copy the video, and a poster frame as `portfolio-tour.jpg`, into `public/media/` and build: `/demos/` then shows it under "Guided tours".
+
+Status on 2026-12-17: the tour was recorded once with the kit taken from the hub branch `feat/console-demo-harness` (10 of 10 scenes passed) to prove the script. The kit's demo mode is not yet released, this repository still carries kit 0.3.0, and no tour is published. Two ways to publish it:
+
+1. **In CI, once the kit is released** (preferred): add a step to `.github/workflows/deploy-pages.yml` that records into `public/media/` before `npm run build`, so the video always matches the site.
+2. **By hand**: drop a recording into `public/media/` for a build. `.gitignore` keeps it out of git.
