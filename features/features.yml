@@ -19,108 +19,112 @@ repo: bamr87/bamr87.github.io
 features:
   - id: PROFILE-001
     title: "Profile & résumé page"
-    description: "Profile & résumé page (README with front matter, permalink `/profile/`)"
+    description: "The résumé as one printable page at `/profile/`: summary, experience, education, skills and engagements, drawn from `_data/resume.json` (synced from bamr87/cv-pro), with print styles and links to the JSON Resume and the typeset PDF"
     implemented: true
     status: shipped
-    prd: [TBD]
-    surface: docs
-    link: "README.md"
-    docs: "README.md"
-  - id: PROFILE-002
-    title: "Featured projects table and portfolio pages under pages/"
-    description: "Featured projects table and portfolio pages under `pages/`"
-    implemented: true
-    status: shipped
-    prd: [FR2]
+    prd: [ FR8 ]
     surface: ui
-    link: "pages"
-    docs: "README.md"
+    link: "app/pages/Profile.tsx"
+    docs: "docs/DATA.md"
+    scenarios:
+      - verify/scenarios/resume.yml
+  - id: PROFILE-002
+    title: "Projects: every repository, grouped and filterable"
+    description: "Every repository in the fleet at `/projects/`, grouped as the hub's portfolio groups them, with search, status, sort and live-site filters kept in the address, and a page per repository (`/projects/<name>/`) with its health, CI, activity, deep-dive score, stack, roadmap items and write-ups; featured picks and blurbs come from `_data/projects.yml`"
+    implemented: true
+    status: shipped
+    prd: [ FR2, FR7 ]
+    surface: ui
+    link: "app/pages/Projects.tsx"
+    docs: "docs/DATA.md"
+    scenarios:
+      - verify/scenarios/projects.yml
+    verified:
+      date: 2026-12-17
+      by: agent
   - id: PROFILE-003
     title: "Dockerfile for local preview"
-    description: "Dockerfile for local preview"
+    description: "A container that builds the site and serves `dist/` on port 4002, for a preview without Node installed"
     implemented: true
     status: shipped
-    prd: [TBD]
+    prd: [ NFR4 ]
     surface: infra
     link: "Dockerfile"
     docs: "README.md"
   - id: PROFILE-004
     title: "Scripts/tools for site maintenance"
-    description: "Scripts/tools for site maintenance"
+    description: "The generators and sync scripts that refresh the site's data from its sources of record, each with a `--check` mode: `scripts/site/sync-fleet.mjs` (fleet snapshot, résumé, palette), `scripts/generate_portfolio.py` (GitHub metadata, README table) and `scripts/generate_features_index.py`"
     implemented: true
     status: shipped
-    prd: [TBD]
+    prd: [ NFR3 ]
     surface: cli
     link: "scripts"
-    docs: "README.md"
+    docs: "scripts/README.md"
   - id: PROFILE-005
     title: "The Quest Log series page"
-    description: "Series page at `/quest-log/`: lists every post in the `quest-log` category, newest first, links the Badwill Impairment kickoff post and says how to follow along on LinkedIn"
+    description: "Series page at `/quest-log/`: every post in the `quest-log` category as a card, newest first, the Badwill Impairment kickoff posts, how the log is kept, and how to follow along by feed or on LinkedIn"
     implemented: true
     status: shipped
-    prd: [TBD]
+    prd: [ FR5 ]
     surface: ui
-    link: "pages/quest-log.md"
+    link: "app/pages/Writing.tsx"
     docs: "pages/quest-log.md"
+    scenarios:
+      - verify/scenarios/writing.yml
   - id: PROFILE-006
-    title: "Improve-this-page feedback widget"
-    description: "The theme's feedback widget on every page: a floating \"Improve this page\" button and the inline trigger in the page action bar open one dialog that files a pre-filled issue in this repo, labelled `page-feedback`; without JavaScript both link to github.com's new-issue page, which opens a blank issue rather than the `page_feedback.yml` form until bamr87/zer0-mistakes#636 lets the site name its template (`page_feedback:` in `_config.yml`)"
+    title: "Improve-this-page feedback"
+    description: "A floating \"Improve this page\" control on every page opens one dialog (type of feedback, optional description) and continues to a pre-filled issue in this repo, labelled `page-feedback`, using the `page_feedback.yml` form; the control is a real link to the same form, so it works without JavaScript"
     implemented: true
     status: shipped
-    prd: [TBD]
+    prd: [ FR13 ]
     surface: ui
-    link: "_config.yml"
+    link: "app/components/Feedback.tsx"
     docs: "AGENTS.md"
     scenarios:
       - verify/scenarios/page-feedback.yml
     evidence:
       - test/evidence/page-feedback
+    verified:
+      date: 2026-12-17
+      by: agent
   - id: PROFILE-007
     title: "Paginated post index"
-    description: "Every post as a card at `/pages/`, `/pages/2/` …, ten to a page: the post's `preview` image, or the decorative site teaser when it has none, its title, excerpt and last update, and numbered and previous/next page links"
-    implemented: true
-    status: shipped
-    prd: [TBD]
+    description: "Retired with the Jekyll site (ADR 0002): every post as a card at `/pages/`, ten to a page. Replaced by the Cards view of PROFILE-009; `/pages/` and `/pages/N/` redirect to `/posts/`"
+    implemented: false
+    status: deprecated
+    prd: [ FR12 ]
     surface: ui
-    link: "pages/index.html"
-    docs: "pages/index.html"
-    scenarios:
-      - verify/scenarios/pages-index-cards.yml
-    evidence:
-      - test/evidence/pages-index-cards
-    verified:
-      date: 2026-11-16
-      by: agent
+    docs: "docs/adr/0002-react-portfolio-on-the-console-stack.md"
   - id: PROFILE-008
     title: "Missions in constitution §1"
-    description: "Three product missions under one direction statement, ratified through amendment 0002."
+    description: "Three product missions under one direction statement, proposed through amendment 0002 and amended by 0003."
     implemented: false
     status: planned
-    prd: ["§1.1"]
+    prd: [ "§1.1" ]
     surface: docs
     docs: "docs/constitution.md"
   - id: PROFILE-009
     title: "Posts timeline and views"
-    description: "Every post at `/posts/` as a timeline by year and month, newest first, with a posts-per-month strip that jumps to a month, Timeline / Cards / List views, a category filter, a title or tag search and newest/oldest order; without JavaScript the timeline still renders in full"
+    description: "Every post at `/posts/` as a timeline by year and month, newest first, with a posts-per-month strip that jumps to a month, Timeline / Cards / List views, a category filter, a title or tag search and newest/oldest order; without JavaScript the page lists every post as links"
     implemented: true
     status: shipped
-    prd: [TBD]
+    prd: [ FR6 ]
     surface: ui
-    link: "pages/_posts/2000-01-01-index.md"
-    docs: "_includes/posts-timeline.html"
+    link: "app/pages/Writing.tsx"
+    docs: "docs/CONTENT.md"
     scenarios:
-      - verify/scenarios/posts-timeline.yml
+      - verify/scenarios/writing.yml
     evidence:
-      - test/evidence/posts-timeline
+      - test/evidence/writing
     verified:
-      date: 2026-11-22
+      date: 2026-12-17
       by: agent
   - id: PROFILE-010
     title: "Beit Shawarma site preview"
     description: "A static rebuild of a restaurant client's site (beitshawarma.com): home, menu, catering (party trays and a request form), about and contact pages, published as a noindex preview at `/beit-shawarma/` from source in `src/beit-shawarma/`, with a reviews band that shows the Google reviews a person chose in zer0-CMS (`content/reviews.json`, empty until the profile is connected; see `src/beit-shawarma/REPUTATION.md`); launch on the restaurant's own domain is pending"
     implemented: true
     status: partial
-    prd: [TBD]
+    prd: [ FR15 ]
     surface: ui
     link: "beit-shawarma/index.html"
     docs: "src/beit-shawarma/README.md"
@@ -129,29 +133,146 @@ features:
     evidence:
       - test/evidence/beit-shawarma-preview
     verified:
-      date: 2026-11-24
+      date: 2026-12-17
       by: agent
   - id: PROFILE-011
     title: "Custom 404 page"
-    description: "A missing URL returns the site's own 404 page (theme navigation, search, links to the homepage, posts, Quest Log and portfolio) instead of GitHub's generic one; noindex and left out of the sitemap"
-    implemented: false
-    status: planned
-    prd: [FR3]
+    description: "A missing URL returns the site's own 404 page (navigation, search, links to the homepage, projects, posts and the Quest Log, and a link that reports the address) instead of GitHub's generic one; noindex and left out of the sitemap"
+    implemented: true
+    status: shipped
+    prd: [ FR3 ]
     surface: ui
+    link: "app/pages/Catchall.tsx"
     docs: "https://github.com/bamr87/bamr87.github.io/issues/87"
+    scenarios:
+      - verify/scenarios/not-found.yml
+    verified:
+      date: 2026-12-17
+      by: agent
   - id: PROFILE-012
     title: "Machine-readable résumé (JSON Resume)"
-    description: "The résumé as data in the JSON Resume format at `/resume.json`, generated from one source in `_data/`, validated against the JSON Resume schema in tests, with a printable version linked from the profile"
-    implemented: false
-    status: planned
-    prd: [FR4]
-    surface: ui
+    description: "The résumé as data in the JSON Resume format at `/resume.json`, generated at build time from `_data/resume.json`, validated against the JSON Resume schema in tests, with the printable version at `/profile/`"
+    implemented: true
+    status: shipped
+    prd: [ FR4 ]
+    surface: api
+    link: "scripts/site/lib/build.mjs"
     docs: "https://github.com/bamr87/bamr87.github.io/issues/88"
+    scenarios:
+      - verify/scenarios/resume.yml
+    verified:
+      date: 2026-12-17
+      by: agent
   - id: PROFILE-013
     title: "Quest Log feed and series navigation"
-    description: "A Quest Log-only Atom feed (`/feed/quest-log.xml`, jekyll-feed categories) linked from `/quest-log/`, and previous/next links between entries in the series"
-    implemented: false
-    status: planned
-    prd: [FR5]
+    description: "A Quest Log-only Atom feed at `/feed/quest-log.xml`, linked from `/quest-log/`, and previous/next links between the entries of a series on every post in it"
+    implemented: true
+    status: shipped
+    prd: [ FR5 ]
     surface: ui
+    link: "app/pages/DocPage.tsx"
     docs: "https://github.com/bamr87/bamr87.github.io/issues/89"
+    scenarios:
+      - verify/scenarios/writing.yml
+  - id: PROFILE-014
+    title: "Home: the fleet constellation"
+    description: "The home page shows the fleet as an interactive constellation: one star per repository, clustered by group around the hub, sized by thirty-day commits and shaded by activity, pulsing if committed to today; each star is a link and names itself on hover or focus. Around it: live figures, selected work, capabilities and the latest writing"
+    implemented: true
+    status: shipped
+    prd: [ FR7 ]
+    surface: ui
+    link: "app/viz/Constellation.tsx"
+    docs: "docs/DATAVIZ.md"
+    scenarios:
+      - verify/scenarios/smoke-home.yml
+    verified:
+      date: 2026-12-17
+      by: agent
+  - id: PROFILE-015
+    title: "Pulse: live statistics and charts"
+    description: "`/pulse/`: figures and charts for commits, workflow runs, run success, agent turns, health, activity levels, lifecycle and technologies, each chart with hover and keyboard read-outs and a table of the same rows"
+    implemented: true
+    status: shipped
+    prd: [ FR7, NFR1 ]
+    surface: ui
+    link: "app/pages/Pulse.tsx"
+    docs: "docs/DATAVIZ.md"
+    scenarios:
+      - verify/scenarios/pulse.yml
+    verified:
+      date: 2026-12-17
+      by: agent
+  - id: PROFILE-016
+    title: "Skills with evidence"
+    description: "`/skills/`: four lines of work and every skill on the résumé, each beside the repositories that use the technology, counted from the stack the fleet registry declares"
+    implemented: true
+    status: shipped
+    prd: [ FR9 ]
+    surface: ui
+    link: "app/pages/Skills.tsx"
+    docs: "docs/DATA.md"
+  - id: PROFILE-017
+    title: "Experience timeline"
+    description: "`/experience/`: the career on one time axis, a bar per role and a row per employer; selecting a bar jumps to that role in the list, which carries the detail, the engagement portfolio and education"
+    implemented: true
+    status: shipped
+    prd: [ FR8 ]
+    surface: ui
+    link: "app/viz/CareerTimeline.tsx"
+    docs: "docs/DATA.md"
+    scenarios:
+      - verify/scenarios/resume.yml
+  - id: PROFILE-018
+    title: "Roadmap board"
+    description: "`/roadmap/`: the hub's roadmap as a board (now, next, later, shipped) with search, project and priority filters, a pipeline bar by stage, and this site's own feature catalog with each feature's status and verification date"
+    implemented: true
+    status: shipped
+    prd: [ FR10 ]
+    surface: ui
+    link: "app/pages/Roadmap.tsx"
+    docs: "docs/DATA.md"
+  - id: PROFILE-019
+    title: "Demos: tours, diagrams and live apps"
+    description: "`/demos/`: the hub's six animated architecture diagrams, framed from the same origin and sandboxed; the fleet's live applications; and recorded tours, listed while their recording is present in the build (`_data/demos.yml`)"
+    implemented: true
+    status: partial
+    prd: [ FR11 ]
+    surface: ui
+    link: "app/pages/Demos.tsx"
+    docs: "docs/DEMOS.md"
+  - id: PROFILE-020
+    title: "Documentation hub"
+    description: "`/docs/`: where every project's documentation lives (README, docs site, console page), the hub handbook, and this site's own records: the constitution, amendments, ADRs and guides, published as pages"
+    implemented: true
+    status: shipped
+    prd: [ FR7 ]
+    surface: ui
+    link: "app/pages/Library.tsx"
+    docs: "docs/CONTENT.md"
+  - id: PROFILE-021
+    title: "Site search"
+    description: "A command palette on every page (`/` or Ctrl/⌘-K) and a `/search/` page, over every section, project and listed document"
+    implemented: true
+    status: shipped
+    prd: [ FR14 ]
+    surface: ui
+    link: "app/components/SiteSearch.tsx"
+    docs: "AGENTS.md"
+  - id: PROFILE-022
+    title: "Live fleet data"
+    description: "Fleet numbers are baked in at build time from the hub's snapshot and refreshed in the browser when the hub has a newer one; the footer says which the visitor is seeing and how old it is. A nightly job re-syncs the baked copy, the résumé and the palette"
+    implemented: true
+    status: shipped
+    prd: [ FR7, NFR3 ]
+    surface: ui
+    link: "app/data/live.ts"
+    docs: "docs/DATA.md"
+  - id: PROFILE-023
+    title: "A static page for every address"
+    description: "The build writes an HTML file for every address with its own title, description, canonical link and link card and its content readable without JavaScript, a redirect for every address that moved, `sitemap.xml`, `feed.xml`, `robots.txt` and `404.html`; a test holds the 140 addresses the Jekyll site served"
+    implemented: true
+    status: shipped
+    prd: [ FR6, FR12 ]
+    surface: infra
+    link: "scripts/site/lib/outputs.mjs"
+    docs: "docs/CONTENT.md"
