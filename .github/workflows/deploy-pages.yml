@@ -1,0 +1,60 @@
+name: Deploy to GitHub Pages
+
+# Builds the site and publishes dist/ to GitHub Pages (docs/DEPLOY.md, ADR 0002).
+#
+# The repository's Pages source must be "GitHub Actions" (Settings → Pages).
+# With "Deploy from a branch", GitHub's own pipeline publishes the repository's
+# files as they are and this workflow's artifact is ignored.
+#
+# Runs on every push to main, on demand, and when the nightly data refresh
+# calls it (its commit carries [skip ci], which would otherwise skip the push
+# trigger and leave the published data a day behind).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+# One deploy at a time; a newer one waits instead of cancelling the one in flight.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The branch's head, not the triggering commit: a nightly caller has just pushed to it.
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ vars.NODE_VERSION || '22' }}
+      # Always-latest, no lockfile (fleet dependency policy, .npmrc).
+      - run: npm install
+      - run: npm run build
+      - name: Internal links resolve
+        run: npm run check:links
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

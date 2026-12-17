@@ -1,0 +1,45 @@
+# scenario/v1 — reading the charts, with a pointer, a keyboard and as a table.
+id: pulse
+feature: PROFILE-015
+title: "The fleet's numbers, as charts and as tables"
+description: "A visitor at /pulse/ reads the headline figures, reads one day's value from a chart by keyboard focus, and switches a chart to the table of the same rows."
+viewports:
+  - mobile
+  - { name: desktop-1366, width: 1366, height: 768 }
+steps:
+  - goto: /pulse/
+  - expect: { status: 200 }
+  - expect: { text: "The fleet in numbers" }
+  - expect: { count: { selector: "main figure", min: 7 } }
+  - expect: { count: { selector: "main figure svg rect[tabindex='0']", min: 10 } }
+  - eval:
+      name: focus_a_bar
+      script: |-
+        (() => {
+          const bar = document.querySelector("main figure svg rect[tabindex='0']");
+          bar.focus();
+          return bar.getAttribute('aria-label');
+        })()
+  - expect: { visible: "main figure [role='status']" }
+  - eval:
+      name: keyboard_readout
+      script: |-
+        (() => {
+          const tip = document.querySelector("main figure [role='status']");
+          if (!/\d/.test(tip.textContent)) throw new Error('focusing a bar showed no value');
+          return { tooltip: tip.textContent };
+        })()
+  - screenshot: charts
+  - click: "main figure button:has-text('Show table')"
+  - expect: { visible: "main figure table" }
+  - eval:
+      name: table_twin
+      script: |-
+        (() => {
+          const rows = document.querySelectorAll('main figure table tbody tr').length;
+          if (rows < 10) throw new Error('the table has ' + rows + ' rows');
+          return { rows };
+        })()
+  - screenshot: table
+  - expect: { no_horizontal_scroll: true }
+  - expect: { no_console_errors: true }

@@ -13,34 +13,47 @@
 id: page-feedback
 feature: PROFILE-006
 title: "The Improve-this-page button opens the feedback dialog"
-description: "A reader opens the feedback dialog from the floating button on /profile/ and on a post; both pages carry the button, the profile's action bar carries the inline trigger, and every no-JS link files an issue in bamr87/bamr87.github.io labelled page-feedback."
+description: "A reader opens the feedback dialog from the floating button on /profile/ and on a post; the button is a real link that files an issue in bamr87/bamr87.github.io labelled page-feedback with the page named, and the dialog continues to the same form with the chosen type."
 viewports:
   - mobile
   - { name: desktop-1366, width: 1366, height: 768 }
 steps:
   - goto: /profile/
   - expect: { status: 200 }
-  # A fresh visit shows the cookie banner over the bottom of the page; decline it.
-  - click: "role=button[name='Reject All']"
-  - wait: { ms: 800 }        # let the banner finish fading out before the screenshot
   - expect: { visible: "#pageFeedbackFab" }
-  - expect: { visible: ".bd-intro-action-link[data-pf-open]" }
-  - expect: { count: { selector: "a[data-pf-open][href^='https://github.com/bamr87/bamr87.github.io/issues/new?'][href*='labels=page-feedback']", min: 2 } }
+  - expect: { count: { selector: "a#pageFeedbackFab[data-pf-open][href^='https://github.com/bamr87/bamr87.github.io/issues/new?'][href*='labels=page-feedback'][href*='template=page_feedback.yml']", min: 1 } }
   - eval:
-      name: profile_widget
-      script: "(() => { const c = JSON.parse(document.getElementById('pageFeedbackConfig').textContent); return { repository: c.repository, labels: c.defaultLabels, mode: c.mode, ai: c.ai.available, triggers: [...document.querySelectorAll('[data-pf-open]')].map((a) => a.getAttribute('href')) }; })()"
+      name: profile_link
+      script: |-
+        (() => {
+          const u = new URL(document.getElementById('pageFeedbackFab').href);
+          const page = u.searchParams.get('url');
+          if (!page.endsWith('/profile/')) throw new Error('the issue does not name this page: ' + page);
+          return { template: u.searchParams.get('template'), labels: u.searchParams.get('labels'), title: u.searchParams.get('title'), url: page };
+        })()
   - screenshot: profile
   - click: "#pageFeedbackFab"
   - expect: { visible: "#pageFeedbackModal" }
-  - wait: { ms: 800 }        # the dialog fades in
+  - wait: { ms: 500 }        # the dialog fades in
   - expect: { text: "Share feedback" }
   - expect: { count: { selector: "#pageFeedbackModal .pf-type", min: 4 } }
-  - expect: { hidden: "#pfAnalyze" }
+  - click: "#pageFeedbackModal label:has-text('Report a problem')"
+  - eval:
+      name: dialog_link
+      script: |-
+        (() => {
+          const a = [...document.querySelectorAll('#pageFeedbackModal a')].find((x) => x.textContent.includes('Continue on GitHub'));
+          const u = new URL(a.href);
+          if (u.searchParams.get('type') !== 'Report a problem (fix-page)') throw new Error('the chosen type did not reach the issue: ' + u.searchParams.get('type'));
+          return { type: u.searchParams.get('type'), target: a.target, has_environment: u.searchParams.has('environment') };
+        })()
   - screenshot: dialog
+  - press: "Escape"
   - goto: /posts/2026/11/02/quest-log-bamr87/
   - expect: { status: 200 }
   - expect: { visible: "#pageFeedbackFab" }
-  - expect: { count: { selector: "a#pageFeedbackFab[href^='https://github.com/bamr87/bamr87.github.io/issues/new?'][href*='labels=page-feedback']", min: 1 } }
+  - expect: { count: { selector: "a#pageFeedbackFab[href*='quest-log-bamr87']", min: 1 } }
+  - expect: { visible: "article a:has-text('Edit on GitHub')" }
   - expect: { no_console_errors: true }
   - expect: { no_horizontal_scroll: true }
   - screenshot: post

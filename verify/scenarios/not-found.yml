@@ -1,0 +1,28 @@
+# scenario/v1 — a wrong address, and an old one.
+id: not-found
+feature: PROFILE-011
+title: "A missing address gets the site's own 404, and a moved one still arrives"
+description: "A visitor follows a link to an address that does not exist and gets a page with search and ways back; a visitor with a bookmark from the Jekyll site lands where the page moved to."
+viewports:
+  - mobile
+  - { name: desktop-1366, width: 1366, height: 768 }
+steps:
+  - goto: /this/address/does-not-exist/
+  - expect: { text: "That page is not here" }
+  - expect: { text: "/this/address/does-not-exist/" }
+  - expect: { visible: "main a[href='/projects/']" }
+  - expect: { visible: "main a[href='/quest-log/']" }
+  - expect: { visible: "main a[href^='https://github.com/bamr87/bamr87.github.io/issues/new?']" }
+  - screenshot: not-found
+  - click: "main button:has-text('Search the site')"
+  - expect: { visible: "input[aria-label='Search the site']" }
+  - press: "Escape"
+  - goto: /about/portfolio/
+  - wait: { url: "/projects/" }
+  - expect: { text: "Everything I build and maintain" }
+  - goto: /notes/Journal%20Entries/GPT%20App%20Build/gpt-app-build/
+  - wait: { url: "/notes/gpt-app-build/" }
+  - expect: { visible: "article h1" }
+  - goto: /pages/2/
+  - wait: { url: "/posts/" }
+  - expect: { no_console_errors: true }

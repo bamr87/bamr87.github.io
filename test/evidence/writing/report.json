@@ -1,0 +1,760 @@
+{
+  "id": "writing",
+  "title": "Every post on one timeline, as cards or a list, and a series you can follow",
+  "features": [
+    "PROFILE-009"
+  ],
+  "path": "verify/scenarios/writing.yml",
+  "started": "2026-12-17T18:39:13.537Z",
+  "viewports": [
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "ok": true,
+      "steps": [
+        {
+          "step": "goto",
+          "arg": "/posts/",
+          "ok": true,
+          "ms": 1009
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "#posts-timeline"
+          },
+          "ok": true,
+          "ms": 27
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "#posts-timeline .ptl-item",
+              "min": 30
+            }
+          },
+          "ok": true,
+          "value": 39,
+          "ms": 3
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "#posts-timeline nav a[href^='#posts-']",
+              "min": 5
+            }
+          },
+          "ok": true,
+          "value": 14,
+          "ms": 2
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "timeline_matches_feed",
+            "script": "(async () => {\n  const feed = new DOMParser().parseFromString(await (await fetch('/feed.xml')).text(), 'application/xml');\n  const path = (u) => new URL(u, location.origin).pathname;\n  const links = [...document.querySelectorAll('#posts-timeline .ptl-item h4 a')].map((a) => path(a.href));\n  const listed = new Set(links);\n  if (listed.size !== links.length) throw new Error((links.length - listed.size) + ' post(s) listed twice');\n  const inFeed = [...feed.querySelectorAll('entry > link[rel=\"alternate\"]')].map((l) => path(l.getAttribute('href')));\n  const missing = inFeed.filter((u) => !listed.has(u));\n  if (missing.length) throw new Error(missing.length + ' feed post(s) missing from the timeline: ' + missing.join(', '));\n  return { timeline: listed.size, feed: inFeed.length };\n})()"
+          },
+          "ok": true,
+          "value": {
+            "timeline": 39,
+            "feed": 30
+          },
+          "ms": 10
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "scroll_to_timeline",
+            "script": "(() => { document.getElementById('posts-timeline').scrollIntoView({ block: 'start' }); return true; })()"
+          },
+          "ok": true,
+          "value": true,
+          "ms": 1
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "ms": 500
+          },
+          "ok": true,
+          "ms": 501
+        },
+        {
+          "step": "screenshot",
+          "arg": "timeline",
+          "ok": true,
+          "file": "test/evidence/writing/mobile-timeline.png",
+          "ms": 35
+        },
+        {
+          "step": "click",
+          "arg": "label:has-text('Cards')",
+          "ok": true,
+          "ms": 280
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "ms": 400
+          },
+          "ok": true,
+          "ms": 401
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "#posts-timeline article",
+              "min": 30
+            }
+          },
+          "ok": true,
+          "value": 39,
+          "ms": 4
+        },
+        {
+          "step": "screenshot",
+          "arg": "cards",
+          "ok": true,
+          "file": "test/evidence/writing/mobile-cards.png",
+          "ms": 29
+        },
+        {
+          "step": "click",
+          "arg": "label:has-text('List')",
+          "ok": true,
+          "ms": 65
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "ms": 400
+          },
+          "ok": true,
+          "ms": 402
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "#posts-timeline ul li.ptl-item",
+              "min": 30
+            }
+          },
+          "ok": true,
+          "value": 39,
+          "ms": 4
+        },
+        {
+          "step": "fill",
+          "arg": {
+            "selector": "#ptl-search",
+            "value": "django"
+          },
+          "ok": true,
+          "ms": 19
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "ms": 400
+          },
+          "ok": true,
+          "ms": 401
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "search_filter",
+            "script": "(() => {\n  const items = [...document.querySelectorAll('#posts-timeline li.ptl-item')];\n  if (!items.length || items.length > 10) throw new Error('search showed ' + items.length + ' posts');\n  return { shown: items.length, titles: items.map((li) => li.querySelector('a').textContent) };\n})()"
+          },
+          "ok": true,
+          "value": {
+            "shown": 3,
+            "titles": [
+              "AWS Database Setup for Django Lambda Functions",
+              "Deploy Django on AWS Lambda with SAM: A Step-by-Step Guide",
+              "How to build a Django Application on AWS Lambda"
+            ]
+          },
+          "ms": 3
+        },
+        {
+          "step": "screenshot",
+          "arg": "list",
+          "ok": true,
+          "file": "test/evidence/writing/mobile-list.png",
+          "ms": 20
+        },
+        {
+          "step": "goto",
+          "arg": "/quest-log/",
+          "ok": true,
+          "ms": 579
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "#entries article",
+              "min": 3
+            }
+          },
+          "ok": true,
+          "value": 3,
+          "ms": 23
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "a[href='/feed/quest-log.xml']"
+          },
+          "ok": true,
+          "ms": 4
+        },
+        {
+          "step": "screenshot",
+          "arg": "quest-log",
+          "ok": true,
+          "file": "test/evidence/writing/mobile-quest-log.png",
+          "ms": 20
+        },
+        {
+          "step": "goto",
+          "arg": "/posts/2026/11/02/quest-log-bamr87/",
+          "ok": true,
+          "ms": 561
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "article h1"
+          },
+          "ok": true,
+          "ms": 24
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "nav[aria-label='The Quest Log navigation'] a"
+          },
+          "ok": true,
+          "ms": 5
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "series_before",
+            "script": "(() => document.querySelector('article header p a[href=\"/quest-log/\"]').parentElement.textContent)()"
+          },
+          "ok": true,
+          "value": "The Quest Log · part 2 of 3",
+          "ms": 3
+        },
+        {
+          "step": "click",
+          "arg": "nav[aria-label='The Quest Log navigation'] a >> nth=0",
+          "ok": true,
+          "ms": 30
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "ms": 700
+          },
+          "ok": true,
+          "ms": 702
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "series_after",
+            "script": "(() => {\n  const now = document.querySelector('article header p a[href=\"/quest-log/\"]').parentElement.textContent;\n  if (!/part \\d of \\d/.test(now)) throw new Error('no series position on the post: ' + now);\n  return { now, address: location.pathname };\n})()"
+          },
+          "ok": true,
+          "value": {
+            "now": "The Quest Log · part 1 of 3",
+            "address": "/posts/2026/11/02/quest-log-it-journey/"
+          },
+          "ms": 3
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "series_feed",
+            "script": "(async () => {\n  const feed = new DOMParser().parseFromString(await (await fetch('/feed/quest-log.xml')).text(), 'application/xml');\n  const entries = feed.querySelectorAll('entry').length;\n  if (entries < 3) throw new Error('the Quest Log feed has ' + entries + ' entries');\n  return { entries, title: feed.querySelector('feed > title').textContent };\n})()"
+          },
+          "ok": true,
+          "value": {
+            "entries": 3,
+            "title": "Amr Abdel-Motaleb — the Quest Log"
+          },
+          "ms": 6
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 390,
+            "cw": 390
+          },
+          "ms": 3
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_console_errors": true
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "screenshot",
+          "arg": "post",
+          "ok": true,
+          "file": "test/evidence/writing/mobile-post.png",
+          "ms": 23
+        }
+      ],
+      "console_errors": [],
+      "screenshots": [
+        "test/evidence/writing/mobile-timeline.png",
+        "test/evidence/writing/mobile-cards.png",
+        "test/evidence/writing/mobile-list.png",
+        "test/evidence/writing/mobile-quest-log.png",
+        "test/evidence/writing/mobile-post.png"
+      ],
+      "evals": {
+        "timeline_matches_feed": {
+          "timeline": 39,
+          "feed": 30
+        },
+        "scroll_to_timeline": true,
+        "search_filter": {
+          "shown": 3,
+          "titles": [
+            "AWS Database Setup for Django Lambda Functions",
+            "Deploy Django on AWS Lambda with SAM: A Step-by-Step Guide",
+            "How to build a Django Application on AWS Lambda"
+          ]
+        },
+        "series_before": "The Quest Log · part 2 of 3",
+        "series_after": {
+          "now": "The Quest Log · part 1 of 3",
+          "address": "/posts/2026/11/02/quest-log-it-journey/"
+        },
+        "series_feed": {
+          "entries": 3,
+          "title": "Amr Abdel-Motaleb — the Quest Log"
+        }
+      },
+      "final_url": "http://127.0.0.1:4002/posts/2026/11/02/quest-log-it-journey/"
+    },
+    {
+      "name": "desktop-1366",
+      "width": 1366,
+      "height": 768,
+      "ok": true,
+      "steps": [
+        {
+          "step": "goto",
+          "arg": "/posts/",
+          "ok": true,
+          "ms": 1008
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "#posts-timeline"
+          },
+          "ok": true,
+          "ms": 28
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "#posts-timeline .ptl-item",
+              "min": 30
+            }
+          },
+          "ok": true,
+          "value": 39,
+          "ms": 3
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "#posts-timeline nav a[href^='#posts-']",
+              "min": 5
+            }
+          },
+          "ok": true,
+          "value": 14,
+          "ms": 4
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "timeline_matches_feed",
+            "script": "(async () => {\n  const feed = new DOMParser().parseFromString(await (await fetch('/feed.xml')).text(), 'application/xml');\n  const path = (u) => new URL(u, location.origin).pathname;\n  const links = [...document.querySelectorAll('#posts-timeline .ptl-item h4 a')].map((a) => path(a.href));\n  const listed = new Set(links);\n  if (listed.size !== links.length) throw new Error((links.length - listed.size) + ' post(s) listed twice');\n  const inFeed = [...feed.querySelectorAll('entry > link[rel=\"alternate\"]')].map((l) => path(l.getAttribute('href')));\n  const missing = inFeed.filter((u) => !listed.has(u));\n  if (missing.length) throw new Error(missing.length + ' feed post(s) missing from the timeline: ' + missing.join(', '));\n  return { timeline: listed.size, feed: inFeed.length };\n})()"
+          },
+          "ok": true,
+          "value": {
+            "timeline": 39,
+            "feed": 30
+          },
+          "ms": 12
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "scroll_to_timeline",
+            "script": "(() => { document.getElementById('posts-timeline').scrollIntoView({ block: 'start' }); return true; })()"
+          },
+          "ok": true,
+          "value": true,
+          "ms": 2
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "ms": 500
+          },
+          "ok": true,
+          "ms": 500
+        },
+        {
+          "step": "screenshot",
+          "arg": "timeline",
+          "ok": true,
+          "file": "test/evidence/writing/desktop-1366-timeline.png",
+          "ms": 44
+        },
+        {
+          "step": "click",
+          "arg": "label:has-text('Cards')",
+          "ok": true,
+          "ms": 83
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "ms": 400
+          },
+          "ok": true,
+          "ms": 401
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "#posts-timeline article",
+              "min": 30
+            }
+          },
+          "ok": true,
+          "value": 39,
+          "ms": 4
+        },
+        {
+          "step": "screenshot",
+          "arg": "cards",
+          "ok": true,
+          "file": "test/evidence/writing/desktop-1366-cards.png",
+          "ms": 46
+        },
+        {
+          "step": "click",
+          "arg": "label:has-text('List')",
+          "ok": true,
+          "ms": 63
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "ms": 400
+          },
+          "ok": true,
+          "ms": 401
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "#posts-timeline ul li.ptl-item",
+              "min": 30
+            }
+          },
+          "ok": true,
+          "value": 39,
+          "ms": 4
+        },
+        {
+          "step": "fill",
+          "arg": {
+            "selector": "#ptl-search",
+            "value": "django"
+          },
+          "ok": true,
+          "ms": 20
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "ms": 400
+          },
+          "ok": true,
+          "ms": 402
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "search_filter",
+            "script": "(() => {\n  const items = [...document.querySelectorAll('#posts-timeline li.ptl-item')];\n  if (!items.length || items.length > 10) throw new Error('search showed ' + items.length + ' posts');\n  return { shown: items.length, titles: items.map((li) => li.querySelector('a').textContent) };\n})()"
+          },
+          "ok": true,
+          "value": {
+            "shown": 3,
+            "titles": [
+              "AWS Database Setup for Django Lambda Functions",
+              "Deploy Django on AWS Lambda with SAM: A Step-by-Step Guide",
+              "How to build a Django Application on AWS Lambda"
+            ]
+          },
+          "ms": 3
+        },
+        {
+          "step": "screenshot",
+          "arg": "list",
+          "ok": true,
+          "file": "test/evidence/writing/desktop-1366-list.png",
+          "ms": 36
+        },
+        {
+          "step": "goto",
+          "arg": "/quest-log/",
+          "ok": true,
+          "ms": 589
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "#entries article",
+              "min": 3
+            }
+          },
+          "ok": true,
+          "value": 3,
+          "ms": 26
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "a[href='/feed/quest-log.xml']"
+          },
+          "ok": true,
+          "ms": 5
+        },
+        {
+          "step": "screenshot",
+          "arg": "quest-log",
+          "ok": true,
+          "file": "test/evidence/writing/desktop-1366-quest-log.png",
+          "ms": 39
+        },
+        {
+          "step": "goto",
+          "arg": "/posts/2026/11/02/quest-log-bamr87/",
+          "ok": true,
+          "ms": 883
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "article h1"
+          },
+          "ok": true,
+          "ms": 27
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "nav[aria-label='The Quest Log navigation'] a"
+          },
+          "ok": true,
+          "ms": 4
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "series_before",
+            "script": "(() => document.querySelector('article header p a[href=\"/quest-log/\"]').parentElement.textContent)()"
+          },
+          "ok": true,
+          "value": "The Quest Log · part 2 of 3",
+          "ms": 4
+        },
+        {
+          "step": "click",
+          "arg": "nav[aria-label='The Quest Log navigation'] a >> nth=0",
+          "ok": true,
+          "ms": 21
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "ms": 700
+          },
+          "ok": true,
+          "ms": 703
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "series_after",
+            "script": "(() => {\n  const now = document.querySelector('article header p a[href=\"/quest-log/\"]').parentElement.textContent;\n  if (!/part \\d of \\d/.test(now)) throw new Error('no series position on the post: ' + now);\n  return { now, address: location.pathname };\n})()"
+          },
+          "ok": true,
+          "value": {
+            "now": "The Quest Log · part 1 of 3",
+            "address": "/posts/2026/11/02/quest-log-it-journey/"
+          },
+          "ms": 3
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "series_feed",
+            "script": "(async () => {\n  const feed = new DOMParser().parseFromString(await (await fetch('/feed/quest-log.xml')).text(), 'application/xml');\n  const entries = feed.querySelectorAll('entry').length;\n  if (entries < 3) throw new Error('the Quest Log feed has ' + entries + ' entries');\n  return { entries, title: feed.querySelector('feed > title').textContent };\n})()"
+          },
+          "ok": true,
+          "value": {
+            "entries": 3,
+            "title": "Amr Abdel-Motaleb — the Quest Log"
+          },
+          "ms": 6
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 1366,
+            "cw": 1366
+          },
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_console_errors": true
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "screenshot",
+          "arg": "post",
+          "ok": true,
+          "file": "test/evidence/writing/desktop-1366-post.png",
+          "ms": 33
+        }
+      ],
+      "console_errors": [],
+      "screenshots": [
+        "test/evidence/writing/desktop-1366-timeline.png",
+        "test/evidence/writing/desktop-1366-cards.png",
+        "test/evidence/writing/desktop-1366-list.png",
+        "test/evidence/writing/desktop-1366-quest-log.png",
+        "test/evidence/writing/desktop-1366-post.png"
+      ],
+      "evals": {
+        "timeline_matches_feed": {
+          "timeline": 39,
+          "feed": 30
+        },
+        "scroll_to_timeline": true,
+        "search_filter": {
+          "shown": 3,
+          "titles": [
+            "AWS Database Setup for Django Lambda Functions",
+            "Deploy Django on AWS Lambda with SAM: A Step-by-Step Guide",
+            "How to build a Django Application on AWS Lambda"
+          ]
+        },
+        "series_before": "The Quest Log · part 2 of 3",
+        "series_after": {
+          "now": "The Quest Log · part 1 of 3",
+          "address": "/posts/2026/11/02/quest-log-it-journey/"
+        },
+        "series_feed": {
+          "entries": 3,
+          "title": "Amr Abdel-Motaleb — the Quest Log"
+        }
+      },
+      "final_url": "http://127.0.0.1:4002/posts/2026/11/02/quest-log-it-journey/"
+    }
+  ],
+  "ok": true,
+  "finished": "2026-12-17T18:39:24.243Z",
+  "base": "http://127.0.0.1:4002"
+}
