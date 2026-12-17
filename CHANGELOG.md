@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/bamr87/bamr87.github.io/compare/v0.4.0...v0.5.0) (2026-12-12)
+
+
+### Added
+
+* **beit-shawarma:** the reviews band and the runbook for answering Google reviews ([eaf7c33](https://github.com/bamr87/bamr87.github.io/commit/eaf7c338e5f3cd983a713263eb18604811784fe5))
+
 ## [0.4.0](https://github.com/bamr87/bamr87.github.io/compare/v0.3.2...v0.4.0) (2026-12-08)
 
 
