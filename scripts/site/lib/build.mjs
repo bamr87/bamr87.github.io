@@ -17,7 +17,7 @@ export const APP_ROUTES = [
   { path: '/skills/', title: 'Skills & capabilities', nav: 'Skills', description: 'What Amr Abdel-Motaleb does, with the repositories that prove each skill.' },
   { path: '/experience/', title: 'Experience', nav: 'Experience', description: 'Career history: fifteen years across ERP, EPM and financial systems, as an interactive timeline.' },
   { path: '/roadmap/', title: 'Roadmap', nav: 'Roadmap', description: 'What is planned, in progress and shipped across the fleet, from the hub’s roadmap and this site’s feature catalog.' },
-  { path: '/demos/', title: 'Demos', nav: 'Demos', description: 'Guided tours, animated architecture diagrams and live applications from the fleet.' },
+  { path: '/demos/', title: 'Demos', nav: 'Demos', description: 'Animated architecture diagrams of how the fleet works, and live applications to open and use.' },
   { path: '/posts/', title: 'Writing', nav: 'Writing', description: 'Posts by Amr Abdel-Motaleb on enterprise systems, open source, AI agents and building in public.' },
   { path: '/quest-log/', title: 'The Quest Log', nav: 'Quest Log', description: 'My repositories, written up as levels and side quests, one per deep dive.' },
   { path: '/tags/', title: 'Tags', nav: 'Tags', description: 'Every tag and category used across the writing, notes and docs on this site.' },

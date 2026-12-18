@@ -14,7 +14,7 @@ export const PRIMARY: NavItem[] = [
   { label: 'Skills', to: '/skills/', blurb: 'Capabilities, with the code that proves them' },
   { label: 'Experience', to: '/experience/', blurb: 'Career history as a timeline', also: ['/profile/'] },
   { label: 'Roadmap', to: '/roadmap/', blurb: 'Planned, in progress and shipped' },
-  { label: 'Demos', to: '/demos/', blurb: 'Tours, diagrams and live apps' },
+  { label: 'Demos', to: '/demos/', blurb: 'Animated diagrams and live apps' },
   { label: 'Writing', to: '/posts/', blurb: 'Posts and the Quest Log', also: ['/quest-log/', '/tags/'] },
   { label: 'Docs', to: '/docs/', blurb: 'Documentation for every project', also: ['/notes/', '/notebooks/'] },
 ];
