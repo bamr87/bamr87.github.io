@@ -1,0 +1,93 @@
+.stage {
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--fleet-radius-xl);
+}
+.frame {
+  position: relative;
+  height: min(72vh, 660px);
+  min-height: 380px;
+  border: 1px solid var(--border);
+  border-radius: var(--fleet-radius-lg);
+  overflow: hidden;
+  background: var(--panel);
+}
+.frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #fff;
+}
+.poster {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  color: var(--ink);
+  background:
+    radial-gradient(50% 60% at 50% 40%, var(--hero-wash-a), transparent 70%),
+    var(--panel);
+  border: 0;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.poster strong {
+  font-size: clamp(1.2rem, 2.6vw, 1.6rem);
+}
+.poster span {
+  max-width: 54ch;
+  color: var(--ink-2);
+}
+.play {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 6px;
+  color: var(--surface) !important;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 18%, transparent);
+  transition: transform var(--fleet-motion-base) var(--fleet-motion-ease);
+}
+.poster:hover .play {
+  transform: scale(1.06);
+}
+.kind {
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}
+.caption {
+  margin: 12px 4px 0;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}
+.tour {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--fleet-radius-lg);
+  overflow: hidden;
+}
+.tour video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.tour figcaption {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px 16px;
+}
+.tour figcaption span {
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}

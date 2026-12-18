@@ -1,0 +1,320 @@
+{
+  "id": "not-found",
+  "title": "A missing address gets the site's own 404, and a moved one still arrives",
+  "features": [
+    "PROFILE-011"
+  ],
+  "path": "verify/scenarios/not-found.yml",
+  "started": "2026-12-17T18:38:46.187Z",
+  "viewports": [
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "ok": true,
+      "steps": [
+        {
+          "step": "goto",
+          "arg": "/this/address/does-not-exist/",
+          "ok": true,
+          "ms": 683
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "text": "That page is not here"
+          },
+          "ok": true,
+          "ms": 7
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "text": "/this/address/does-not-exist/"
+          },
+          "ok": true,
+          "ms": 2
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "main a[href='/projects/']"
+          },
+          "ok": true,
+          "ms": 30
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "main a[href='/quest-log/']"
+          },
+          "ok": true,
+          "ms": 7
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "main a[href^='https://github.com/bamr87/bamr87.github.io/issues/new?']"
+          },
+          "ok": true,
+          "ms": 4
+        },
+        {
+          "step": "screenshot",
+          "arg": "not-found",
+          "ok": true,
+          "file": "test/evidence/not-found/mobile-not-found.png",
+          "ms": 19
+        },
+        {
+          "step": "click",
+          "arg": "main button:has-text('Search the site')",
+          "ok": true,
+          "ms": 78
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "input[aria-label='Search the site']"
+          },
+          "ok": true,
+          "ms": 5
+        },
+        {
+          "step": "press",
+          "arg": "Escape",
+          "ok": true,
+          "ms": 14
+        },
+        {
+          "step": "goto",
+          "arg": "/about/portfolio/",
+          "ok": true,
+          "ms": 604
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "url": "/projects/"
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "text": "Everything I build and maintain"
+          },
+          "ok": true,
+          "ms": 6
+        },
+        {
+          "step": "goto",
+          "arg": "/notes/Journal%20Entries/GPT%20App%20Build/gpt-app-build/",
+          "ok": true,
+          "ms": 574
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "url": "/notes/gpt-app-build/"
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "article h1"
+          },
+          "ok": true,
+          "ms": 28
+        },
+        {
+          "step": "goto",
+          "arg": "/pages/2/",
+          "ok": true,
+          "ms": 925
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "url": "/posts/"
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_console_errors": true
+          },
+          "ok": true,
+          "ms": 0
+        }
+      ],
+      "console_errors": [],
+      "screenshots": [
+        "test/evidence/not-found/mobile-not-found.png"
+      ],
+      "evals": {},
+      "final_url": "http://127.0.0.1:4002/posts/"
+    },
+    {
+      "name": "desktop-1366",
+      "width": 1366,
+      "height": 768,
+      "ok": true,
+      "steps": [
+        {
+          "step": "goto",
+          "arg": "/this/address/does-not-exist/",
+          "ok": true,
+          "ms": 681
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "text": "That page is not here"
+          },
+          "ok": true,
+          "ms": 5
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "text": "/this/address/does-not-exist/"
+          },
+          "ok": true,
+          "ms": 2
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "main a[href='/projects/']"
+          },
+          "ok": true,
+          "ms": 21
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "main a[href='/quest-log/']"
+          },
+          "ok": true,
+          "ms": 4
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "main a[href^='https://github.com/bamr87/bamr87.github.io/issues/new?']"
+          },
+          "ok": true,
+          "ms": 3
+        },
+        {
+          "step": "screenshot",
+          "arg": "not-found",
+          "ok": true,
+          "file": "test/evidence/not-found/desktop-1366-not-found.png",
+          "ms": 31
+        },
+        {
+          "step": "click",
+          "arg": "main button:has-text('Search the site')",
+          "ok": true,
+          "ms": 29
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "input[aria-label='Search the site']"
+          },
+          "ok": true,
+          "ms": 22
+        },
+        {
+          "step": "press",
+          "arg": "Escape",
+          "ok": true,
+          "ms": 7
+        },
+        {
+          "step": "goto",
+          "arg": "/about/portfolio/",
+          "ok": true,
+          "ms": 587
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "url": "/projects/"
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "text": "Everything I build and maintain"
+          },
+          "ok": true,
+          "ms": 6
+        },
+        {
+          "step": "goto",
+          "arg": "/notes/Journal%20Entries/GPT%20App%20Build/gpt-app-build/",
+          "ok": true,
+          "ms": 580
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "url": "/notes/gpt-app-build/"
+          },
+          "ok": true,
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "article h1"
+          },
+          "ok": true,
+          "ms": 25
+        },
+        {
+          "step": "goto",
+          "arg": "/pages/2/",
+          "ok": true,
+          "ms": 934
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "url": "/posts/"
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_console_errors": true
+          },
+          "ok": true,
+          "ms": 0
+        }
+      ],
+      "console_errors": [],
+      "screenshots": [
+        "test/evidence/not-found/desktop-1366-not-found.png"
+      ],
+      "evals": {},
+      "final_url": "http://127.0.0.1:4002/posts/"
+    }
+  ],
+  "ok": true,
+  "finished": "2026-12-17T18:38:52.199Z",
+  "base": "http://127.0.0.1:4002"
+}

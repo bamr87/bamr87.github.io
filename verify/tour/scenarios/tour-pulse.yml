@@ -1,0 +1,20 @@
+id: tour-pulse
+feature: PROFILE-015
+start: /pulse/
+title: "Pulse"
+demo: { chapter: Pulse, headline: "The fleet in numbers" }
+steps:
+  - goto: /pulse/
+  - expect: { count: { selector: "main figure", min: 7 } }
+  - caption: "What the fleet did lately: commits, workflow runs, agent turns."
+  - hold: 900
+  - scroll: { to: "#automation" }
+  - hover: "main figure svg rect[tabindex='0'] >> nth=6"
+  - caption: "Hand-drawn charts, on colours checked for colour-blind readers. Hover or tab to read a day."
+  - hold: 1500
+  - click: "main figure button:has-text('Show table') >> nth=0"
+  - caption: "Every chart has a table of the same rows."
+  - hold: 1400
+  - scroll: { to: "#shape" }
+  - caption: "Health, activity, lifecycle and technologies: the shape of the fleet."
+  - hold: 1600

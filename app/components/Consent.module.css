@@ -1,0 +1,7 @@
+.banner {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 1095;
+  width: min(24rem, calc(100vw - 32px));
+}

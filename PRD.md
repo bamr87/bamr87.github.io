@@ -1,10 +1,12 @@
 # PRD — bamr87.github.io
 
-> Product requirements for the bamr87.github.io profile and portfolio site — problem, users, goals, features and proposed success metrics — derived from the repo's README, agent docs, config and code, with anything they do not state marked **TBD**.
+> Product requirements for bamr87.github.io, the portfolio and showcase site for the bamr87 fleet: the problem, users, goals, features, requirements and success metrics, with anything not yet decided marked **TBD**.
 
 ## 1. Overview / problem
 
-Amr Abdel-Motaleb's personal profile, résumé and project portfolio site, built with Jekyll on GitHub Pages (https://bamr87.github.io/). The README itself is the profile/résumé page.
+Amr Abdel-Motaleb's portfolio (https://bamr87.github.io/): the marketing and showcase site for his work. It presents every repository in the bamr87 fleet with its live state, the skills behind them, career history, the roadmap, demos and writing, and it is the one place a visitor can reach each project's documentation. It is a React and Mantine application built static for GitHub Pages, on the same stack and palette as the fleet's control plane, the Harness Console ([ADR 0002](docs/adr/0002-react-portfolio-on-the-console-stack.md)).
+
+The problem it solves: a list of repository links does not show whether any of it works. The hub already measures every repository daily; this site turns those measurements, and the CV held in `bamr87/cv-pro`, into something a client, recruiter or collaborator can read in a minute and inspect for an hour.
 
 
 ## 1.1 Missions
@@ -12,34 +14,44 @@ Amr Abdel-Motaleb's personal profile, résumé and project portfolio site, built
 This site's direction is to become the ultimate open home for this practitioner's public profile, résumé and work — data, tools, resources and transparency, gathered in one place that anyone can inspect and reuse.
 
 1. **Provide data, tools, resources and transparency for all stakeholders, collaborators and the general public.** Visitors, collaborators, future employers, and the general public are first-class audiences. The aim is a shared, open record: the same profile, the same portfolio, and the same trail of how the site is built for everyone.
-2. **Keep a clear, current public profile, résumé and project portfolio that anyone can read.** The path is a Jekyll site on GitHub Pages, so the work and how it is presented stay inspectable. The README itself remains a profile and résumé page.
-3. **Put that record in every visitor's and collaborator's hands.** Serve the profile, the portfolio dashboard, and the posts, docs and notes collections — an open home for this practitioner's public work.
+2. **Keep a clear, current public profile, résumé and project portfolio that anyone can read.** The site is a static build on GitHub Pages from a public repository, so the work and how it is presented stay inspectable. Résumé facts come from one source of record and are published both as a page and as data. The README remains a profile page.
+3. **Put that record in every visitor's and collaborator's hands.** Serve the profile, every project with its live state, the skills behind them, the history, the roadmap, demos, and the posts, docs and notes collections — an open home for this practitioner's public work.
 
 These missions set the course; they do not claim the work is finished. They serve the existing constitution and PRD: Amr Abdel-Motaleb's personal profile, résumé and project portfolio site. The earlier mission paragraph is absorbed into these three. Every feature must trace to them.
 
 ## 2. Target users
 
-- Recruiters, clients and collaborators evaluating Amr's experience
-- Visitors browsing the project portfolio
+- Clients, recruiters and collaborators evaluating Amr's experience and how he works
+- Visitors exploring the projects, their demos and their documentation
+- Amr, as author and as the person who reads the fleet's state here first
 
 ## 3. Goals and non-goals
 
 **Goals**
 
-- Present profile, résumé and featured projects
-- Link to the full portfolio and contact channels
-- Build and deploy on GitHub Pages
+- Showcase every project, with live health and activity read from the hub
+- Present skills with the code that proves them, career history, and the roadmap
+- Let a visitor watch and try the work: tours, animated diagrams, live apps
+- Be the index to every project's documentation
+- Keep the résumé current from one source and publish it as a page and as data
+- Stay inspectable: public source, written decisions, a feature catalog with evidence
 
 **Non-goals**
 
-- Hosting project source (lives in each project repo)
+- Hosting project source or each project's full documentation (they live in each repository)
+- Operating the fleet: running jobs, triage and spend belong to the Harness Console
+- Reporting what the agents cost (the hub reports it, with its caveats)
 
 ## 4. Core features (current)
 
-- Profile & résumé page (README with front matter, permalink `/profile/`)
-- Featured projects table and portfolio pages under `pages/`
-- Dockerfile for local preview
-- Scripts/tools for site maintenance
+- A home page with the fleet as an interactive constellation and live figures
+- Projects: every repository, grouped, filterable, each with its own page
+- Pulse: statistics and charts for commits, CI, automation and agent activity
+- Skills with evidence, an interactive career timeline and a printable résumé with a JSON Resume export
+- A roadmap board from the hub's roadmap, and this site's own feature catalog
+- Demos: recorded tours, the hub's animated diagrams and live apps
+- Writing (posts timeline, the Quest Log), notes, notebooks and a documentation hub
+- Search, a custom 404, reader feedback, light and dark themes
 
 ## Feature catalog
 
@@ -48,53 +60,93 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 
 | ID | Feature | Status | Where | Requirements |
 | --- | --- | --- | --- | --- |
-| [PROFILE-001](features/features.yml) | Profile & résumé page | shipped | [`README.md`](README.md) | TBD |
-| [PROFILE-002](features/features.yml) | Featured projects table and portfolio pages under pages/ | shipped | [`pages`](pages) · [`README.md`](README.md) | FR2 |
-| [PROFILE-003](features/features.yml) | Dockerfile for local preview | shipped | [`Dockerfile`](Dockerfile) · [`README.md`](README.md) | TBD |
-| [PROFILE-004](features/features.yml) | Scripts/tools for site maintenance | shipped | [`scripts`](scripts) · [`README.md`](README.md) | TBD |
-| [PROFILE-005](features/features.yml) | The Quest Log series page | shipped | [`pages/quest-log.md`](pages/quest-log.md) | TBD |
-| [PROFILE-006](features/features.yml) | Improve-this-page feedback widget | shipped | [`_config.yml`](_config.yml) · [`AGENTS.md`](AGENTS.md) | TBD |
-| [PROFILE-007](features/features.yml) | Paginated post index | shipped | [`pages/index.html`](pages/index.html) | TBD |
+| [PROFILE-001](features/features.yml) | Profile & résumé page | shipped | [`app/pages/Profile.tsx`](app/pages/Profile.tsx) · [`docs/DATA.md`](docs/DATA.md) | FR8 |
+| [PROFILE-002](features/features.yml) | Projects: every repository, grouped and filterable | shipped | [`app/pages/Projects.tsx`](app/pages/Projects.tsx) · [`docs/DATA.md`](docs/DATA.md) | FR2, FR7 |
+| [PROFILE-003](features/features.yml) | Dockerfile for local preview | shipped | [`Dockerfile`](Dockerfile) · [`README.md`](README.md) | NFR4 |
+| [PROFILE-004](features/features.yml) | Scripts/tools for site maintenance | shipped | [`scripts`](scripts) · [`scripts/README.md`](scripts/README.md) | NFR3 |
+| [PROFILE-005](features/features.yml) | The Quest Log series page | shipped | [`app/pages/Writing.tsx`](app/pages/Writing.tsx) · [`pages/quest-log.md`](pages/quest-log.md) | FR5 |
+| [PROFILE-006](features/features.yml) | Improve-this-page feedback | shipped | [`app/components/Feedback.tsx`](app/components/Feedback.tsx) · [`AGENTS.md`](AGENTS.md) | FR13 |
+| [PROFILE-007](features/features.yml) | Paginated post index | deprecated | [`docs/adr/0002-react-portfolio-on-the-console-stack.md`](docs/adr/0002-react-portfolio-on-the-console-stack.md) | FR12 |
 | [PROFILE-008](features/features.yml) | Missions in constitution §1 | planned | [`docs/constitution.md`](docs/constitution.md) | §1.1 |
-| [PROFILE-009](features/features.yml) | Posts timeline and views | shipped | [`pages/_posts/2000-01-01-index.md`](pages/_posts/2000-01-01-index.md) · [`_includes/posts-timeline.html`](_includes/posts-timeline.html) | TBD |
-| [PROFILE-010](features/features.yml) | Beit Shawarma site preview | partial | [`beit-shawarma/index.html`](beit-shawarma/index.html) · [`src/beit-shawarma/README.md`](src/beit-shawarma/README.md) | TBD |
-| [PROFILE-011](features/features.yml) | Custom 404 page | planned | [docs](https://github.com/bamr87/bamr87.github.io/issues/87) | FR3 |
-| [PROFILE-012](features/features.yml) | Machine-readable résumé (JSON Resume) | planned | [docs](https://github.com/bamr87/bamr87.github.io/issues/88) | FR4 |
-| [PROFILE-013](features/features.yml) | Quest Log feed and series navigation | planned | [docs](https://github.com/bamr87/bamr87.github.io/issues/89) | FR5 |
+| [PROFILE-009](features/features.yml) | Posts timeline and views | shipped | [`app/pages/Writing.tsx`](app/pages/Writing.tsx) · [`docs/CONTENT.md`](docs/CONTENT.md) | FR6 |
+| [PROFILE-010](features/features.yml) | Beit Shawarma site preview | partial | [`beit-shawarma/index.html`](beit-shawarma/index.html) · [`src/beit-shawarma/README.md`](src/beit-shawarma/README.md) | FR15 |
+| [PROFILE-011](features/features.yml) | Custom 404 page | shipped | [`app/pages/Catchall.tsx`](app/pages/Catchall.tsx) · [docs](https://github.com/bamr87/bamr87.github.io/issues/87) | FR3 |
+| [PROFILE-012](features/features.yml) | Machine-readable résumé (JSON Resume) | shipped | [`scripts/site/lib/build.mjs`](scripts/site/lib/build.mjs) · [docs](https://github.com/bamr87/bamr87.github.io/issues/88) | FR4 |
+| [PROFILE-013](features/features.yml) | Quest Log feed and series navigation | shipped | [`app/pages/DocPage.tsx`](app/pages/DocPage.tsx) · [docs](https://github.com/bamr87/bamr87.github.io/issues/89) | FR5 |
+| [PROFILE-014](features/features.yml) | Home: the fleet constellation | shipped | [`app/viz/Constellation.tsx`](app/viz/Constellation.tsx) · [`docs/DATAVIZ.md`](docs/DATAVIZ.md) | FR7 |
+| [PROFILE-015](features/features.yml) | Pulse: live statistics and charts | shipped | [`app/pages/Pulse.tsx`](app/pages/Pulse.tsx) · [`docs/DATAVIZ.md`](docs/DATAVIZ.md) | FR7, NFR1 |
+| [PROFILE-016](features/features.yml) | Skills with evidence | shipped | [`app/pages/Skills.tsx`](app/pages/Skills.tsx) · [`docs/DATA.md`](docs/DATA.md) | FR9 |
+| [PROFILE-017](features/features.yml) | Experience timeline | shipped | [`app/viz/CareerTimeline.tsx`](app/viz/CareerTimeline.tsx) · [`docs/DATA.md`](docs/DATA.md) | FR8 |
+| [PROFILE-018](features/features.yml) | Roadmap board | shipped | [`app/pages/Roadmap.tsx`](app/pages/Roadmap.tsx) · [`docs/DATA.md`](docs/DATA.md) | FR10 |
+| [PROFILE-019](features/features.yml) | Demos: tours, diagrams and live apps | partial | [`app/pages/Demos.tsx`](app/pages/Demos.tsx) · [`docs/DEMOS.md`](docs/DEMOS.md) | FR11 |
+| [PROFILE-020](features/features.yml) | Documentation hub | shipped | [`app/pages/Library.tsx`](app/pages/Library.tsx) · [`docs/CONTENT.md`](docs/CONTENT.md) | FR7 |
+| [PROFILE-021](features/features.yml) | Site search | shipped | [`app/components/SiteSearch.tsx`](app/components/SiteSearch.tsx) · [`AGENTS.md`](AGENTS.md) | FR14 |
+| [PROFILE-022](features/features.yml) | Live fleet data | shipped | [`app/data/live.ts`](app/data/live.ts) · [`docs/DATA.md`](docs/DATA.md) | FR7, NFR3 |
+| [PROFILE-023](features/features.yml) | A static page for every address | shipped | [`scripts/site/lib/outputs.mjs`](scripts/site/lib/outputs.mjs) · [`docs/CONTENT.md`](docs/CONTENT.md) | FR6, FR12 |
 
 **Requirement → feature trace**
 
 | Requirement | Features |
 | --- | --- |
-| TBD | PROFILE-001, PROFILE-003, PROFILE-004, PROFILE-005, PROFILE-006, PROFILE-007, PROFILE-009, PROFILE-010 |
+| FR8 | PROFILE-001, PROFILE-017 |
 | FR2 | PROFILE-002 |
+| FR7 | PROFILE-002, PROFILE-014, PROFILE-015, PROFILE-020, PROFILE-022 |
+| NFR4 | PROFILE-003 |
+| NFR3 | PROFILE-004, PROFILE-022 |
+| FR5 | PROFILE-005, PROFILE-013 |
+| FR13 | PROFILE-006 |
+| FR12 | PROFILE-007, PROFILE-023 |
 | §1.1 | PROFILE-008 |
+| FR6 | PROFILE-009, PROFILE-023 |
+| FR15 | PROFILE-010 |
 | FR3 | PROFILE-011 |
 | FR4 | PROFILE-012 |
-| FR5 | PROFILE-013 |
+| NFR1 | PROFILE-015 |
+| FR9 | PROFILE-016 |
+| FR10 | PROFILE-018 |
+| FR11 | PROFILE-019 |
+| FR14 | PROFILE-021 |
 <!-- features:end -->
 
 ## 5. Requirements
 
 **Functional**
 
-- FR1: Site builds with Jekyll on GitHub Pages
-- FR2: Portfolio data in `_data/projects.yml`
-- FR3: A missing URL returns a site-styled 404 page with navigation, search and links back to the homepage, posts, Quest Log and portfolio; it is never indexed (planned, PROFILE-011, [#87](https://github.com/bamr87/bamr87.github.io/issues/87))
-- FR4: The résumé is published as machine-readable data in the JSON Resume format at `/resume.json`, validated against that schema, with a printable version (planned, PROFILE-012, [#88](https://github.com/bamr87/bamr87.github.io/issues/88))
-- FR5: The Quest Log has its own Atom feed, and each entry links to the previous and next entry in the series (planned, PROFILE-013, [#89](https://github.com/bamr87/bamr87.github.io/issues/89))
+- FR1: _Retired by [amendment 0003](docs/amendments/0003-portfolio-on-the-console-stack.md); replaced by FR6._ (Was: the site builds with Jekyll on GitHub Pages.)
+- FR2: Portfolio curation (featured picks, blurbs, exclusions) lives in `_data/projects.yml`
+- FR3: A missing URL returns a site-styled 404 page with navigation, search and links back to the homepage, projects, posts and the Quest Log; it is never indexed (PROFILE-011)
+- FR4: The résumé is published as machine-readable data in the JSON Resume format at `/resume.json`, validated against that schema in tests, with a printable version (PROFILE-012)
+- FR5: The Quest Log has its own Atom feed, and each entry links to the previous and next entry in the series (PROFILE-013)
+- FR6: The site is a React and Mantine application built static with Vite and deployed to GitHub Pages by a workflow; every address is a file that answers 200 and carries its own title, description and link card, with its content readable without JavaScript
+- FR7: Every repository in the hub's registry is shown with its group, status, health, CI, thirty-day commits, open work and links. The numbers are read from the hub's published snapshot: baked in at build time and refreshed in the browser when the hub has a newer one
+- FR8: Résumé facts come from `bamr87/cv-pro` and are shown as an interactive timeline and a printable page; nothing about the career is typed into this repository
+- FR9: Each skill is shown with the repositories that use it
+- FR10: The roadmap shows the hub's roadmap items by stage, and this site's own feature catalog with each feature's status and verification date
+- FR11: Demos are offered three ways: tours recorded from the user scenarios that test the app, the hub's animated diagrams, and live applications
+- FR12: Every address the site has published keeps answering, as a page or as a redirect to where it moved; a test holds the list
+- FR13: A reader can report a problem with, or suggest a change to, any page: one control opens a pre-filled issue in this repository, and it works without JavaScript
+- FR14: A visitor can search every project, post, note and document from any page
+- FR15: A client site built by script from `src/` is published as-is under its own path, marked noindex and left out of the sitemap
 
 **Non-functional**
 
-- NFR1: Accessibility/performance targets: TBD
+- NFR1: Accessibility: WCAG 2.1 AA. Every control is reachable by keyboard with a visible focus ring; text contrast is at least 4.5:1 in both colour schemes; motion stops under `prefers-reduced-motion`; no page scrolls sideways at 360 px; a status is never shown by colour alone; every chart has a table of the same rows
+- NFR2: Performance: the JavaScript a first visit downloads stays under 250 KB gzipped, and each other section loads with its route
+- NFR3: The build needs no network and is deterministic from the repository's files; data refreshes are separate, reviewable commits made by scripts with a `--check` mode
+- NFR4: The site can be previewed locally with one command, natively or in a container
 
 ## 6. Success metrics (proposed — not defined in sources)
 
-- Profile visits and contact inquiries: TBD (no analytics source identified)
+- Profile visits and contact inquiries: Google Analytics 4, loaded only with a visitor's consent; no target set yet (TBD)
+- Freshness: the fleet data a visitor sees is under 36 hours old on any day the hub built
 
 ## 7. Roadmap / open questions
 
-- Relationship to the profile/portfolio in bamr87/bamr87 (overlapping content): TBD
+- Relationship to the hub: settled. The Harness Console operates the fleet; this site presents it. Both read the hub's registry and snapshot, and the résumé has one source (`bamr87/cv-pro`)
+- Converge on the shared app shell (`@bamr87/fleet-shell`, hub roadmap FF-0032) and the published token package once they exist
+- Publish recorded tours from CI (see [docs/DEMOS.md](docs/DEMOS.md))
+- Render Mermaid and math in old content, or retire the pages that need them
+- Decide what to do with copied third-party material and the stubs ([docs/CONTENT.md](docs/CONTENT.md) lists them)
 
 ## 8. Links
 

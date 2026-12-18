@@ -12,24 +12,23 @@
 
 | Document | What it covers |
 | --- | --- |
-| [`AGENTS.md`](../AGENTS.md) | This site's direction is to become the ultimate open home for this practitioner's public profile, résumé and work: data, tools, resources and transparency, with an inspectable Jekyll portfolio and a current résumé, for collaborators and… |
+| [`AGENTS.md`](../AGENTS.md) | This site's direction is to become the ultimate open home for this practitioner's public profile, résumé and work: data, tools, resources and transparency, with an inspectable portfolio that shows every project's live state and a current… |
 | [`CHANGELOG.md`](../CHANGELOG.md) | Release history: the notable changes in each version, newest first. |
-| [`PRD.md`](../PRD.md) | Product requirements for the bamr87.github.io profile and portfolio site — problem, users, goals, features and proposed success metrics — derived from the repo's README, agent docs, config and code, with anything they do not state marked… |
-| [`_data/`](../_data/README.md) | The site's data files: the curated project registry, the generated portfolio data the homepage renders, the navigation menus and the theme's UI strings. |
-| [`scripts/`](../scripts/README.md) | The generators that write the site's portfolio, features index and collections reference from curated sources, how to run each one, and the validator other repos use for their features metadata. |
+| [`PRD.md`](../PRD.md) | Product requirements for bamr87.github.io, the portfolio and showcase site for the bamr87 fleet: the problem, users, goals, features, requirements and success metrics, with anything not yet decided marked **TBD**. |
+| [`_data/`](../_data/README.md) | The site's data files: settings, the curated project registry, the fleet and résumé copies synced from their sources of record, and the demos list. |
+| [`scripts/`](../scripts/README.md) | The scripts that build the site and refresh its data: the Node build under `site/`, the fleet and résumé sync, the Python generators for GitHub metadata and the features index, and the validator other repos use for their features metadata. |
 
 ### `docs/`
 
 | Document | What it covers |
 | --- | --- |
 | [`docs/constitution.md`](constitution.md) | The rules every change to this repo must satisfy, whoever makes it — a human or an AI agent. Agents read this before [AGENTS.md](../AGENTS.md) conventions, the [PRD](../PRD.md), or the [feature catalog](../features/features.yml). Ratified… |
+| [`docs/CONTENT.md`](CONTENT.md) | How the Markdown under `pages/` and `docs/` becomes pages: the collections, how an address is formed, what unpublishes a file, how old Jekyll syntax is read, and the content that still needs an owner's decision. |
+| [`docs/DATA.md`](DATA.md) | The sources of record behind the site, the files they are copied into, how the copies are refreshed, and how the browser refreshes them again. |
+| [`docs/DATAVIZ.md`](DATAVIZ.md) | The rules the site's charts follow and the record of the colour validation: which palette, against which surfaces, with what results. |
+| [`docs/DEMOS.md`](DEMOS.md) | The three kinds of demo on `/demos/`, where each comes from, and how a narrated tour video is produced and published without committing it. |
+| [`docs/DEPLOY.md`](DEPLOY.md) | How the site is built, what the build writes, how it reaches GitHub Pages, and the one repository setting the deploy depends on. |
 | [`docs/adr/`](adr/README.md) | The hard-to-reverse decisions for this site, one numbered file each, and the format every new ADR follows. |
-| [`docs/amendments/`](amendments/README.md) | The append-only log of changes to [the constitution](constitution.md). |
-
-### `docs/reference/`
-
-| Document | What it covers |
-| --- | --- |
-| [`docs/reference/collections.md`](reference/collections.md) | Every Jekyll collection `_config.yml` declares — its directory, permalink, and the layout and sidebar its front-matter defaults give it — generated from the config. |
+| [`docs/amendments/`](amendments/README.md) | The append-only log of changes to the constitution: one numbered record per change, ratified when the maintainer merges it. |
 
 <!-- AUTO:docs-index:end -->

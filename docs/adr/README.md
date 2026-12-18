@@ -17,3 +17,4 @@ This directory records decisions for bamr87.github.io that are hard to reverse: 
 | ID | Title | Status |
 | --- | --- | --- |
 | 0001 | [Record architecture decisions](0001-record-architecture-decisions.md) | accepted |
+| 0002 | [Rebuild the site as a React portfolio on the Harness Console's stack](0002-react-portfolio-on-the-console-stack.md) | proposed |

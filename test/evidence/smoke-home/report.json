@@ -1,0 +1,390 @@
+{
+  "id": "smoke-home",
+  "title": "The home page shows the fleet and leads on to the work",
+  "features": [
+    "PROFILE-014"
+  ],
+  "path": "verify/scenarios/smoke-home.yml",
+  "started": "2026-12-17T18:39:07.823Z",
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1280,
+      "height": 800,
+      "ok": true,
+      "steps": [
+        {
+          "step": "goto",
+          "arg": "/",
+          "ok": true,
+          "ms": 687
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "main#main-content"
+          },
+          "ok": true,
+          "ms": 35
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "text": "I build systems"
+          },
+          "ok": true,
+          "ms": 6
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "header button[aria-label='Search the site']"
+          },
+          "ok": true,
+          "ms": 5
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "nav[aria-label='Primary'] a",
+              "min": 6
+            }
+          },
+          "ok": true,
+          "value": 8,
+          "ms": 4
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "svg[role='group'] a[href^='/projects/']",
+              "min": 30
+            }
+          },
+          "ok": true,
+          "value": 41,
+          "ms": 3
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "#work article",
+              "min": 3
+            }
+          },
+          "ok": true,
+          "value": 6,
+          "ms": 3
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "constellation",
+            "script": "(() => {\n  const stars = [...document.querySelectorAll(\"svg[role='group'] a[href^='/projects/']\")];\n  const names = new Set(stars.map((a) => a.getAttribute('href')));\n  if (names.size !== stars.length) throw new Error('a repository is drawn twice');\n  const unnamed = stars.filter((a) => !a.getAttribute('aria-label'));\n  if (unnamed.length) throw new Error(unnamed.length + ' star(s) have no accessible name');\n  stars[0].focus();\n  const tip = document.querySelector(\"[role='status']\");\n  return { stars: stars.length, tooltip_on_focus: tip ? tip.textContent.slice(0, 80) : null };\n})()"
+          },
+          "ok": true,
+          "value": {
+            "stars": 41,
+            "tooltip_on_focus": null
+          },
+          "ms": 7
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 1280,
+            "cw": 1280
+          },
+          "ms": 10
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_console_errors": true
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "screenshot",
+          "arg": "home",
+          "ok": true,
+          "file": "test/evidence/smoke-home/desktop-home.png",
+          "ms": 53
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "scroll_to_fleet",
+            "script": "(() => { document.getElementById('fleet').scrollIntoView({ block: 'start' }); return true; })()"
+          },
+          "ok": true,
+          "value": true,
+          "ms": 3
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "ms": 500
+          },
+          "ok": true,
+          "ms": 501
+        },
+        {
+          "step": "screenshot",
+          "arg": "constellation",
+          "ok": true,
+          "file": "test/evidence/smoke-home/desktop-constellation.png",
+          "ms": 59
+        },
+        {
+          "step": "goto",
+          "arg": "/",
+          "ok": true,
+          "ms": 595
+        },
+        {
+          "step": "click",
+          "arg": "a[href='/projects/']:has-text('Explore the work')",
+          "ok": true,
+          "ms": 65
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "selector": "main h1:has-text('Everything I build and maintain')"
+          },
+          "ok": true,
+          "ms": 800
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "url": "/projects/"
+          },
+          "ok": true,
+          "ms": 1
+        }
+      ],
+      "console_errors": [],
+      "screenshots": [
+        "test/evidence/smoke-home/desktop-home.png",
+        "test/evidence/smoke-home/desktop-constellation.png"
+      ],
+      "evals": {
+        "constellation": {
+          "stars": 41,
+          "tooltip_on_focus": null
+        },
+        "scroll_to_fleet": true
+      },
+      "final_url": "http://127.0.0.1:4002/projects/"
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "ok": true,
+      "steps": [
+        {
+          "step": "goto",
+          "arg": "/",
+          "ok": true,
+          "ms": 670
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "main#main-content"
+          },
+          "ok": true,
+          "ms": 36
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "text": "I build systems"
+          },
+          "ok": true,
+          "ms": 4
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "header button[aria-label='Search the site']"
+          },
+          "ok": true,
+          "ms": 7
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "nav[aria-label='Primary'] a",
+              "min": 6
+            }
+          },
+          "ok": true,
+          "value": 8,
+          "ms": 3
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "svg[role='group'] a[href^='/projects/']",
+              "min": 30
+            }
+          },
+          "ok": true,
+          "value": 41,
+          "ms": 2
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "#work article",
+              "min": 3
+            }
+          },
+          "ok": true,
+          "value": 6,
+          "ms": 2
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "constellation",
+            "script": "(() => {\n  const stars = [...document.querySelectorAll(\"svg[role='group'] a[href^='/projects/']\")];\n  const names = new Set(stars.map((a) => a.getAttribute('href')));\n  if (names.size !== stars.length) throw new Error('a repository is drawn twice');\n  const unnamed = stars.filter((a) => !a.getAttribute('aria-label'));\n  if (unnamed.length) throw new Error(unnamed.length + ' star(s) have no accessible name');\n  stars[0].focus();\n  const tip = document.querySelector(\"[role='status']\");\n  return { stars: stars.length, tooltip_on_focus: tip ? tip.textContent.slice(0, 80) : null };\n})()"
+          },
+          "ok": true,
+          "value": {
+            "stars": 41,
+            "tooltip_on_focus": null
+          },
+          "ms": 5
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 390,
+            "cw": 390
+          },
+          "ms": 11
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_console_errors": true
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "screenshot",
+          "arg": "home",
+          "ok": true,
+          "file": "test/evidence/smoke-home/mobile-home.png",
+          "ms": 44
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "scroll_to_fleet",
+            "script": "(() => { document.getElementById('fleet').scrollIntoView({ block: 'start' }); return true; })()"
+          },
+          "ok": true,
+          "value": true,
+          "ms": 2
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "ms": 500
+          },
+          "ok": true,
+          "ms": 502
+        },
+        {
+          "step": "screenshot",
+          "arg": "constellation",
+          "ok": true,
+          "file": "test/evidence/smoke-home/mobile-constellation.png",
+          "ms": 26
+        },
+        {
+          "step": "goto",
+          "arg": "/",
+          "ok": true,
+          "ms": 569
+        },
+        {
+          "step": "click",
+          "arg": "a[href='/projects/']:has-text('Explore the work')",
+          "ok": true,
+          "ms": 89
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "selector": "main h1:has-text('Everything I build and maintain')"
+          },
+          "ok": true,
+          "ms": 797
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "url": "/projects/"
+          },
+          "ok": true,
+          "ms": 0
+        }
+      ],
+      "console_errors": [],
+      "screenshots": [
+        "test/evidence/smoke-home/mobile-home.png",
+        "test/evidence/smoke-home/mobile-constellation.png"
+      ],
+      "evals": {
+        "constellation": {
+          "stars": 41,
+          "tooltip_on_focus": null
+        },
+        "scroll_to_fleet": true
+      },
+      "final_url": "http://127.0.0.1:4002/projects/"
+    }
+  ],
+  "ok": true,
+  "finished": "2026-12-17T18:39:13.536Z",
+  "base": "http://127.0.0.1:4002"
+}

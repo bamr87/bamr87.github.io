@@ -1,0 +1,11 @@
+id: tour-resume
+feature: PROFILE-012
+start: /profile/
+title: "Résumé"
+demo: { chapter: Résumé, headline: "One source, a page and data" }
+steps:
+  - goto: /profile/
+  - expect: { visible: "#cv-experience" }
+  - caption: "The résumé, printable, drawn from the same data as the typeset PDF."
+  - ring: { selector: "a[href='/resume.json']", tag: "also as JSON Resume", ms: 1800 }
+  - hold: 1200

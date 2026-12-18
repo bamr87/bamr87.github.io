@@ -1,6 +1,6 @@
-# Authors, keyed by the `author:` value in front matter (default: bamr87, set in
-# _config.yml `defaults`). Read by the theme's byline (content/intro.html) and by
-# jekyll-seo-tag / jekyll-feed for the author name.
+# Authors, keyed by the `author:` value in front matter (default: `author:` in
+# _data/site.yml). Read by the build for a post's byline, its feed entry and its
+# structured data.
 bamr87:
   name: "Amr Abdel-Motaleb"
   github: bamr87

@@ -1,37 +1,23 @@
-# Use an official Ruby runtime as a parent image
-FROM ruby:3.4
-
-# Set environment variables
-ENV GITHUB_GEM_VERSION 231
-ENV JSON_GEM_VERSION 1.8.6
-
-# Set the working directory in the container to /app
+# A local preview without Node installed: builds the site and serves dist/ on
+# port 4002, the port the fleet registry names for this site.
+#
+#   docker build -t bamr87.github.io .
+#   docker run --rm -p 4002:4002 bamr87.github.io      # http://127.0.0.1:4002
+#
+# The build reads only files in the repository (no network beyond npm).
+FROM node:22-slim AS build
 WORKDIR /app
-# WORKDIR /usr/src/app
+# Always-latest, no lockfile (fleet dependency policy, .npmrc).
+COPY package.json .npmrc ./
+RUN npm install
+COPY . .
+RUN npm run build
 
-# Add the current directory contents into the container at /app 
-ADD . /app
-
-# Install any needed packages specified in Gemfile
-RUN gem update --system 3.3.22
-RUN bundle update
-RUN bundle install
-
-# Clean up 
-RUN bundle clean --force
-
-# Make port 4002 available to the world outside this container
+FROM node:22-slim
+WORKDIR /app
+COPY --from=build /app/package.json /app/.npmrc /app/vite.config.ts ./
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=build /app/scripts/site ./scripts/site
+COPY --from=build /app/dist ./dist
 EXPOSE 4002
-# EXPOSE 4000 80
-
-# Run Jekyll when the container launches
-CMD ["bundle", "exec", "jekyll", "serve", "--config", "_config.yml,_config_dev.yml", "--host", "0.0.0.0"]
-# CMD jekyll serve -d /_site --watch --force_polling -H 0.0.0.0 -P 4000
-
-# source .env
-# GIT_REPO=bamr87.github.io
-# ZREPO=/Users/bamr87/github/${GIT_REPO}
-# docker build -t ${GIT_REPO} .
-# docker run -d -p 4002:4002 -v ${ZREPO}:/app --name ${GIT_REPO}-container ${GIT_REPO}
-# docker start ${GIT_REPO}-container
-# docker exec -it ${GIT_REPO}-container /bin/bash
+CMD ["npx", "vite", "preview", "--host", "0.0.0.0", "--port", "4002", "--strictPort"]

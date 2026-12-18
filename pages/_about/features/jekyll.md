@@ -1,12 +1,12 @@
 ---
-title: Jeykll
+title: Jekyll cheat sheet
+description: "A Jekyll and Liquid cheat sheet: setup, front matter, variables, filters, loops and includes."
 permalink: /notes/jekyll/
 date: 2024-05-24T03:19:48.705Z
 lastmod: 2024-05-24T03:19:48.705Z
 draft: draft
 ---
 
-# Jeykll
 
 {% raw %}
 [Cheatsheet](https://learn-the-web.algonquindesign.ca/topics/jekyll-cheat-sheet/)

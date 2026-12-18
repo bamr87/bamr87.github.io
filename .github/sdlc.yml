@@ -33,7 +33,9 @@ release:
 
 # Waived requirements, each also listed in AGENTS.md § Standard deviations.
 deviations:
-  - id: UPS-DOC-08
-    reason: "README.md is the published résumé at /profile/; its length is the CV itself, not repo documentation."
-  - id: UPS-DOC-10
-    reason: "README.md keeps the résumé's own order instead of the portfolio skeleton's H1, tagline, Overview and Features; it ends with Quick start and License and links the docs index."
+  - id: UPS-FE-08
+    reason: "The site uses Mantine, not Bootstrap or Tailwind, because the Harness Console does and the two are meant to read as one product (ADR 0002)."
+  - id: UPS-FE-35
+    reason: "Binds Jekyll theme consumers; the site is a Vite build since ADR 0002."
+  - id: UPS-FE-42
+    reason: "Names Jekyll plugins; the feed, sitemap and redirects they provide are written by scripts/site/lib/outputs.mjs."

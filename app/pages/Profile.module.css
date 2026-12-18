@@ -1,0 +1,139 @@
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--fleet-space-5) var(--fleet-space-container-x) 0;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: var(--fleet-space-4);
+}
+.sheet {
+  padding: clamp(1.25rem, 5vw, 3rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--fleet-radius-lg);
+  box-shadow: var(--fleet-shadow-sm);
+}
+.head h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 740;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.role {
+  margin: 6px 0 12px;
+  color: var(--fleet-color-link);
+  font-size: 1.1rem;
+  font-weight: 550;
+}
+.contact {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}
+.sheet section {
+  margin-top: 30px;
+}
+.sheet h2 {
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--grid);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.sheet p {
+  margin: 0;
+}
+.entry {
+  margin-bottom: 18px;
+  break-inside: avoid;
+}
+.entryHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 16px;
+}
+.entry h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.entryHead span {
+  color: var(--ink-2);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.where {
+  font-weight: 550;
+  font-size: 0.95rem;
+}
+.context {
+  color: var(--ink-2);
+  font-size: 0.9rem;
+}
+.entry ul {
+  margin: 8px 0 0;
+  padding-left: 1.15em;
+  display: grid;
+  gap: 3px;
+  font-size: 0.94rem;
+}
+.skills {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.skills div {
+  display: grid;
+  grid-template-columns: 12.5rem minmax(0, 1fr);
+  gap: 4px 16px;
+  @media (max-width: $mantine-breakpoint-xs) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.skills dt {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.skills dd {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}
+.source {
+  margin-top: 32px !important;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--ink-2);
+  font-size: 0.86rem;
+}
+@media print {
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+  .sheet {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    font-size: 10.5pt;
+  }
+  .role,
+  .sheet a {
+    color: #000;
+    text-decoration: none;
+  }
+}

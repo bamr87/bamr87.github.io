@@ -1,7 +1,0 @@
-- title: "hobbies"
-  url: /hobbies/
-  children:
-  - title: "home"
-    url: /hobbies
-  - title: "Music"
-    url: /hobbies/music/

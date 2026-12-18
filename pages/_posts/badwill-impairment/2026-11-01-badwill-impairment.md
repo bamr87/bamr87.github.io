@@ -11,6 +11,7 @@ tags:
   - open-source
 categories:
   - badwill-impairment
+featured: true
 ---
 
 # The Day the Noise Stopped

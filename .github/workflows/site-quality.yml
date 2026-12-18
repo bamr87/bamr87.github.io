@@ -8,9 +8,8 @@ name: Site quality
 # repo's config, validated against templates/site-quality/site-quality.schema.json).
 #
 # What runs (mode: build):
-#   build the Jekyll site with a FRESH copy of its theme (remote_theme is
-#   resolved to a commit SHA and pinned for the build; the SHA is recorded in
-#   the job summary and report.json), serve _site locally, then run
+#   build the site with this repo's own command (`site.build_command` in
+#   .github/site-quality.yml: npm install && npm run build), serve dist/ locally, then run
 #   Lighthouse CI, axe-core at 390 px and 1366 px, and pa11y contrast.
 #   Reports are uploaded as the `site-quality-report` artifact.
 #

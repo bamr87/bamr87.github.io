@@ -5,7 +5,7 @@
     "PROFILE-006"
   ],
   "path": "verify/scenarios/page-feedback.yml",
-  "started": "2026-11-16T05:17:42.104Z",
+  "started": "2026-12-17T18:38:52.200Z",
   "viewports": [
     {
       "name": "mobile",
@@ -17,7 +17,7 @@
           "step": "goto",
           "arg": "/profile/",
           "ok": true,
-          "ms": 740
+          "ms": 641
         },
         {
           "step": "expect",
@@ -28,80 +28,52 @@
           "ms": 0
         },
         {
-          "step": "click",
-          "arg": "role=button[name='Reject All']",
-          "ok": true,
-          "ms": 1012
-        },
-        {
-          "step": "wait",
-          "arg": {
-            "ms": 800
-          },
-          "ok": true,
-          "ms": 803
-        },
-        {
           "step": "expect",
           "arg": {
             "visible": "#pageFeedbackFab"
           },
           "ok": true,
-          "ms": 4
-        },
-        {
-          "step": "expect",
-          "arg": {
-            "visible": ".bd-intro-action-link[data-pf-open]"
-          },
-          "ok": true,
-          "ms": 3
+          "ms": 24
         },
         {
           "step": "expect",
           "arg": {
             "count": {
-              "selector": "a[data-pf-open][href^='https://github.com/bamr87/bamr87.github.io/issues/new?'][href*='labels=page-feedback']",
-              "min": 2
+              "selector": "a#pageFeedbackFab[data-pf-open][href^='https://github.com/bamr87/bamr87.github.io/issues/new?'][href*='labels=page-feedback'][href*='template=page_feedback.yml']",
+              "min": 1
             }
           },
           "ok": true,
-          "value": 2,
-          "ms": 1
+          "value": 1,
+          "ms": 2
         },
         {
           "step": "eval",
           "arg": {
-            "name": "profile_widget",
-            "script": "(() => { const c = JSON.parse(document.getElementById('pageFeedbackConfig').textContent); return { repository: c.repository, labels: c.defaultLabels, mode: c.mode, ai: c.ai.available, triggers: [...document.querySelectorAll('[data-pf-open]')].map((a) => a.getAttribute('href')) }; })()"
+            "name": "profile_link",
+            "script": "(() => {\n  const u = new URL(document.getElementById('pageFeedbackFab').href);\n  const page = u.searchParams.get('url');\n  if (!page.endsWith('/profile/')) throw new Error('the issue does not name this page: ' + page);\n  return { template: u.searchParams.get('template'), labels: u.searchParams.get('labels'), title: u.searchParams.get('title'), url: page };\n})()"
           },
           "ok": true,
           "value": {
-            "repository": "bamr87/bamr87.github.io",
-            "labels": [
-              "page-feedback"
-            ],
-            "mode": "url",
-            "ai": false,
-            "triggers": [
-              "https://github.com/bamr87/bamr87.github.io/issues/new?template=page_improvement.yml&labels=page-feedback",
-              "https://github.com/bamr87/bamr87.github.io/issues/new?template=page_improvement.yml&labels=page-feedback"
-            ]
+            "template": "page_feedback.yml",
+            "labels": "page-feedback",
+            "title": "[Page feedback] Profile & résumé",
+            "url": "https://bamr87.github.io/profile/"
           },
-          "ms": 2
+          "ms": 3
         },
         {
           "step": "screenshot",
           "arg": "profile",
           "ok": true,
           "file": "test/evidence/page-feedback/mobile-profile.png",
-          "ms": 46
+          "ms": 21
         },
         {
           "step": "click",
           "arg": "#pageFeedbackFab",
           "ok": true,
-          "ms": 39
+          "ms": 41
         },
         {
           "step": "expect",
@@ -109,15 +81,15 @@
             "visible": "#pageFeedbackModal"
           },
           "ok": true,
-          "ms": 2
+          "ms": 39
         },
         {
           "step": "wait",
           "arg": {
-            "ms": 800
+            "ms": 500
           },
           "ok": true,
-          "ms": 802
+          "ms": 502
         },
         {
           "step": "expect",
@@ -136,15 +108,27 @@
             }
           },
           "ok": true,
-          "value": 4,
+          "value": 6,
           "ms": 4
         },
         {
-          "step": "expect",
+          "step": "click",
+          "arg": "#pageFeedbackModal label:has-text('Report a problem')",
+          "ok": true,
+          "ms": 40
+        },
+        {
+          "step": "eval",
           "arg": {
-            "hidden": "#pfAnalyze"
+            "name": "dialog_link",
+            "script": "(() => {\n  const a = [...document.querySelectorAll('#pageFeedbackModal a')].find((x) => x.textContent.includes('Continue on GitHub'));\n  const u = new URL(a.href);\n  if (u.searchParams.get('type') !== 'Report a problem (fix-page)') throw new Error('the chosen type did not reach the issue: ' + u.searchParams.get('type'));\n  return { type: u.searchParams.get('type'), target: a.target, has_environment: u.searchParams.has('environment') };\n})()"
           },
           "ok": true,
+          "value": {
+            "type": "Report a problem (fix-page)",
+            "target": "_blank",
+            "has_environment": true
+          },
           "ms": 2
         },
         {
@@ -152,13 +136,19 @@
           "arg": "dialog",
           "ok": true,
           "file": "test/evidence/page-feedback/mobile-dialog.png",
-          "ms": 40
+          "ms": 27
+        },
+        {
+          "step": "press",
+          "arg": "Escape",
+          "ok": true,
+          "ms": 12
         },
         {
           "step": "goto",
           "arg": "/posts/2026/11/02/quest-log-bamr87/",
           "ok": true,
-          "ms": 874
+          "ms": 885
         },
         {
           "step": "expect",
@@ -174,19 +164,27 @@
             "visible": "#pageFeedbackFab"
           },
           "ok": true,
-          "ms": 20
+          "ms": 28
         },
         {
           "step": "expect",
           "arg": {
             "count": {
-              "selector": "a#pageFeedbackFab[href^='https://github.com/bamr87/bamr87.github.io/issues/new?'][href*='labels=page-feedback']",
+              "selector": "a#pageFeedbackFab[href*='quest-log-bamr87']",
               "min": 1
             }
           },
           "ok": true,
           "value": 1,
           "ms": 3
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "article a:has-text('Edit on GitHub')"
+          },
+          "ok": true,
+          "ms": 6
         },
         {
           "step": "expect",
@@ -206,14 +204,14 @@
             "sw": 390,
             "cw": 390
           },
-          "ms": 7
+          "ms": 4
         },
         {
           "step": "screenshot",
           "arg": "post",
           "ok": true,
           "file": "test/evidence/page-feedback/mobile-post.png",
-          "ms": 34
+          "ms": 30
         }
       ],
       "console_errors": [],
@@ -223,20 +221,19 @@
         "test/evidence/page-feedback/mobile-post.png"
       ],
       "evals": {
-        "profile_widget": {
-          "repository": "bamr87/bamr87.github.io",
-          "labels": [
-            "page-feedback"
-          ],
-          "mode": "url",
-          "ai": false,
-          "triggers": [
-            "https://github.com/bamr87/bamr87.github.io/issues/new?template=page_improvement.yml&labels=page-feedback",
-            "https://github.com/bamr87/bamr87.github.io/issues/new?template=page_improvement.yml&labels=page-feedback"
-          ]
+        "profile_link": {
+          "template": "page_feedback.yml",
+          "labels": "page-feedback",
+          "title": "[Page feedback] Profile & résumé",
+          "url": "https://bamr87.github.io/profile/"
+        },
+        "dialog_link": {
+          "type": "Report a problem (fix-page)",
+          "target": "_blank",
+          "has_environment": true
         }
       },
-      "final_url": "http://127.0.0.1:4258/posts/2026/11/02/quest-log-bamr87/"
+      "final_url": "http://127.0.0.1:4002/posts/2026/11/02/quest-log-bamr87/"
     },
     {
       "name": "desktop-1366",
@@ -248,7 +245,7 @@
           "step": "goto",
           "arg": "/profile/",
           "ok": true,
-          "ms": 1660
+          "ms": 672
         },
         {
           "step": "expect",
@@ -259,80 +256,52 @@
           "ms": 0
         },
         {
-          "step": "click",
-          "arg": "role=button[name='Reject All']",
-          "ok": true,
-          "ms": 72
-        },
-        {
-          "step": "wait",
-          "arg": {
-            "ms": 800
-          },
-          "ok": true,
-          "ms": 805
-        },
-        {
           "step": "expect",
           "arg": {
             "visible": "#pageFeedbackFab"
           },
           "ok": true,
-          "ms": 5
-        },
-        {
-          "step": "expect",
-          "arg": {
-            "visible": ".bd-intro-action-link[data-pf-open]"
-          },
-          "ok": true,
-          "ms": 3
+          "ms": 29
         },
         {
           "step": "expect",
           "arg": {
             "count": {
-              "selector": "a[data-pf-open][href^='https://github.com/bamr87/bamr87.github.io/issues/new?'][href*='labels=page-feedback']",
-              "min": 2
+              "selector": "a#pageFeedbackFab[data-pf-open][href^='https://github.com/bamr87/bamr87.github.io/issues/new?'][href*='labels=page-feedback'][href*='template=page_feedback.yml']",
+              "min": 1
             }
           },
           "ok": true,
-          "value": 2,
-          "ms": 2
+          "value": 1,
+          "ms": 3
         },
         {
           "step": "eval",
           "arg": {
-            "name": "profile_widget",
-            "script": "(() => { const c = JSON.parse(document.getElementById('pageFeedbackConfig').textContent); return { repository: c.repository, labels: c.defaultLabels, mode: c.mode, ai: c.ai.available, triggers: [...document.querySelectorAll('[data-pf-open]')].map((a) => a.getAttribute('href')) }; })()"
+            "name": "profile_link",
+            "script": "(() => {\n  const u = new URL(document.getElementById('pageFeedbackFab').href);\n  const page = u.searchParams.get('url');\n  if (!page.endsWith('/profile/')) throw new Error('the issue does not name this page: ' + page);\n  return { template: u.searchParams.get('template'), labels: u.searchParams.get('labels'), title: u.searchParams.get('title'), url: page };\n})()"
           },
           "ok": true,
           "value": {
-            "repository": "bamr87/bamr87.github.io",
-            "labels": [
-              "page-feedback"
-            ],
-            "mode": "url",
-            "ai": false,
-            "triggers": [
-              "https://github.com/bamr87/bamr87.github.io/issues/new?template=page_improvement.yml&labels=page-feedback",
-              "https://github.com/bamr87/bamr87.github.io/issues/new?template=page_improvement.yml&labels=page-feedback"
-            ]
+            "template": "page_feedback.yml",
+            "labels": "page-feedback",
+            "title": "[Page feedback] Profile & résumé",
+            "url": "https://bamr87.github.io/profile/"
           },
-          "ms": 2
+          "ms": 4
         },
         {
           "step": "screenshot",
           "arg": "profile",
           "ok": true,
           "file": "test/evidence/page-feedback/desktop-1366-profile.png",
-          "ms": 86
+          "ms": 36
         },
         {
           "step": "click",
           "arg": "#pageFeedbackFab",
           "ok": true,
-          "ms": 40
+          "ms": 31
         },
         {
           "step": "expect",
@@ -340,15 +309,15 @@
             "visible": "#pageFeedbackModal"
           },
           "ok": true,
-          "ms": 4
+          "ms": 37
         },
         {
           "step": "wait",
           "arg": {
-            "ms": 800
+            "ms": 500
           },
           "ok": true,
-          "ms": 802
+          "ms": 501
         },
         {
           "step": "expect",
@@ -367,29 +336,47 @@
             }
           },
           "ok": true,
-          "value": 4,
-          "ms": 5
+          "value": 6,
+          "ms": 3
         },
         {
-          "step": "expect",
+          "step": "click",
+          "arg": "#pageFeedbackModal label:has-text('Report a problem')",
+          "ok": true,
+          "ms": 24
+        },
+        {
+          "step": "eval",
           "arg": {
-            "hidden": "#pfAnalyze"
+            "name": "dialog_link",
+            "script": "(() => {\n  const a = [...document.querySelectorAll('#pageFeedbackModal a')].find((x) => x.textContent.includes('Continue on GitHub'));\n  const u = new URL(a.href);\n  if (u.searchParams.get('type') !== 'Report a problem (fix-page)') throw new Error('the chosen type did not reach the issue: ' + u.searchParams.get('type'));\n  return { type: u.searchParams.get('type'), target: a.target, has_environment: u.searchParams.has('environment') };\n})()"
           },
           "ok": true,
-          "ms": 2
+          "value": {
+            "type": "Report a problem (fix-page)",
+            "target": "_blank",
+            "has_environment": true
+          },
+          "ms": 4
         },
         {
           "step": "screenshot",
           "arg": "dialog",
           "ok": true,
           "file": "test/evidence/page-feedback/desktop-1366-dialog.png",
-          "ms": 75
+          "ms": 44
+        },
+        {
+          "step": "press",
+          "arg": "Escape",
+          "ok": true,
+          "ms": 16
         },
         {
           "step": "goto",
           "arg": "/posts/2026/11/02/quest-log-bamr87/",
           "ok": true,
-          "ms": 1302
+          "ms": 902
         },
         {
           "step": "expect",
@@ -405,19 +392,27 @@
             "visible": "#pageFeedbackFab"
           },
           "ok": true,
-          "ms": 14
+          "ms": 22
         },
         {
           "step": "expect",
           "arg": {
             "count": {
-              "selector": "a#pageFeedbackFab[href^='https://github.com/bamr87/bamr87.github.io/issues/new?'][href*='labels=page-feedback']",
+              "selector": "a#pageFeedbackFab[href*='quest-log-bamr87']",
               "min": 1
             }
           },
           "ok": true,
           "value": 1,
-          "ms": 1
+          "ms": 2
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "article a:has-text('Edit on GitHub')"
+          },
+          "ok": true,
+          "ms": 5
         },
         {
           "step": "expect",
@@ -437,14 +432,14 @@
             "sw": 1366,
             "cw": 1366
           },
-          "ms": 2
+          "ms": 4
         },
         {
           "step": "screenshot",
           "arg": "post",
           "ok": true,
           "file": "test/evidence/page-feedback/desktop-1366-post.png",
-          "ms": 44
+          "ms": 29
         }
       ],
       "console_errors": [],
@@ -454,23 +449,22 @@
         "test/evidence/page-feedback/desktop-1366-post.png"
       ],
       "evals": {
-        "profile_widget": {
-          "repository": "bamr87/bamr87.github.io",
-          "labels": [
-            "page-feedback"
-          ],
-          "mode": "url",
-          "ai": false,
-          "triggers": [
-            "https://github.com/bamr87/bamr87.github.io/issues/new?template=page_improvement.yml&labels=page-feedback",
-            "https://github.com/bamr87/bamr87.github.io/issues/new?template=page_improvement.yml&labels=page-feedback"
-          ]
+        "profile_link": {
+          "template": "page_feedback.yml",
+          "labels": "page-feedback",
+          "title": "[Page feedback] Profile & résumé",
+          "url": "https://bamr87.github.io/profile/"
+        },
+        "dialog_link": {
+          "type": "Report a problem (fix-page)",
+          "target": "_blank",
+          "has_environment": true
         }
       },
-      "final_url": "http://127.0.0.1:4258/posts/2026/11/02/quest-log-bamr87/"
+      "final_url": "http://127.0.0.1:4002/posts/2026/11/02/quest-log-bamr87/"
     }
   ],
   "ok": true,
-  "finished": "2026-11-16T05:17:51.694Z",
-  "base": "http://127.0.0.1:4258"
+  "finished": "2026-12-17T18:38:56.966Z",
+  "base": "http://127.0.0.1:4002"
 }

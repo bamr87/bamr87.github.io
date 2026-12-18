@@ -1,0 +1,332 @@
+{
+  "id": "pulse",
+  "title": "The fleet's numbers, as charts and as tables",
+  "features": [
+    "PROFILE-015"
+  ],
+  "path": "verify/scenarios/pulse.yml",
+  "started": "2026-12-17T18:39:01.309Z",
+  "viewports": [
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "ok": true,
+      "steps": [
+        {
+          "step": "goto",
+          "arg": "/pulse/",
+          "ok": true,
+          "ms": 645
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "text": "The fleet in numbers"
+          },
+          "ok": true,
+          "ms": 6
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "main figure",
+              "min": 7
+            }
+          },
+          "ok": true,
+          "value": 8,
+          "ms": 21
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "main figure svg rect[tabindex='0']",
+              "min": 10
+            }
+          },
+          "ok": true,
+          "value": 15,
+          "ms": 2
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "focus_a_bar",
+            "script": "(() => {\n  const bar = document.querySelector(\"main figure svg rect[tabindex='0']\");\n  bar.focus();\n  return bar.getAttribute('aria-label');\n})()"
+          },
+          "ok": true,
+          "value": "Dec 3: 959 runs",
+          "ms": 6
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "main figure [role='status']"
+          },
+          "ok": true,
+          "ms": 8
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "keyboard_readout",
+            "script": "(() => {\n  const tip = document.querySelector(\"main figure [role='status']\");\n  if (!/\\d/.test(tip.textContent)) throw new Error('focusing a bar showed no value');\n  return { tooltip: tip.textContent };\n})()"
+          },
+          "ok": true,
+          "value": {
+            "tooltip": "959 runsDec 3"
+          },
+          "ms": 3
+        },
+        {
+          "step": "screenshot",
+          "arg": "charts",
+          "ok": true,
+          "file": "test/evidence/pulse/mobile-charts.png",
+          "ms": 33
+        },
+        {
+          "step": "click",
+          "arg": "main figure button:has-text('Show table')",
+          "ok": true,
+          "ms": 401
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "main figure table"
+          },
+          "ok": true,
+          "ms": 4
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "table_twin",
+            "script": "(() => {\n  const rows = document.querySelectorAll('main figure table tbody tr').length;\n  if (rows < 10) throw new Error('the table has ' + rows + ' rows');\n  return { rows };\n})()"
+          },
+          "ok": true,
+          "value": {
+            "rows": 15
+          },
+          "ms": 2
+        },
+        {
+          "step": "screenshot",
+          "arg": "table",
+          "ok": true,
+          "file": "test/evidence/pulse/mobile-table.png",
+          "ms": 19
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 390,
+            "cw": 390
+          },
+          "ms": 2
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_console_errors": true
+          },
+          "ok": true,
+          "ms": 0
+        }
+      ],
+      "console_errors": [],
+      "screenshots": [
+        "test/evidence/pulse/mobile-charts.png",
+        "test/evidence/pulse/mobile-table.png"
+      ],
+      "evals": {
+        "focus_a_bar": "Dec 3: 959 runs",
+        "keyboard_readout": {
+          "tooltip": "959 runsDec 3"
+        },
+        "table_twin": {
+          "rows": 15
+        }
+      },
+      "final_url": "http://127.0.0.1:4002/pulse/"
+    },
+    {
+      "name": "desktop-1366",
+      "width": 1366,
+      "height": 768,
+      "ok": true,
+      "steps": [
+        {
+          "step": "goto",
+          "arg": "/pulse/",
+          "ok": true,
+          "ms": 641
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "text": "The fleet in numbers"
+          },
+          "ok": true,
+          "ms": 8
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "main figure",
+              "min": 7
+            }
+          },
+          "ok": true,
+          "value": 8,
+          "ms": 26
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "main figure svg rect[tabindex='0']",
+              "min": 10
+            }
+          },
+          "ok": true,
+          "value": 15,
+          "ms": 6
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "focus_a_bar",
+            "script": "(() => {\n  const bar = document.querySelector(\"main figure svg rect[tabindex='0']\");\n  bar.focus();\n  return bar.getAttribute('aria-label');\n})()"
+          },
+          "ok": true,
+          "value": "Dec 3: 959 runs",
+          "ms": 5
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "main figure [role='status']"
+          },
+          "ok": true,
+          "ms": 8
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "keyboard_readout",
+            "script": "(() => {\n  const tip = document.querySelector(\"main figure [role='status']\");\n  if (!/\\d/.test(tip.textContent)) throw new Error('focusing a bar showed no value');\n  return { tooltip: tip.textContent };\n})()"
+          },
+          "ok": true,
+          "value": {
+            "tooltip": "959 runsDec 3"
+          },
+          "ms": 1
+        },
+        {
+          "step": "screenshot",
+          "arg": "charts",
+          "ok": true,
+          "file": "test/evidence/pulse/desktop-1366-charts.png",
+          "ms": 43
+        },
+        {
+          "step": "click",
+          "arg": "main figure button:has-text('Show table')",
+          "ok": true,
+          "ms": 247
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "main figure table"
+          },
+          "ok": true,
+          "ms": 6
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "table_twin",
+            "script": "(() => {\n  const rows = document.querySelectorAll('main figure table tbody tr').length;\n  if (rows < 10) throw new Error('the table has ' + rows + ' rows');\n  return { rows };\n})()"
+          },
+          "ok": true,
+          "value": {
+            "rows": 15
+          },
+          "ms": 1
+        },
+        {
+          "step": "screenshot",
+          "arg": "table",
+          "ok": true,
+          "file": "test/evidence/pulse/desktop-1366-table.png",
+          "ms": 33
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 1366,
+            "cw": 1366
+          },
+          "ms": 2
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_console_errors": true
+          },
+          "ok": true,
+          "ms": 0
+        }
+      ],
+      "console_errors": [],
+      "screenshots": [
+        "test/evidence/pulse/desktop-1366-charts.png",
+        "test/evidence/pulse/desktop-1366-table.png"
+      ],
+      "evals": {
+        "focus_a_bar": "Dec 3: 959 runs",
+        "keyboard_readout": {
+          "tooltip": "959 runsDec 3"
+        },
+        "table_twin": {
+          "rows": 15
+        }
+      },
+      "final_url": "http://127.0.0.1:4002/pulse/"
+    }
+  ],
+  "ok": true,
+  "finished": "2026-12-17T18:39:03.567Z",
+  "base": "http://127.0.0.1:4002"
+}

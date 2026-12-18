@@ -1,0 +1,133 @@
+# Site settings: the one place the build (scripts/site/) and the app read who
+# this site is, where its content lives and how URLs are formed. It replaces
+# the Jekyll _config.yml (ADR 0002).
+#
+# Résumé facts are NOT here: they come from bamr87/cv-pro (_data/resume.json,
+# refreshed by scripts/site/sync-fleet.mjs), so the CV and this site cannot
+# disagree. Fleet facts come from the hub the same way (_data/fleet.json).
+
+title: "Amr Abdel-Motaleb"
+tagline: "Solutions Architect & Open-Source Engineer"
+description: >-
+  The portfolio of Amr Abdel-Motaleb: every project in the bamr87 fleet with its
+  live progress, the skills behind them, career history, roadmap, demos and writing.
+url: "https://bamr87.github.io"
+locale: "en-US"
+author: bamr87                      # key into _data/authors.yml
+repository: "bamr87/bamr87.github.io"
+branch: "main"
+hub:
+  repo: "bamr87/bamr87"
+  site: "https://bamr87.github.io/bamr87"
+social_image: "/assets/images/social-preview.png"
+logo: "/assets/images/logo.png"
+words_per_minute: 200
+
+# Google Analytics 4. Loaded only after the visitor accepts analytics cookies,
+# and never when the browser sends Do Not Track or Global Privacy Control.
+analytics:
+  ga4: "G-ZBDKNMC168"
+
+# The reader-feedback dialog files a pre-filled issue in this repository.
+feedback:
+  labels: ["page-feedback"]
+  template: "page_feedback.yml"
+
+links:
+  - { label: "GitHub", icon: github, url: "https://github.com/bamr87" }
+  - { label: "LinkedIn", icon: linkedin, url: "https://linkedin.com/in/amrabdel" }
+  - { label: "BASH Consulting", icon: world, url: "https://bashconsultants.com" }
+  - { label: "X", icon: x, url: "https://x.com/bamr87" }
+  - { label: "YouTube", icon: youtube, url: "https://www.youtube.com/channel/UCO0j3Opg3J9i2iWnDwHUsXQ" }
+
+# Which portfolio group a repo belongs to, for the few the hub's own map
+# (bamr87/bamr87 _data/portfolio.yml `members:`) has not placed yet. Remove an
+# entry here once the hub places the repo.
+project_groups:
+  cv-pro: business
+  recon-engine: business
+
+# Content collections. `dir` is where the Markdown lives; `url` is the
+# canonical address (`:slug` is the file name, lower-cased and hyphenated;
+# `:path` keeps sub-folders). `legacy` is the address Jekyll used to give the
+# same file: the build writes a redirect from it, so no old link breaks.
+# `plain: true` skips the Liquid and kramdown reading (docs/CONTENT.md).
+collections:
+  posts:
+    label: "Writing"
+    dir: pages/_posts
+    url: "/posts/:year/:month/:day/:slug/"
+    dated: true
+  notes:
+    label: "Notes"
+    dir: pages/_notes
+    url: "/notes/:slug/"
+    legacy: "/notes/:path/:slug/"
+  notebooks:
+    label: "Notebooks"
+    dir: pages/_notebooks
+    url: "/notebooks/:slug/"
+    legacy: "/notebooks/:path/:slug/"
+  library:
+    label: "Library"
+    dir: pages/_docs
+    url: "/docs/:slug/"
+  about:
+    label: "About"
+    dir: pages/_about
+    url: "/about/:slug/"
+  hobbies:
+    label: "Hobbies"
+    dir: pages/_hobbies
+    url: "/hobbies/:slug/"
+  repo:
+    label: "Repository docs"
+    dir: docs
+    url: "/docs/:path/"
+    plain: true                     # never written for Jekyll: no Liquid or kramdown pass
+
+# Standalone pages outside a collection (front matter `permalink:` decides the address).
+pages:
+  - pages/quest-log.md
+
+# Posts under these words are stubs: their address still answers, but they are
+# left out of lists, feeds, search and the sitemap, and marked noindex.
+stub_words: 40
+
+# Category and tag spellings folded into one (left: as written, right: as shown).
+taxonomy_aliases:
+  posts: ""
+  post: ""
+  blog: ""
+  article: ""
+  recipies: recipes
+  cheetsheet: cheatsheets
+  cheetsheets: cheatsheets
+  gpt: ai-generated
+
+# Addresses that moved when the site left Jekyll (old: new). Content files add
+# their own with front matter `redirect_from:`.
+redirects:
+  /home/: /
+  /pages/: /posts/
+  /pages/2/: /posts/
+  /pages/3/: /posts/
+  /pages/4/: /posts/
+  /pages/5/: /posts/
+  /pages/6/: /posts/
+  /about/portfolio/: /projects/
+  /about/bamr87/: /profile/
+  /about/config/: /about/
+  /about/sitemap/: /search/
+  /about/theme/: /about/
+  /about/tree/: /about/
+  /about/posts/versioning/: /about/
+  /contributors/: /about/
+  /contributors/bamr87/: /profile/
+  /notes/jupyter/: /notebooks/
+  /about/how-to/add-floating-back-to-top-button/: /about/add-floating-back-to-top-button/
+  /docs/adr/0000-template/: /docs/adr/
+  /docs/reference/collections/: /docs/content/
+  /notes/cheetsheets/2022-10-07-powershell/2022-10-07-powershell/: /notes/windows-powershell-cheatsheet/
+  /notes/misc/cloud/cloud/: /notes/aws-practice-question-set/
+  /about/contributing: /about/contributing/

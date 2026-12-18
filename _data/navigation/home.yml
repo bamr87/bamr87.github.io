@@ -1,9 +1,0 @@
-- title: Home
-  icon: bi-house
-  url: /home
-- title: Map
-  icon: bi-map
-  url: /search/index
-  children:
-    - title: Search
-      url: /search/

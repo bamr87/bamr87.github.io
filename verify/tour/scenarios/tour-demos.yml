@@ -1,0 +1,13 @@
+id: tour-demos
+feature: PROFILE-019
+start: /demos/
+title: "Demos"
+demo: { chapter: Demos, headline: "Watch it run" }
+steps:
+  - goto: /demos/
+  - expect: { visible: "#diagrams" }
+  - caption: "Six animated architecture diagrams from the hub, framed from the same origin."
+  - hold: 1400
+  - scroll: { to: "#live" }
+  - caption: "And the apps themselves, one click from running."
+  - hold: 1500

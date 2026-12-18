@@ -8,6 +8,7 @@ lastmod: 2026-11-02T00:20:00-07:00
 tags: [badwill-impairment, quest-log, platform-engineering, devops, ai-agents, github-actions]
 categories: [quest-log]
 preview: /images/quest-log/quest-log-bamr87/preview.png
+featured: true
 ---
 
 **Level 1111: the control plane.** I skipped a few levels. This is the thing they wouldn't let me build.

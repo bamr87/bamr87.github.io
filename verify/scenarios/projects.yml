@@ -1,0 +1,37 @@
+# scenario/v1 — browsing the portfolio.
+id: projects
+feature: PROFILE-002
+title: "Every repository, filtered and opened"
+description: "A visitor at /projects/ sees every repository grouped by what it is, narrows the list with the search box and the live-site filter, and opens one repository's page with its health, activity and links."
+viewports:
+  - mobile
+  - { name: desktop-1366, width: 1366, height: 768 }
+steps:
+  - goto: /projects/
+  - expect: { status: 200 }
+  - expect: { count: { selector: "main article", min: 30 } }
+  - expect: { count: { selector: "main section[id] h2", min: 6 } }
+  - screenshot: all
+  - fill: { selector: "input[placeholder^='Name, technology']", value: "django" }
+  - wait: { ms: 400 }
+  - eval:
+      name: search_filters
+      script: |-
+        (() => {
+          const cards = [...document.querySelectorAll('main article')];
+          const status = document.querySelector("main p[aria-live='polite']").textContent;
+          if (!cards.length || cards.length >= 30) throw new Error('search did not narrow the list: ' + cards.length);
+          return { shown: cards.length, status, address: location.search };
+        })()
+  - expect: { url: "q=django" }
+  - screenshot: search
+  - goto: /projects/it-journey/
+  - expect: { status: 200 }
+  - expect: { title: "it-journey" }
+  - expect: { visible: "a[href='https://github.com/bamr87/it-journey']" }
+  - expect: { text: "Commits, last 30 days" }
+  - expect: { text: "CI pass rate" }
+  - expect: { visible: "[role='meter']" }
+  - expect: { no_horizontal_scroll: true }
+  - expect: { no_console_errors: true }
+  - screenshot: project

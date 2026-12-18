@@ -1,0 +1,19 @@
+id: tour-projects
+feature: PROFILE-002
+start: /projects/
+title: "Projects"
+demo: { chapter: Projects, headline: "Every repository, with live health and activity" }
+steps:
+  - goto: /projects/
+  - expect: { count: { selector: "main article", min: 30 } }
+  - caption: "Every repository in the hub's registry, grouped by what it is."
+  - hold: 900
+  - click: "input[placeholder^='Name, technology']"
+  - type: "django"
+  - caption: "Filters live in the address, so a view can be shared."
+  - hold: 1200
+  - goto: /projects/it-journey/
+  - expect: { visible: "[role='meter']" }
+  - caption: "One project: commits, open work, CI pass rate and the daily review's score. Red is not hidden."
+  - ring: { selector: "#health", tag: "from the hub's daily review", ms: 2000 }
+  - hold: 900

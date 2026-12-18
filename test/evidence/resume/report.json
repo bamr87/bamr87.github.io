@@ -1,0 +1,344 @@
+{
+  "id": "resume",
+  "title": "The résumé as a timeline, a page and JSON",
+  "features": [
+    "PROFILE-012"
+  ],
+  "path": "verify/scenarios/resume.yml",
+  "started": "2026-12-17T18:39:03.568Z",
+  "viewports": [
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "ok": true,
+      "steps": [
+        {
+          "step": "goto",
+          "arg": "/experience/",
+          "ok": true,
+          "ms": 640
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "svg[role='group'] g[role='button']",
+              "min": 8
+            }
+          },
+          "ok": true,
+          "value": 12,
+          "ms": 25
+        },
+        {
+          "step": "click",
+          "arg": "svg[role='group'] g[role='button'] >> nth=0",
+          "ok": true,
+          "ms": 35
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "ms": 700
+          },
+          "ok": true,
+          "ms": 701
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "li[data-on='true']"
+          },
+          "ok": true,
+          "ms": 6
+        },
+        {
+          "step": "screenshot",
+          "arg": "timeline",
+          "ok": true,
+          "file": "test/evidence/resume/mobile-timeline.png",
+          "ms": 21
+        },
+        {
+          "step": "goto",
+          "arg": "/profile/",
+          "ok": true,
+          "ms": 571
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "#cv-experience"
+          },
+          "ok": true,
+          "ms": 21
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "#cv-education"
+          },
+          "ok": true,
+          "ms": 4
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "#cv-skills"
+          },
+          "ok": true,
+          "ms": 4
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "a[href='/resume.json']"
+          },
+          "ok": true,
+          "ms": 4
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "json_resume",
+            "script": "(async () => {\n  const res = await fetch('/resume.json');\n  if (!res.ok) throw new Error('/resume.json answered ' + res.status);\n  const r = await res.json();\n  if (!r.basics || !r.basics.name || !Array.isArray(r.work) || r.work.length < 5) throw new Error('not a JSON Resume document');\n  if ('phone' in r.basics) throw new Error('the published résumé carries a phone number');\n  const shown = document.querySelectorAll(\"section[aria-labelledby='cv-experience'] h3\").length;\n  if (shown !== r.work.length) throw new Error('the page shows ' + shown + ' roles and the JSON has ' + r.work.length);\n  return { name: r.basics.name, roles: r.work.length, skills: r.skills.length, schema: r.$schema };\n})()"
+          },
+          "ok": true,
+          "value": {
+            "name": "Amr Abdel-Motaleb",
+            "roles": 12,
+            "skills": 9,
+            "schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json"
+          },
+          "ms": 8
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 390,
+            "cw": 390
+          },
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_console_errors": true
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "screenshot",
+          "arg": "resume",
+          "ok": true,
+          "file": "test/evidence/resume/mobile-resume.png",
+          "ms": 37
+        }
+      ],
+      "console_errors": [],
+      "screenshots": [
+        "test/evidence/resume/mobile-timeline.png",
+        "test/evidence/resume/mobile-resume.png"
+      ],
+      "evals": {
+        "json_resume": {
+          "name": "Amr Abdel-Motaleb",
+          "roles": 12,
+          "skills": 9,
+          "schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json"
+        }
+      },
+      "final_url": "http://127.0.0.1:4002/profile/"
+    },
+    {
+      "name": "desktop-1366",
+      "width": 1366,
+      "height": 768,
+      "ok": true,
+      "steps": [
+        {
+          "step": "goto",
+          "arg": "/experience/",
+          "ok": true,
+          "ms": 661
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "svg[role='group'] g[role='button']",
+              "min": 8
+            }
+          },
+          "ok": true,
+          "value": 12,
+          "ms": 26
+        },
+        {
+          "step": "click",
+          "arg": "svg[role='group'] g[role='button'] >> nth=0",
+          "ok": true,
+          "ms": 33
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "ms": 700
+          },
+          "ok": true,
+          "ms": 702
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "li[data-on='true']"
+          },
+          "ok": true,
+          "ms": 6
+        },
+        {
+          "step": "screenshot",
+          "arg": "timeline",
+          "ok": true,
+          "file": "test/evidence/resume/desktop-1366-timeline.png",
+          "ms": 27
+        },
+        {
+          "step": "goto",
+          "arg": "/profile/",
+          "ok": true,
+          "ms": 562
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "#cv-experience"
+          },
+          "ok": true,
+          "ms": 24
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "#cv-education"
+          },
+          "ok": true,
+          "ms": 4
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "#cv-skills"
+          },
+          "ok": true,
+          "ms": 3
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "a[href='/resume.json']"
+          },
+          "ok": true,
+          "ms": 4
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "json_resume",
+            "script": "(async () => {\n  const res = await fetch('/resume.json');\n  if (!res.ok) throw new Error('/resume.json answered ' + res.status);\n  const r = await res.json();\n  if (!r.basics || !r.basics.name || !Array.isArray(r.work) || r.work.length < 5) throw new Error('not a JSON Resume document');\n  if ('phone' in r.basics) throw new Error('the published résumé carries a phone number');\n  const shown = document.querySelectorAll(\"section[aria-labelledby='cv-experience'] h3\").length;\n  if (shown !== r.work.length) throw new Error('the page shows ' + shown + ' roles and the JSON has ' + r.work.length);\n  return { name: r.basics.name, roles: r.work.length, skills: r.skills.length, schema: r.$schema };\n})()"
+          },
+          "ok": true,
+          "value": {
+            "name": "Amr Abdel-Motaleb",
+            "roles": 12,
+            "skills": 9,
+            "schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json"
+          },
+          "ms": 7
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 1366,
+            "cw": 1366
+          },
+          "ms": 2
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_console_errors": true
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "screenshot",
+          "arg": "resume",
+          "ok": true,
+          "file": "test/evidence/resume/desktop-1366-resume.png",
+          "ms": 28
+        }
+      ],
+      "console_errors": [],
+      "screenshots": [
+        "test/evidence/resume/desktop-1366-timeline.png",
+        "test/evidence/resume/desktop-1366-resume.png"
+      ],
+      "evals": {
+        "json_resume": {
+          "name": "Amr Abdel-Motaleb",
+          "roles": 12,
+          "skills": 9,
+          "schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json"
+        }
+      },
+      "final_url": "http://127.0.0.1:4002/profile/"
+    }
+  ],
+  "ok": true,
+  "finished": "2026-12-17T18:39:07.823Z",
+  "base": "http://127.0.0.1:4002"
+}
