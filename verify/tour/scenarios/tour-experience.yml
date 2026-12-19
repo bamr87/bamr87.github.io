@@ -1,0 +1,14 @@
+id: tour-experience
+feature: PROFILE-017
+start: /experience/
+title: "Experience"
+demo: { chapter: Experience, headline: "Fifteen years on one time axis" }
+steps:
+  - goto: /experience/
+  - expect: { count: { selector: "svg[role='group'] g[role='button']", min: 8 } }
+  - scroll: { to: "#timeline" }
+  - caption: "The career as a timeline: a row per employer, a bar per role."
+  - hold: 1200
+  - click: "svg[role='group'] g[role='button'] >> nth=2"
+  - caption: "Select a bar and the page jumps to that role. The facts come from the CV repository, not from this one."
+  - hold: 1800

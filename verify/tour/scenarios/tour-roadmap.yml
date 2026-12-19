@@ -1,0 +1,13 @@
+id: tour-roadmap
+feature: PROFILE-018
+start: /roadmap/
+title: "Roadmap"
+demo: { chapter: Roadmap, headline: "Planned, in progress, shipped" }
+steps:
+  - goto: /roadmap/
+  - expect: { visible: "#board" }
+  - caption: "Where it is going: the hub's roadmap, by stage."
+  - hold: 1000
+  - scroll: { to: "#board" }
+  - caption: "Plans are called plans. Only the last column is done."
+  - hold: 1700

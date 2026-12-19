@@ -1,10 +1,38 @@
-_site
-.sass-cache
-.jekyll-cache
-.jekyll-metadata
-vendor
-Gemfile.lock
+# Build output
+dist/
+.vite/
+*.tsbuildinfo
+node_modules/
+
+# Generated at build time by scripts/site (never committed)
+.site-cache/
+
+# Demo recordings (verify kit --demo): built into the site, never committed (docs/DEMOS.md)
+public/media/
+verify-demo/
+test/evidence/tour/
+
+# Python
 __pycache__/
 .pytest_cache/
+.venv/
+
+# Legacy Jekyll output (the site was Jekyll until ADR 0002)
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+vendor/
+
+# Fleet dependency policy (bamr87/bamr87 docs/DEPENDENCIES.md): no committed lockfiles
+package-lock.json
+npm-shrinkwrap.json
+pnpm-lock.yaml
+yarn.lock
+bun.lockb
+Gemfile.lock
+poetry.lock
+Pipfile.lock
+uv.lock
 
 .DS_Store

@@ -8,6 +8,7 @@ lastmod: 2026-11-02T00:10:00-07:00
 tags: [badwill-impairment, quest-log, education, gamification, ai-agents, open-source]
 categories: [quest-log]
 preview: /images/quest-log/quest-log-it-journey/preview.png
+featured: true
 ---
 
 **Level 0000: the map.** Every hero needs one.

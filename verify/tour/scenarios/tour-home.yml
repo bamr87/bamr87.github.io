@@ -1,0 +1,21 @@
+id: tour-home
+feature: PROFILE-014
+start: /
+title: "The home page"
+demo: { chapter: Home, headline: "Who this is, and the fleet right now" }
+steps:
+  - goto: /
+  - expect: { visible: "main#main-content" }
+  - caption: "The front door: a solutions architect, and an open-source fleet that AI agents help keep healthy."
+  - ring: { selector: "#hero-title", tag: "the pitch", ms: 1600 }
+  - hold: 700
+  - caption: "Every figure here is read from data: repositories, commits, automation runs."
+  - ring: { selector: "main dl", tag: "live figures", ms: 1800 }
+  - scroll: { to: "#fleet" }
+  - caption: "The fleet as a constellation. One star per repository, sized and shaded by thirty days of commits."
+  - hold: 900
+  - hover: "svg[role='group'] a[href='/projects/it-journey/']"
+  - caption: "Hover a star and it names itself. Each one is a link to that project's page."
+  - hold: 1600
+  - hover: "svg[role='group'] a[href='/projects/gitorio/']"
+  - hold: 1300

@@ -1,0 +1,53 @@
+# =============================================================================
+# verify/tour/verify.yml — the script of this site's narrated tour video
+# =============================================================================
+# Played by the verify kit's demo mode (kit 0.4.0: `runner.mjs --demo`), which
+# films these scenes as one captioned, scored 1080p take and still checks every
+# `expect`. The scenes use demo-only steps (caption, ring, hold, scroll, type),
+# so they live apart from verify/scenarios/, which the kit version in this repo
+# (0.3.0) runs as tests. When the hub fans kit 0.4.0 out to this repo, fold
+# these scenes into verify/scenarios/ as `demo:` blocks and delete this folder.
+#
+# Record it against a running preview (npm run build && npm run preview):
+#   node <bamr87/bamr87>/templates/verify/runner.mjs --config verify/tour/verify.yml --demo
+# The video lands in ~/.cache/verify-demo/bamr87.github.io/. To show it on
+# /demos/, copy portfolio-tour.mp4 (and a poster frame as portfolio-tour.jpg)
+# into public/media/ before building. Recordings are never committed
+# (docs/DEMOS.md).
+# =============================================================================
+schema: verify/v1
+
+app:
+  url: http://127.0.0.1:4002
+  ready: /
+
+viewports:
+  desktop: { width: 1440, height: 900 }
+
+features: features/features.yml
+scenarios: verify/tour/scenarios
+evidence_dir: test/evidence/tour
+
+demo:
+  name: portfolio-tour
+  color_scheme: dark
+  transcript: false
+  title_card:
+    eyebrow: bamr87.github.io
+    title: The portfolio, toured
+    subtitle: Every project, its live state, the skills behind it and where it is going.
+    pills:
+      - "every repository, <b>live</b>"
+      - "<b>React + Mantine</b>, built static"
+      - "data read, never retyped"
+    foot: "recorded from the scenarios that test it"
+  scenarios: [tour-home, tour-projects, tour-pulse, tour-skills, tour-experience, tour-roadmap, tour-demos, tour-writing, tour-resume]
+  peak: tour-pulse
+  outro:
+    - caption: "One site, one palette with the console that runs the fleet, and no fact typed in twice."
+  end_card:
+    eyebrow: Amr Abdel-Motaleb
+    title: I build systems that keep running.
+    subtitle: Solutions architect · ERP specialist · open-source engineer
+    pills: [Projects, Pulse, Skills, Experience, Roadmap, Demos, Writing, Docs]
+    foot: "<b>bamr87.github.io</b> · github.com/bamr87/bamr87.github.io"

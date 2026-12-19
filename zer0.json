@@ -1,12 +1,16 @@
 {
   "$schema": "https://raw.githubusercontent.com/bamr87/zer0-CMS/main/schemas/zer0.schema.json",
-  // bamr87.github.io — the zer0-CMS console config (JSONC). The site is a consumer of the
-  // zer0 stack: theme bamr87/zer0-mistakes (remote_theme) and zer0-CMS (this file), which
-  // registers the site's checkout and manages its content. Check alignment with
+  // bamr87.github.io — the zer0-CMS console config (JSONC). zer0-CMS (this file) registers
+  // the site's checkout and manages its Markdown content. Check alignment with
   // `python -m sites.doctor .` from zer0-CMS's content/ directory.
   //
-  // Folders are the collections Jekyll reads from collections_dir `pages` (see
-  // docs/reference/collections.md) plus the loose pages/ files.
+  // The site itself is no longer a Jekyll site (docs/adr/0002): a Vite build compiles the
+  // same folders. `platform` below still names Jekyll because the content keeps Jekyll's
+  // front matter and file layout, which is what the CMS writes; revisit it when zer0-CMS
+  // has a platform id for a Markdown-collections site.
+  //
+  // Folders are the collections under `pages` (see docs/CONTENT.md and
+  // _data/site.yml `collections:`) plus the loose pages/ files.
   //
   // `required` stays at what a page cannot do without, its title, so the older notes and
   // posts are not flagged for fields they never had (a post's date comes from its file

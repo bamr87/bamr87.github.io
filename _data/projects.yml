@@ -1,25 +1,25 @@
-# Portfolio registry — the single source of truth for the profile/portfolio
-# landing page. `scripts/generate_portfolio.py` reads this file, fetches live
-# metadata from GitHub (stars, language, homepage, GitHub Pages URL, topics),
-# and renders _data/portfolio.yml (homepage dashboard data), pages/_about/portfolio/index.md,
-# and the featured block in README.md (the GitHub profile, served at /profile/).
+# Portfolio curation — which repositories this site features, the one-line
+# blurb each card shows, and which never appear. The full project list, with
+# health and activity, comes from the hub (_data/fleet.json); this file is laid
+# over it at build time (scripts/site/lib/build.mjs `mergeFleet`).
 #
-# To add or reorder a project: edit this file and rerun the generator. Display
-# order follows the order here. Per-project fields:
+# `scripts/generate_portfolio.py` also reads it: for each entry it fetches live
+# GitHub metadata (stars, language, topics, last push) into _data/portfolio.yml
+# and writes the featured table in README.md.
+#
+# Per-project fields:
 #   repo:      (required) the GitHub repo name under `owner`
-#   featured:  show in the homepage cards, the "Featured" section + README table (default false)
-#   category:  grouping heading on the portfolio page (default "Projects")
-#   blurb:     overrides the GitHub description when the upstream one is weak/empty
-#   live_url:  override the auto Live link (false/none suppresses, a URL string repoints)
+#   featured:  lead with it on the home page and in the README table (default false)
+#   category:  a label for the README generator (the site groups by the hub's groups)
+#   blurb:     the card's one-liner, when the registry description is too long for one
+#   live_url:  override the Live link (false/none hides it, a URL string repoints it)
 
 owner: bamr87
 
-# Repos that should never appear in the portfolio (clones, scratch, WIP).
+# Repos that should never appear on the site (clones, scratch, work in progress).
 exclude:
   - skills-github-pages
   - zer0-pages
-  - bamr87.github.io   # this site itself — linked from the profile, not the showcase
-  - djangoerp          # legacy Django ERP experiment, not maintained for the showcase
 
 projects:
   # ---- Featured ---------------------------------------------------------------

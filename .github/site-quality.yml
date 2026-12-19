@@ -21,22 +21,21 @@
 schema: site-quality/v1
 
 site:
-  # Jekyll source directory, relative to the repo root.
+  # Source directory, relative to the repo root.
   source: "."
-  # Empty = `bundle exec jekyll build` with remote_theme pinned to the SHA the
-  # workflow resolved. Set a command only if the site needs its own build.
-  # build_command: "bash scripts/build.sh"
-  # site_dir: _site
+  # The site is a Vite build (ADR 0002), not Jekyll: its own command writes dist/.
+  build_command: "npm install && npm run build"
+  site_dir: dist
   # url mode only (the org-hub weekly scan passes base-url instead):
   # base_url: https://example.github.io/
 
 # Paths scanned, relative to the site root (baseurl is handled for you).
 pages:
   - /
-  # The two heaviest pages in the 2026-10-17 audit (#32): /notes/ carries the
-  # screencast and photos, /pages/ a card image per post.
-  - /notes/
-  - /pages/
+  # The heaviest pages: every project card, every chart, and a long post with images.
+  - /projects/
+  - /pulse/
+  - /posts/2026/11/02/quest-log-bamr87/
 
 # axe viewports (these are the defaults):
 # viewports:

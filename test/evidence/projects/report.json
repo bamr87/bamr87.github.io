@@ -1,0 +1,402 @@
+{
+  "id": "projects",
+  "title": "Every repository, filtered and opened",
+  "features": [
+    "PROFILE-002"
+  ],
+  "path": "verify/scenarios/projects.yml",
+  "started": "2026-12-17T18:38:56.967Z",
+  "viewports": [
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "ok": true,
+      "steps": [
+        {
+          "step": "goto",
+          "arg": "/projects/",
+          "ok": true,
+          "ms": 654
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "main article",
+              "min": 30
+            }
+          },
+          "ok": true,
+          "value": 41,
+          "ms": 24
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "main section[id] h2",
+              "min": 6
+            }
+          },
+          "ok": true,
+          "value": 11,
+          "ms": 4
+        },
+        {
+          "step": "screenshot",
+          "arg": "all",
+          "ok": true,
+          "file": "test/evidence/projects/mobile-all.png",
+          "ms": 31
+        },
+        {
+          "step": "fill",
+          "arg": {
+            "selector": "input[placeholder^='Name, technology']",
+            "value": "django"
+          },
+          "ok": true,
+          "ms": 16
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "ms": 400
+          },
+          "ok": true,
+          "ms": 401
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "search_filters",
+            "script": "(() => {\n  const cards = [...document.querySelectorAll('main article')];\n  const status = document.querySelector(\"main p[aria-live='polite']\").textContent;\n  if (!cards.length || cards.length >= 30) throw new Error('search did not narrow the list: ' + cards.length);\n  return { shown: cards.length, status, address: location.search };\n})()"
+          },
+          "ok": true,
+          "value": {
+            "shown": 4,
+            "status": "4 of 41 repositories",
+            "address": "?q=django"
+          },
+          "ms": 5
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "url": "q=django"
+          },
+          "ok": true,
+          "ms": 1
+        },
+        {
+          "step": "screenshot",
+          "arg": "search",
+          "ok": true,
+          "file": "test/evidence/projects/mobile-search.png",
+          "ms": 25
+        },
+        {
+          "step": "goto",
+          "arg": "/projects/it-journey/",
+          "ok": true,
+          "ms": 877
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "title": "it-journey"
+          },
+          "ok": true,
+          "ms": 7
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "a[href='https://github.com/bamr87/it-journey']"
+          },
+          "ok": true,
+          "ms": 22
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "text": "Commits, last 30 days"
+          },
+          "ok": true,
+          "ms": 3
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "text": "CI pass rate"
+          },
+          "ok": true,
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "[role='meter']"
+          },
+          "ok": true,
+          "ms": 4
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 390,
+            "cw": 390
+          },
+          "ms": 2
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_console_errors": true
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "screenshot",
+          "arg": "project",
+          "ok": true,
+          "file": "test/evidence/projects/mobile-project.png",
+          "ms": 22
+        }
+      ],
+      "console_errors": [],
+      "screenshots": [
+        "test/evidence/projects/mobile-all.png",
+        "test/evidence/projects/mobile-search.png",
+        "test/evidence/projects/mobile-project.png"
+      ],
+      "evals": {
+        "search_filters": {
+          "shown": 4,
+          "status": "4 of 41 repositories",
+          "address": "?q=django"
+        }
+      },
+      "final_url": "http://127.0.0.1:4002/projects/it-journey/"
+    },
+    {
+      "name": "desktop-1366",
+      "width": 1366,
+      "height": 768,
+      "ok": true,
+      "steps": [
+        {
+          "step": "goto",
+          "arg": "/projects/",
+          "ok": true,
+          "ms": 649
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "main article",
+              "min": 30
+            }
+          },
+          "ok": true,
+          "value": 41,
+          "ms": 24
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "main section[id] h2",
+              "min": 6
+            }
+          },
+          "ok": true,
+          "value": 11,
+          "ms": 3
+        },
+        {
+          "step": "screenshot",
+          "arg": "all",
+          "ok": true,
+          "file": "test/evidence/projects/desktop-1366-all.png",
+          "ms": 38
+        },
+        {
+          "step": "fill",
+          "arg": {
+            "selector": "input[placeholder^='Name, technology']",
+            "value": "django"
+          },
+          "ok": true,
+          "ms": 15
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "ms": 400
+          },
+          "ok": true,
+          "ms": 401
+        },
+        {
+          "step": "eval",
+          "arg": {
+            "name": "search_filters",
+            "script": "(() => {\n  const cards = [...document.querySelectorAll('main article')];\n  const status = document.querySelector(\"main p[aria-live='polite']\").textContent;\n  if (!cards.length || cards.length >= 30) throw new Error('search did not narrow the list: ' + cards.length);\n  return { shown: cards.length, status, address: location.search };\n})()"
+          },
+          "ok": true,
+          "value": {
+            "shown": 4,
+            "status": "4 of 41 repositories",
+            "address": "?q=django"
+          },
+          "ms": 5
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "url": "q=django"
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "screenshot",
+          "arg": "search",
+          "ok": true,
+          "file": "test/evidence/projects/desktop-1366-search.png",
+          "ms": 44
+        },
+        {
+          "step": "goto",
+          "arg": "/projects/it-journey/",
+          "ok": true,
+          "ms": 914
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "title": "it-journey"
+          },
+          "ok": true,
+          "ms": 5
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "a[href='https://github.com/bamr87/it-journey']"
+          },
+          "ok": true,
+          "ms": 21
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "text": "Commits, last 30 days"
+          },
+          "ok": true,
+          "ms": 3
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "text": "CI pass rate"
+          },
+          "ok": true,
+          "ms": 2
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "[role='meter']"
+          },
+          "ok": true,
+          "ms": 3
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 1366,
+            "cw": 1366
+          },
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_console_errors": true
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "screenshot",
+          "arg": "project",
+          "ok": true,
+          "file": "test/evidence/projects/desktop-1366-project.png",
+          "ms": 32
+        }
+      ],
+      "console_errors": [],
+      "screenshots": [
+        "test/evidence/projects/desktop-1366-all.png",
+        "test/evidence/projects/desktop-1366-search.png",
+        "test/evidence/projects/desktop-1366-project.png"
+      ],
+      "evals": {
+        "search_filters": {
+          "shown": 4,
+          "status": "4 of 41 repositories",
+          "address": "?q=django"
+        }
+      },
+      "final_url": "http://127.0.0.1:4002/projects/it-journey/"
+    }
+  ],
+  "ok": true,
+  "finished": "2026-12-17T18:39:01.308Z",
+  "base": "http://127.0.0.1:4002"
+}

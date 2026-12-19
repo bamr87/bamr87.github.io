@@ -1,0 +1,18 @@
+id: tour-writing
+feature: PROFILE-009
+start: /posts/
+title: "Writing"
+demo: { chapter: Writing, headline: "Notes from the build" }
+steps:
+  - goto: /posts/
+  - expect: { visible: "#posts-timeline" }
+  - scroll: { to: "#posts-timeline" }
+  - caption: "Every post on one timeline, with a posts-per-month strip."
+  - hold: 1100
+  - click: "label:has-text('Cards')"
+  - caption: "Timeline, cards or a list."
+  - hold: 1300
+  - goto: /posts/2026/11/02/quest-log-bamr87/
+  - expect: { visible: "article h1" }
+  - caption: "The Quest Log: one deep dive per repository, with its own feed and series navigation."
+  - hold: 1800

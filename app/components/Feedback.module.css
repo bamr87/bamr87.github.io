@@ -1,0 +1,36 @@
+.fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: var(--fleet-layer-fab);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--grid);
+  border-radius: var(--fleet-radius-pill);
+  box-shadow: var(--fleet-shadow-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform var(--fleet-motion-fast) var(--fleet-motion-ease), border-color var(--fleet-motion-fast) var(--fleet-motion-ease);
+}
+.fab:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.fabLabel {
+  @media (max-width: $mantine-breakpoint-sm) {
+    /* Icon only on a phone: the label would cover content. The link keeps its accessible name. */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}

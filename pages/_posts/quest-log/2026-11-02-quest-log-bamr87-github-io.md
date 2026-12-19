@@ -8,6 +8,7 @@ lastmod: 2026-11-02T00:30:00-07:00
 tags: [badwill-impairment, quest-log, developer-portfolio, jekyll, github-pages, github-actions]
 categories: [quest-log]
 preview: /images/quest-log/quest-log-bamr87-github-io/preview.png
+featured: true
 ---
 
 **Side quest: the personnel file.** Every company keeps a file on you. Once a year it is updated by self-review: part memory, part template, part negotiation.

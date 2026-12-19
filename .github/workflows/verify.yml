@@ -67,4 +67,5 @@ jobs:
       agent: ${{ github.event_name == 'workflow_dispatch' && inputs.agent || contains(github.event.pull_request.labels.*.name, 'verify') }}
       only: ${{ github.event_name == 'workflow_dispatch' && inputs.only || '' }}
       hub-ref: v2           # the runner and tooling at the same tag as the workflow
+      node-version: "22"    # React Router 8 and Vitest 5 need Node 22 (package.json `engines`)
     secrets: inherit

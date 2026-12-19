@@ -1,0 +1,38 @@
+# scenario/v1 — the résumé three ways: a timeline, a printable page, and data.
+id: resume
+feature: PROFILE-012
+title: "The résumé as a timeline, a page and JSON"
+description: "A visitor opens the career timeline, selects a role to jump to its detail, opens the printable résumé, and fetches the same résumé as JSON Resume."
+viewports:
+  - mobile
+  - { name: desktop-1366, width: 1366, height: 768 }
+steps:
+  - goto: /experience/
+  - expect: { status: 200 }
+  - expect: { count: { selector: "svg[role='group'] g[role='button']", min: 8 } }
+  - click: "svg[role='group'] g[role='button'] >> nth=0"
+  - wait: { ms: 700 }
+  - expect: { visible: "li[data-on='true']" }
+  - screenshot: timeline
+  - goto: /profile/
+  - expect: { status: 200 }
+  - expect: { visible: "#cv-experience" }
+  - expect: { visible: "#cv-education" }
+  - expect: { visible: "#cv-skills" }
+  - expect: { visible: "a[href='/resume.json']" }
+  - eval:
+      name: json_resume
+      script: |-
+        (async () => {
+          const res = await fetch('/resume.json');
+          if (!res.ok) throw new Error('/resume.json answered ' + res.status);
+          const r = await res.json();
+          if (!r.basics || !r.basics.name || !Array.isArray(r.work) || r.work.length < 5) throw new Error('not a JSON Resume document');
+          if ('phone' in r.basics) throw new Error('the published résumé carries a phone number');
+          const shown = document.querySelectorAll("section[aria-labelledby='cv-experience'] h3").length;
+          if (shown !== r.work.length) throw new Error('the page shows ' + shown + ' roles and the JSON has ' + r.work.length);
+          return { name: r.basics.name, roles: r.work.length, skills: r.skills.length, schema: r.$schema };
+        })()
+  - expect: { no_horizontal_scroll: true }
+  - expect: { no_console_errors: true }
+  - screenshot: resume

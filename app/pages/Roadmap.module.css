@@ -1,0 +1,114 @@
+.board {
+  display: grid;
+  gap: var(--fleet-space-3);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  @media (max-width: $mantine-breakpoint-lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: $mantine-breakpoint-sm) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.lane {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  background: var(--panel);
+  border-radius: var(--fleet-radius-lg);
+  min-width: 0;
+}
+.lane header h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lane header p {
+  margin: 2px 0 6px;
+  color: var(--ink-2);
+  font-size: 0.84rem;
+}
+.none {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.88rem;
+}
+.item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--fleet-radius-base);
+  font-size: 0.9rem;
+}
+.item summary {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.item summary::-webkit-details-marker {
+  display: none;
+}
+.item[open] summary {
+  border-bottom: 1px solid var(--border);
+}
+.itemTitle {
+  font-weight: 600;
+  line-height: 1.35;
+}
+.itemMeta {
+  color: var(--ink-2);
+  font-size: 0.78rem;
+}
+.item p {
+  margin: 0;
+  padding: 10px 12px 0;
+  color: var(--ink-2);
+}
+.item p:last-child {
+  padding-bottom: 12px;
+}
+
+.features {
+  display: grid;
+  gap: var(--fleet-space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+}
+.feature {
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--viz-ramp-2);
+  border-radius: var(--fleet-radius-base);
+}
+.feature[data-status='shipped'] {
+  border-left-color: var(--viz-ramp-4);
+}
+.feature[data-status='planned'],
+.feature[data-status='tbd'] {
+  border-left-color: var(--viz-axis);
+}
+.featureHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ink-2);
+  font-size: 0.78rem;
+}
+.feature h3 {
+  margin: 6px 0 4px;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.feature p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.88rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}

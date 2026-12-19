@@ -1,0 +1,144 @@
+{
+  "schema": "verify-report/v1",
+  "base": "http://127.0.0.1:4002",
+  "generated": "2026-12-17T18:39:24.278Z",
+  "by": "agent",
+  "run": null,
+  "total": 8,
+  "passed": 8,
+  "failed": 0,
+  "scenarios": [
+    {
+      "id": "beit-shawarma-preview",
+      "title": "A diner browses the Beit Shawarma preview",
+      "features": [
+        "PROFILE-010"
+      ],
+      "ok": true,
+      "dir": "test/evidence/beit-shawarma-preview",
+      "screenshots": [
+        "test/evidence/beit-shawarma-preview/mobile-home.png",
+        "test/evidence/beit-shawarma-preview/mobile-menu.png",
+        "test/evidence/beit-shawarma-preview/mobile-catering.png",
+        "test/evidence/beit-shawarma-preview/mobile-contact.png",
+        "test/evidence/beit-shawarma-preview/desktop-1366-home.png",
+        "test/evidence/beit-shawarma-preview/desktop-1366-menu.png",
+        "test/evidence/beit-shawarma-preview/desktop-1366-catering.png",
+        "test/evidence/beit-shawarma-preview/desktop-1366-contact.png"
+      ]
+    },
+    {
+      "id": "not-found",
+      "title": "A missing address gets the site's own 404, and a moved one still arrives",
+      "features": [
+        "PROFILE-011"
+      ],
+      "ok": true,
+      "dir": "test/evidence/not-found",
+      "screenshots": [
+        "test/evidence/not-found/mobile-not-found.png",
+        "test/evidence/not-found/desktop-1366-not-found.png"
+      ]
+    },
+    {
+      "id": "page-feedback",
+      "title": "The Improve-this-page button opens the feedback dialog",
+      "features": [
+        "PROFILE-006"
+      ],
+      "ok": true,
+      "dir": "test/evidence/page-feedback",
+      "screenshots": [
+        "test/evidence/page-feedback/mobile-profile.png",
+        "test/evidence/page-feedback/mobile-dialog.png",
+        "test/evidence/page-feedback/mobile-post.png",
+        "test/evidence/page-feedback/desktop-1366-profile.png",
+        "test/evidence/page-feedback/desktop-1366-dialog.png",
+        "test/evidence/page-feedback/desktop-1366-post.png"
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "Every repository, filtered and opened",
+      "features": [
+        "PROFILE-002"
+      ],
+      "ok": true,
+      "dir": "test/evidence/projects",
+      "screenshots": [
+        "test/evidence/projects/mobile-all.png",
+        "test/evidence/projects/mobile-search.png",
+        "test/evidence/projects/mobile-project.png",
+        "test/evidence/projects/desktop-1366-all.png",
+        "test/evidence/projects/desktop-1366-search.png",
+        "test/evidence/projects/desktop-1366-project.png"
+      ]
+    },
+    {
+      "id": "pulse",
+      "title": "The fleet's numbers, as charts and as tables",
+      "features": [
+        "PROFILE-015"
+      ],
+      "ok": true,
+      "dir": "test/evidence/pulse",
+      "screenshots": [
+        "test/evidence/pulse/mobile-charts.png",
+        "test/evidence/pulse/mobile-table.png",
+        "test/evidence/pulse/desktop-1366-charts.png",
+        "test/evidence/pulse/desktop-1366-table.png"
+      ]
+    },
+    {
+      "id": "resume",
+      "title": "The résumé as a timeline, a page and JSON",
+      "features": [
+        "PROFILE-012"
+      ],
+      "ok": true,
+      "dir": "test/evidence/resume",
+      "screenshots": [
+        "test/evidence/resume/mobile-timeline.png",
+        "test/evidence/resume/mobile-resume.png",
+        "test/evidence/resume/desktop-1366-timeline.png",
+        "test/evidence/resume/desktop-1366-resume.png"
+      ]
+    },
+    {
+      "id": "smoke-home",
+      "title": "The home page shows the fleet and leads on to the work",
+      "features": [
+        "PROFILE-014"
+      ],
+      "ok": true,
+      "dir": "test/evidence/smoke-home",
+      "screenshots": [
+        "test/evidence/smoke-home/desktop-home.png",
+        "test/evidence/smoke-home/desktop-constellation.png",
+        "test/evidence/smoke-home/mobile-home.png",
+        "test/evidence/smoke-home/mobile-constellation.png"
+      ]
+    },
+    {
+      "id": "writing",
+      "title": "Every post on one timeline, as cards or a list, and a series you can follow",
+      "features": [
+        "PROFILE-009"
+      ],
+      "ok": true,
+      "dir": "test/evidence/writing",
+      "screenshots": [
+        "test/evidence/writing/mobile-timeline.png",
+        "test/evidence/writing/mobile-cards.png",
+        "test/evidence/writing/mobile-list.png",
+        "test/evidence/writing/mobile-quest-log.png",
+        "test/evidence/writing/mobile-post.png",
+        "test/evidence/writing/desktop-1366-timeline.png",
+        "test/evidence/writing/desktop-1366-cards.png",
+        "test/evidence/writing/desktop-1366-list.png",
+        "test/evidence/writing/desktop-1366-quest-log.png",
+        "test/evidence/writing/desktop-1366-post.png"
+      ]
+    }
+  ]
+}

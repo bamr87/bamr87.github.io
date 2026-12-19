@@ -1,0 +1,85 @@
+# scenario/v1 — reading: the posts timeline, a post, and the Quest Log series.
+id: writing
+feature: PROFILE-009
+title: "Every post on one timeline, as cards or a list, and a series you can follow"
+description: "A visitor at /posts/ browses every post by year and month, switches between Timeline, Cards and List, filters by category and by word, opens a Quest Log entry, moves to the next entry in the series, and finds the series feed."
+viewports:
+  - mobile
+  - { name: desktop-1366, width: 1366, height: 768 }
+steps:
+  - goto: /posts/
+  - expect: { status: 200 }
+  - expect: { visible: "#posts-timeline" }
+  - expect: { count: { selector: "#posts-timeline .ptl-item", min: 30 } }
+  - expect: { count: { selector: "#posts-timeline nav a[href^='#posts-']", min: 5 } }
+  - eval:
+      name: timeline_matches_feed
+      script: |-
+        (async () => {
+          const feed = new DOMParser().parseFromString(await (await fetch('/feed.xml')).text(), 'application/xml');
+          const path = (u) => new URL(u, location.origin).pathname;
+          const links = [...document.querySelectorAll('#posts-timeline .ptl-item h4 a')].map((a) => path(a.href));
+          const listed = new Set(links);
+          if (listed.size !== links.length) throw new Error((links.length - listed.size) + ' post(s) listed twice');
+          const inFeed = [...feed.querySelectorAll('entry > link[rel="alternate"]')].map((l) => path(l.getAttribute('href')));
+          const missing = inFeed.filter((u) => !listed.has(u));
+          if (missing.length) throw new Error(missing.length + ' feed post(s) missing from the timeline: ' + missing.join(', '));
+          return { timeline: listed.size, feed: inFeed.length };
+        })()
+  - eval:
+      name: scroll_to_timeline
+      script: "(() => { document.getElementById('posts-timeline').scrollIntoView({ block: 'start' }); return true; })()"
+  - wait: { ms: 500 }
+  - screenshot: timeline
+  - click: "label:has-text('Cards')"
+  - wait: { ms: 400 }
+  - expect: { count: { selector: "#posts-timeline article", min: 30 } }
+  - screenshot: cards
+  - click: "label:has-text('List')"
+  - wait: { ms: 400 }
+  - expect: { count: { selector: "#posts-timeline ul li.ptl-item", min: 30 } }
+  - fill: { selector: "#ptl-search", value: "django" }
+  - wait: { ms: 400 }
+  - eval:
+      name: search_filter
+      script: |-
+        (() => {
+          const items = [...document.querySelectorAll('#posts-timeline li.ptl-item')];
+          if (!items.length || items.length > 10) throw new Error('search showed ' + items.length + ' posts');
+          return { shown: items.length, titles: items.map((li) => li.querySelector('a').textContent) };
+        })()
+  - screenshot: list
+  - goto: /quest-log/
+  - expect: { status: 200 }
+  - expect: { count: { selector: "#entries article", min: 3 } }
+  - expect: { visible: "a[href='/feed/quest-log.xml']" }
+  - screenshot: quest-log
+  - goto: /posts/2026/11/02/quest-log-bamr87/
+  - expect: { status: 200 }
+  - expect: { visible: "article h1" }
+  - expect: { visible: "nav[aria-label='The Quest Log navigation'] a" }
+  - eval:
+      name: series_before
+      script: "(() => document.querySelector('article header p a[href=\"/quest-log/\"]').parentElement.textContent)()"
+  - click: "nav[aria-label='The Quest Log navigation'] a >> nth=0"
+  - wait: { ms: 700 }
+  - eval:
+      name: series_after
+      script: |-
+        (() => {
+          const now = document.querySelector('article header p a[href="/quest-log/"]').parentElement.textContent;
+          if (!/part \d of \d/.test(now)) throw new Error('no series position on the post: ' + now);
+          return { now, address: location.pathname };
+        })()
+  - eval:
+      name: series_feed
+      script: |-
+        (async () => {
+          const feed = new DOMParser().parseFromString(await (await fetch('/feed/quest-log.xml')).text(), 'application/xml');
+          const entries = feed.querySelectorAll('entry').length;
+          if (entries < 3) throw new Error('the Quest Log feed has ' + entries + ' entries');
+          return { entries, title: feed.querySelector('feed > title').textContent };
+        })()
+  - expect: { no_horizontal_scroll: true }
+  - expect: { no_console_errors: true }
+  - screenshot: post
